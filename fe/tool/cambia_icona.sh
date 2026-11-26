@@ -125,7 +125,11 @@ fi
 
 cd "$FE"
 # 4. icone delle altre piattaforme
+MANIFEST="$FE/android/app/src/main/AndroidManifest.xml"
+SAVED="$(mktemp)"; [[ -f "$MANIFEST" ]] && cp "$MANIFEST" "$SAVED"
 dart run flutter_launcher_icons
+# flutter_launcher_icons cambia anche le icone dei temi (activity-alias): le rimetto
+[[ -s "$SAVED" ]] && cat "$SAVED" > "$MANIFEST"; rm -f "$SAVED"
 
 # 5. app Linux e collegamenti
 flutter build linux --release
