@@ -211,3 +211,5 @@ BE/data/_bozze_dizionario/
 *.before_v17
 dev/
 fe/.firebase/
+fe/assets/icons/copie/
+studentlab_update_v*/
