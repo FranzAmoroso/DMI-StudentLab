@@ -6,7 +6,7 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:launchMode="singleTop"
+            android:launchMode="singleTask"
             android:taskAffinity=""
             android:theme="@style/LaunchTheme"
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
@@ -22,6 +22,18 @@
               />
             <!-- L'ingresso nel launcher è negli activity-alias qui sotto
                  (uno per tema): così l'icona può seguire il tema scelto. -->
+            <!-- Condividi → StudentLab (v44): file da altre app.
+                 MainActivity copia ogni file nella cache privata e lo passa a Flutter. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="*/*"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="*/*"/>
+            </intent-filter>
         </activity>
         <!-- Icona nella home del telefono: un alias per tema, attivo uno alla volta.
              Li gestisce MainActivity (canale "studentlab/app_icon"). Notte è quello predefinito. -->

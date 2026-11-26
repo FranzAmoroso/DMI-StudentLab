@@ -28,3 +28,9 @@
 5. «Condividi → StudentLab» (v36/v37)
 6. Più account sullo stesso dispositivo
 7. Google Play: id `net.studentlab.app`, firma release, permesso INTERNET, Android 16 (API 36), test chiuso
+
+## Da controllare: manifest Android (icone dei temi)
+- Lanciare: grep -n 'android:icon=' fe/android/app/src/main/AndroidManifest.xml
+- Ogni alias deve avere la sua icona: launcher_icon_notte, _ardesia, _terra, … _laguna, _set_rosso, _set_blu, _set_verde.
+- Se più alias hanno lo stesso @mipmap/launcher_icon, flutter_launcher_icons li ha sovrascritti: mandare l'output a Claude.
+- Motivo: durante la v42 l'alias Laguna non era come atteso.

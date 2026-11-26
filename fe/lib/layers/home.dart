@@ -6,6 +6,9 @@ import 'package:flutter/rendering.dart';
 
 import 'package:fe/layers/homeLayer.dart';
 
+import 'package:fe/material/StudentMaterialPage.dart';
+import 'package:fe/material/share_intake.dart';
+
 import 'package:fe/theme/nightTheme.dart';
 
 import 'package:fe/services/api_service.dart';
@@ -93,6 +96,9 @@ super.initState();
 
     _authSession.addListener(_onAuthChanged);
 
+    ShareIntake.instance.addListener(_onShareIntake);
+    unawaited(ShareIntake.instance.start());
+
     _restoreSession();
 
   }
@@ -106,6 +112,7 @@ super.initState();
     _verifiedBannerTimer?.cancel();
 
     _authSession.removeListener(_onAuthChanged);
+    ShareIntake.instance.removeListener(_onShareIntake);
 
 super.dispose();
 
@@ -121,6 +128,45 @@ super.dispose();
 
     }
 
+  }
+
+
+  // Condividi → StudentLab (v44): file arrivati da altre app.
+  bool _openingShared = false;
+
+  Future<void> _onShareIntake() async {
+    if (!mounted || _openingShared || !ShareIntake.instance.hasPending) {
+      return;
+    }
+    _openingShared = true;
+    try {
+      // Si aspetta la sessione (al massimo 6 secondi), così il file va
+      // nelle dispense dell'account giusto.
+      final DateTime deadline = DateTime.now().add(const Duration(seconds: 6));
+      while (mounted && _restoringSession && DateTime.now().isBefore(deadline)) {
+        await Future<void>.delayed(const Duration(milliseconds: 300));
+      }
+      if (!mounted) {
+        return;
+      }
+      if (ShareIntake.instance.takeTextRejected()) {
+        ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+          const SnackBar(content: Text('StudentLab accetta file condivisi, non testi o link.')),
+        );
+      }
+      final List<SharedIncomingFile> files = ShareIntake.instance.takeFiles();
+      if (files.isEmpty) {
+        return;
+      }
+      await Navigator.of(context).push<void>(
+        MaterialPageRoute<void>(builder: (_) => StudentMaterialPage(sharedFiles: files)),
+      );
+    } finally {
+      _openingShared = false;
+      if (mounted && ShareIntake.instance.hasPending) {
+        unawaited(_onShareIntake());
+      }
+    }
   }
 
   void _onAuthChanged() {

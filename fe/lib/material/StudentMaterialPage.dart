@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:fe/material/material_requests_page.dart';
 import 'package:fe/material/student_mega_upload_page.dart';
+import 'package:fe/material/share_intake.dart';
 import 'package:fe/social/auth/login_page.dart';
 import 'package:fe/developer/theme/developer_ui_style.dart';
 import 'package:fe/theme/app_palette.dart';
@@ -33,7 +34,9 @@ import 'package:fe/local_storage/services/material_preference_service.dart';
 
 class StudentMaterialPage extends StatefulWidget {
   final String? initialAction;
-  const StudentMaterialPage({super.key, this.initialAction});
+  /// File arrivati da «Condividi → StudentLab» (v44).
+  final List<SharedIncomingFile> sharedFiles;
+  const StudentMaterialPage({super.key, this.initialAction, this.sharedFiles = const <SharedIncomingFile>[]});
 
   @override
   State<StudentMaterialPage> createState() => _StudentMaterialPageState();
@@ -112,6 +115,7 @@ class _StudentMaterialPageState extends State<StudentMaterialPage> {
 
     _loadMaterials().then((_) {
       if (mounted && widget.initialAction == 'publish') _openPublication();
+      if (mounted && widget.sharedFiles.isNotEmpty) _importSharedFiles();
     });
   }
 
@@ -3051,6 +3055,81 @@ class _StudentMaterialPageState extends State<StudentMaterialPage> {
     }
   }
 
+  // Condividi → StudentLab (v44): una pagina «Aggiungi materiale» per file,
+  // con il file già scelto. Alla fine le copie temporanee vengono cancellate.
+  Future<void> _importSharedFiles() async {
+    final List<SharedIncomingFile> files = widget.sharedFiles;
+    int saved = 0;
+    try {
+      for (int i = 0; i < files.length; i++) {
+        if (!mounted) {
+          return;
+        }
+        final bool? imported = await Navigator.of(context).push<bool>(
+          MaterialPageRoute(
+            builder: (_) => _LocalMaterialImportPage(
+              importService: _localImportService,
+              apiService: _apiService,
+              existingMaterials: _offlineMaterials,
+              initialUniversity: _selectedUniversity,
+              initialDepartment: _selectedDepartment,
+              initialCourse: _selectedCourse,
+              initialSubject: _selectedSubject?.name,
+              initialFilePath: files[i].path,
+              initialFileName: files[i].name,
+              title: files.length > 1 ? 'File condiviso ${i + 1} di ${files.length}' : 'File condiviso',
+            ),
+          ),
+        );
+        if (!mounted) {
+          return;
+        }
+        if (imported == true) {
+          saved++;
+          await _loadMaterials();
+          continue;
+        }
+        if (i < files.length - 1 && !await _askContinueShared(files.length - i - 1)) {
+          break;
+        }
+      }
+      if (mounted && saved > 0) {
+        _showMessage(saved == 1
+            ? 'File aggiunto alle dispense offline.'
+            : '$saved file aggiunti alle dispense offline.');
+      }
+    } finally {
+      ShareIntake.discard(files);
+    }
+  }
+
+  Future<bool> _askContinueShared(int remaining) async {
+    final bool? go = await showDialog<bool>(
+      context: context,
+      builder: (BuildContext dialogContext) => AlertDialog(
+        backgroundColor: AppColors.eleganceDeepNavy,
+        title: Text('File non salvato', style: TextStyle(color: AppColors.pureWhite)),
+        content: Text(
+          remaining == 1
+              ? 'Resta un altro file condiviso. Vuoi continuare?'
+              : 'Restano $remaining file condivisi. Vuoi continuare?',
+          style: TextStyle(color: AppColors.pureWhite.withValues(alpha: 0.65)),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Basta così'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text('Continua', style: TextStyle(color: AppColors.skyBlue)),
+          ),
+        ],
+      ),
+    );
+    return go == true;
+  }
+
   Future<void> _openPublication() async {
     if (!_authSession.isAuthenticated) {
       return;
@@ -3995,6 +4074,9 @@ class _LocalMaterialImportPage extends StatefulWidget {
   final String? initialDepartment;
   final String? initialCourse;
   final String? initialSubject;
+  final String? initialFilePath;
+  final String? initialFileName;
+  final String? title;
 
   const _LocalMaterialImportPage({
     required this.importService,
@@ -4004,6 +4086,9 @@ class _LocalMaterialImportPage extends StatefulWidget {
     this.initialDepartment,
     this.initialCourse,
     this.initialSubject,
+    this.initialFilePath,
+    this.initialFileName,
+    this.title,
   });
 
   @override
@@ -4070,6 +4155,9 @@ class _LocalMaterialImportPageState extends State<_LocalMaterialImportPage> {
     _subjectController = TextEditingController(
       text: widget.initialSubject ?? '',
     );
+
+    _filePath = widget.initialFilePath;
+    _fileName = widget.initialFileName;
 
     _loadCatalogUniversities();
   }
@@ -4307,7 +4395,7 @@ class _LocalMaterialImportPageState extends State<_LocalMaterialImportPage> {
       appBar: AppBar(
         backgroundColor: AppColors.brandNightBlue,
         foregroundColor: AppColors.pureWhite,
-        title: const Text('Aggiungi materiale'),
+        title: Text(widget.title ?? 'Aggiungi materiale'),
       ),
       body: SafeArea(
         child: Center(
