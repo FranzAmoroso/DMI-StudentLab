@@ -42,7 +42,7 @@
             android:targetActivity=".MainActivity"
             android:exported="true"
             android:enabled="false"
-            android:icon="@mipmap/launcher_icon_ardesia"
+            android:icon="@mipmap/launcher_icon"
             android:label="StudentLab">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -54,7 +54,7 @@
             android:targetActivity=".MainActivity"
             android:exported="true"
             android:enabled="false"
-            android:icon="@mipmap/launcher_icon_terra"
+            android:icon="@mipmap/launcher_icon"
             android:label="StudentLab">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -66,7 +66,7 @@
             android:targetActivity=".MainActivity"
             android:exported="true"
             android:enabled="false"
-            android:icon="@mipmap/launcher_icon_bosco"
+            android:icon="@mipmap/launcher_icon"
             android:label="StudentLab">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -78,7 +78,7 @@
             android:targetActivity=".MainActivity"
             android:exported="true"
             android:enabled="false"
-            android:icon="@mipmap/launcher_icon_pietra"
+            android:icon="@mipmap/launcher_icon"
             android:label="StudentLab">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -90,7 +90,7 @@
             android:targetActivity=".MainActivity"
             android:exported="true"
             android:enabled="false"
-            android:icon="@mipmap/launcher_icon_fico"
+            android:icon="@mipmap/launcher_icon"
             android:label="StudentLab">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -102,7 +102,7 @@
             android:targetActivity=".MainActivity"
             android:exported="true"
             android:enabled="false"
-            android:icon="@mipmap/launcher_icon_torbiera"
+            android:icon="@mipmap/launcher_icon"
             android:label="StudentLab">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -114,7 +114,7 @@
             android:targetActivity=".MainActivity"
             android:exported="true"
             android:enabled="false"
-            android:icon="@mipmap/launcher_icon_focus"
+            android:icon="@mipmap/launcher_icon"
             android:label="StudentLab">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -126,7 +126,7 @@
             android:targetActivity=".MainActivity"
             android:exported="true"
             android:enabled="false"
-            android:icon="@mipmap/launcher_icon_argilla"
+            android:icon="@mipmap/launcher_icon"
             android:label="StudentLab">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -138,7 +138,7 @@
             android:targetActivity=".MainActivity"
             android:exported="true"
             android:enabled="false"
-            android:icon="@mipmap/launcher_icon_kiwi"
+            android:icon="@mipmap/launcher_icon"
             android:label="StudentLab">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -150,7 +150,7 @@
             android:targetActivity=".MainActivity"
             android:exported="true"
             android:enabled="false"
-            android:icon="@mipmap/launcher_icon_pesca"
+            android:icon="@mipmap/launcher_icon"
             android:label="StudentLab">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -162,7 +162,7 @@
             android:targetActivity=".MainActivity"
             android:exported="true"
             android:enabled="false"
-            android:icon="@mipmap/launcher_icon_antartide"
+            android:icon="@mipmap/launcher_icon"
             android:label="StudentLab">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -174,7 +174,7 @@
             android:targetActivity=".MainActivity"
             android:exported="true"
             android:enabled="false"
-            android:icon="@mipmap/launcher_icon_cocco"
+            android:icon="@mipmap/launcher_icon"
             android:label="StudentLab">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -186,7 +186,7 @@
             android:targetActivity=".MainActivity"
             android:exported="true"
             android:enabled="false"
-            android:icon="@mipmap/launcher_icon_laguna"
+            android:icon="@mipmap/launcher_icon"
             android:label="StudentLab">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
