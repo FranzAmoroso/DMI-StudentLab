@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'app_palette.dart';
+import 'look_controller.dart';
 import 'theme_controller.dart';
 
 /// Immagini e colori del marchio legati al tema: mascotte (vestiti, cappello,
@@ -16,9 +17,10 @@ class StudentLabBrand {
   static StudentLabTheme get _theme => StudentLabThemeController.instance.theme;
 
   static String _asset(String name, String original) {
-    final theme = _theme;
-    if (theme == StudentLabTheme.notte) return original;
-    return 'assets/mascot/themes/${theme.id}_$name.webp';
+    // v42: mascotte e logo possono essere scelti a parte (StudentLabLook).
+    final StudentLabLook look = StudentLabLook.instance;
+    final String id = name == 'favicon' ? look.logoId : look.mascotId;
+    return StudentLabLook.assetFor(id, name, original);
   }
 
   static String get wolf => _asset('studentlab_wolf', 'assets/mascot/studentlab_wolf.png');

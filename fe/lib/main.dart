@@ -12,6 +12,7 @@ import 'local_storage/local_storage.dart';
 import 'services/app_update_service.dart';
 import 'theme/app_icon_service.dart';
 import 'theme/theme_controller.dart';
+import 'package:fe/theme/look_controller.dart';
 import 'theme/nightTheme.dart';
 import 'widgets/studentlab_wolf_wave.dart';
 
@@ -29,6 +30,8 @@ Future<void> main() async {
   // Tema scelto su questo dispositivo (Notte se non c'è): va letto prima
   // di disegnare la schermata iniziale, che usa mascotte e colori del tema.
   await StudentLabThemeController.instance.load();
+  // v42: mascotte, logo e icona scelti a parte (prima di disegnare la schermata iniziale).
+  await StudentLabLook.instance.load();
   await StudentLabAppIcon.instance.start();
 
   runApp(const MyApp());
@@ -163,7 +166,6 @@ class _AppStartupGateState extends State<AppStartupGate> {
   bool _loading = true;
   bool _optionalUpdateShown = false;
   AppUpdateInfo? _updateInfo;
-  String? _error;
 
   @override
   void initState() {
@@ -175,7 +177,6 @@ class _AppStartupGateState extends State<AppStartupGate> {
     if (mounted) {
       setState(() {
         _loading = true;
-        _error = null;
       });
     }
 
@@ -207,7 +208,7 @@ class _AppStartupGateState extends State<AppStartupGate> {
 
       setState(() {
         _loading = false;
-        _error = _cleanError(e);
+        debugPrint('Controllo aggiornamenti: ${_cleanError(e)}');
       });
     }
   }
