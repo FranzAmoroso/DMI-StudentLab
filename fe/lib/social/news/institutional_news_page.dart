@@ -79,6 +79,8 @@ class _InstitutionalNewsPageState extends State<InstitutionalNewsPage> {
 
   String _departmentKey(String value) {
     final String text = value.trim().toLowerCase();
+    final String? alias = _departmentAlias[text];
+    if (alias != null) return alias;
     if (text == 'dmi' || text.contains('matematica e informatica')) return 'dmi';
     if (text == 'dsbga' || text.contains('scienze biologiche, geologiche')) return 'dsbga';
     return text;
@@ -92,10 +94,14 @@ class _InstitutionalNewsPageState extends State<InstitutionalNewsPage> {
     if (RegExp(r'\bl[ -]?13\b').hasMatch(text) || text == 'scienze biologiche') return 'l-13';
     if (RegExp(r'\bl[ -]?31\b').hasMatch(text) || text == 'informatica' ||
         text == 'scienze e tecnologie informatiche') return 'l-31';
+    final RegExpMatch? generic = RegExp(r'\b(lm|l)[ -]?(\d{1,3})\b').firstMatch(text);
+    if (generic != null) return '${generic.group(1)}-${generic.group(2)}';
     return text;
   }
 
   String _courseLabel(String value) {
+    final String? fromSources = _sourceCourses[_courseKey(value)];
+    if (fromSources != null) return fromSources;
     const Map<String, String> names = {
       'l-31': 'Informatica L-31', 'lm-18': 'Informatica magistrale (LM-18)',
       'l-35': 'Matematica L-35', 'lm-40': 'Matematica magistrale (LM-40)',
@@ -109,11 +115,49 @@ class _InstitutionalNewsPageState extends State<InstitutionalNewsPage> {
       .replaceAll(RegExp(r'[^a-zà-ÿ0-9]+'), ' ')
       .trim();
 
+  // Fonti degli avvisi dal server: codice → nome di dipartimenti e corsi.
+  Map<String, String> _sourceDepartments = <String, String>{};
+  Map<String, String> _sourceCourses = <String, String>{};
+  final Map<String, String> _departmentAlias = <String, String>{};
+
+  Future<void> _loadSources() async {
+    try {
+      final List<Map<String, dynamic>> rows = await _newsApi.getNoticeSources();
+      final Map<String, String> departments = <String, String>{};
+      final Map<String, String> courses = <String, String>{};
+      for (final Map<String, dynamic> row in rows) {
+        final String dept = '${row['department'] ?? ''}'.trim();
+        final String deptName = '${row['department_name'] ?? ''}'.trim();
+        final String course = '${row['course'] ?? ''}'.trim();
+        final String courseName = '${row['course_name'] ?? ''}'.trim();
+        if (dept.isNotEmpty) {
+          _departmentAlias[dept.toLowerCase()] = dept.toLowerCase();
+          if (deptName.isNotEmpty) _departmentAlias[deptName.toLowerCase()] = dept.toLowerCase();
+          departments[dept.toLowerCase()] = deptName.isEmpty ? dept : deptName;
+        }
+        if (course.isNotEmpty) {
+          courses[course.toLowerCase()] = courseName.isEmpty ? course : courseName;
+          _courseDepartment[course.toLowerCase()] = dept.toLowerCase();
+        }
+      }
+      if (!mounted || departments.isEmpty) return;
+      setState(() {
+        _sourceDepartments = departments;
+        _sourceCourses = courses;
+      });
+    } catch (_) {
+      // Senza l'elenco restano i filtri di sempre.
+    }
+  }
+
+  final Map<String, String> _courseDepartment = <String, String>{};
+
   @override
   void initState() {
     super.initState();
     _session.addListener(_onSessionChanged);
     _applyMyPath();
+    _loadSources();
     _load();
   }
 
@@ -225,28 +269,19 @@ class _InstitutionalNewsPageState extends State<InstitutionalNewsPage> {
     if (_selectedTeacher != null && _teacherKey(notice.teacher ?? '') != _teacherKey(_selectedTeacher!)) {
       return false;
     }
-    final source = Uri.tryParse(notice.sourceUrl ?? notice.originalUrl);
-    if (source == null) return false;
-    final path = source.path.toLowerCase().replaceFirst('/it/corsi/', '/corsi/');
-    final courseMatch = RegExp(r'^/corsi/(l-31|l-35|lm-18|lm-40|l-13)/(?:avvisi|avvisi-docente)(?:/|$)')
-        .firstMatch(path);
-    final courseCode = courseMatch?.group(1) ??
-        (source.host.toLowerCase() == 'www.unict.it' && notice.course != null
-            ? _courseKey(notice.course!) : null);
-    final sourceDepartment = courseCode == 'l-13' ? 'dsbga' : 'dmi';
-    final host = source.host.toLowerCase();
+    // Dipartimento e corso li decide il server dalla pagina elenco di provenienza.
+    final String? noticeCourse = (notice.course ?? '').trim().isEmpty ? null : _courseKey(notice.course!);
+    final String? noticeDepartment =
+        (notice.department ?? '').trim().isEmpty ? null : _departmentKey(notice.department!);
     if (_selectedCourse != null) {
-      if (courseCode == null || _courseKey(_selectedCourse!) != courseCode ||
-          (host != 'www.unict.it' &&
-              host != (courseCode == 'l-13' ? 'www.dsbga.unict.it' : 'web.dmi.unict.it'))) {
+      if (noticeCourse == null || _courseKey(_selectedCourse!) != noticeCourse) return false;
+      if (_selectedDepartment != null &&
+          (noticeDepartment == null || _departmentKey(_selectedDepartment!) != noticeDepartment)) {
         return false;
       }
-      if (_selectedDepartment != null && _departmentKey(_selectedDepartment!) != sourceDepartment) return false;
     } else if (_selectedDepartment != null) {
       return false; // Nessun feed ufficiale autonomo per il dipartimento.
-    } else if (notice.course != null || host != 'www.unict.it' ||
-        !(path == '/it/news' || path == '/it/news/' ||
-          RegExp(r'^/it/(?:[^/]+/)?news/[^/]+').hasMatch(path))) {
+    } else if (noticeCourse != null || noticeDepartment != null) {
       return false;
     }
     final String search = _searchController.text.trim().toLowerCase();
@@ -334,10 +369,12 @@ class _InstitutionalNewsPageState extends State<InstitutionalNewsPage> {
   }
 
   List<String> get _departments {
-    final Map<String, String> values = {
-      'dmi': 'Dipartimento di Matematica e Informatica',
-      'dsbga': 'Dipartimento di Scienze Biologiche, Geologiche e Ambientali',
-    };
+    final Map<String, String> values = _sourceDepartments.isNotEmpty
+        ? Map<String, String>.of(_sourceDepartments)
+        : <String, String>{
+            'dmi': 'Dipartimento di Matematica e Informatica',
+            'dsbga': 'Dipartimento di Scienze Biologiche, Geologiche e Ambientali',
+          };
     final String current = _currentUser?.department.trim() ?? '';
     if (current.isNotEmpty) values.putIfAbsent(_departmentKey(current), () => current);
     for (final PublicNews news in _items) {
@@ -354,12 +391,20 @@ class _InstitutionalNewsPageState extends State<InstitutionalNewsPage> {
 
   List<String> get _courses {
     final Map<String, String> values = {};
-    if (_selectedDepartment == null || _departmentKey(_selectedDepartment!) == 'dmi') {
+    if (_sourceCourses.isNotEmpty) {
+      _sourceCourses.forEach((String code, String name) {
+        if (_selectedDepartment == null ||
+            _courseDepartment[code] == _departmentKey(_selectedDepartment!)) {
+          values[code] = name;
+        }
+      });
+    } else if (_selectedDepartment == null || _departmentKey(_selectedDepartment!) == 'dmi') {
       values.addAll(const {'l-31': 'Informatica L-31',
         'lm-18': 'Informatica magistrale (LM-18)',
         'l-35': 'Matematica L-35', 'lm-40': 'Matematica magistrale (LM-40)'});
     }
-    if (_selectedDepartment == null || _departmentKey(_selectedDepartment!) == 'dsbga') {
+    if (_sourceCourses.isEmpty &&
+        (_selectedDepartment == null || _departmentKey(_selectedDepartment!) == 'dsbga')) {
       values['l-13'] = 'Scienze Biologiche L-13';
     }
     final String current = _currentUser?.course.trim() ?? '';
@@ -1262,7 +1307,7 @@ class _DmiNoticeDetailPage extends StatelessWidget {
             onPressed: () async {
               final Uri? url = Uri.tryParse(notice.originalUrl);
               if (url == null || url.scheme != 'https' ||
-                  !const ['web.dmi.unict.it', 'www.dsbga.unict.it', 'www.unict.it'].contains(url.host)) return;
+                  url.host.isEmpty) return;
               if (!await launchUrl(url, mode: LaunchMode.externalApplication) && context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Impossibile aprire l’avviso originale.')));
               }

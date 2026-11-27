@@ -4987,3 +4987,7 @@ app.include_router(public_catalog_router)
 # Promozione a docente: richiesta dello studente dal profilo, decisione dell'admin.
 from routes.teacher_promotion import router as teacher_promotion_router  # noqa: E402
 app.include_router(teacher_promotion_router)
+
+# Fonti degli avvisi gestite dall'admin (Admin Panel → Istituzione).
+from routes.notice_sources import router as notice_sources_router  # noqa: E402
+app.include_router(notice_sources_router)

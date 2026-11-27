@@ -19,6 +19,7 @@ import 'admin_hub_page.dart';
 import '../../services/teacher_promotion_api_service.dart';
 
 import 'admin_news_manage_page.dart';
+import 'admin_notice_sources_page.dart';
 
 import '../news/public_news_editor_page.dart';
 
@@ -642,10 +643,11 @@ class _AdminPanelPageState extends State<AdminPanelPage> {
                   builder: (_) => const AdminNewsManagePage(),
                 ),
                 _newsReportsEntry,
-                const AdminHubEntry.comingSoon(
+                AdminHubEntry(
                   icon: Icons.rss_feed_rounded,
                   title: 'Fonti degli avvisi',
-                  description: 'Siti di ateneo e dipartimenti da cui arrivano gli avvisi (oggi DMI e DSBGA).',
+                  description: 'Pagine elenco dei siti di ateneo, dipartimenti e corsi da cui arrivano gli avvisi.',
+                  builder: (_) => const AdminNoticeSourcesPage(),
                 ),
               ]),
               AdminHubGroup(title: 'Calendario e domande', entries: [

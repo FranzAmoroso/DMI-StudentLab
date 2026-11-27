@@ -36,7 +36,7 @@ import 'package:fe/social/notifications/notifications_page.dart';
 
 import 'package:fe/social/admin/admin_panel_page.dart';
 
-import 'package:fe/social/teacher/teachear_area_page.dart';
+import 'package:fe/social/teacher/teacher_area_page.dart';
 
 
 import 'package:fe/widgets/studentlab_ui/studentlab_nav.dart';

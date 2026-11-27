@@ -21,7 +21,7 @@ import 'auth/registration_intro_page.dart';
 import 'auth/account_security_page.dart';
 
 import 'admin/admin_panel_page.dart';
-import 'teacher/teachear_area_page.dart';
+import 'teacher/teacher_area_page.dart';
 
 import 'news/private_news_page.dart';
 import 'news/institutional_news_page.dart';
