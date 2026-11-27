@@ -2171,6 +2171,11 @@ class ApiService {
       },
     );
 
+    // v45: token rifiutato → sessione scaduta (diverso da rete assente).
+    if (response.statusCode == 401 || response.statusCode == 403) {
+      throw const ApiUnauthorizedException();
+    }
+
     final Map<String, dynamic> data = _decodeMapResponse(
       response,
       'Errore caricamento utente corrente',
@@ -4621,4 +4626,13 @@ class ApiService {
     );
     return _decodeMapResponse(response, 'Errore gestione richiesta materiale');
   }
+}
+
+/// Il server ha rifiutato il token (401/403): la sessione è scaduta.
+/// Serve per distinguerla da un errore di rete, che non deve disconnettere.
+class ApiUnauthorizedException implements Exception {
+  const ApiUnauthorizedException();
+
+  @override
+  String toString() => 'La sessione è scaduta. Accedi di nuovo.';
 }

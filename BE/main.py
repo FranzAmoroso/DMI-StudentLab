@@ -4983,3 +4983,7 @@ app.include_router(student_temporary_transfers_router)
 # v30: impostazioni pubbliche del catalogo (partenza delle Dispense per gli ospiti).
 from routes.admin_catalog_structure import public_catalog_router  # noqa: E402
 app.include_router(public_catalog_router)
+
+# Promozione a docente: richiesta dello studente dal profilo, decisione dell'admin.
+from routes.teacher_promotion import router as teacher_promotion_router  # noqa: E402
+app.include_router(teacher_promotion_router)

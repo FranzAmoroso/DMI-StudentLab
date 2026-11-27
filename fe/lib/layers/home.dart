@@ -86,6 +86,9 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
 
   bool _navbarVisible = true;
 
+  // v45: utente dell'ultimo aggiornamento, per accorgersi del cambio account.
+  int? _lastAuthUserId;
+
   @override
 
   void initState() {
@@ -194,6 +197,18 @@ super.dispose();
 
       return;
 
+    }
+
+    // Cambio account: via subito permessi e notifiche dell'account di prima.
+    final int? authUserId = _authSession.currentUserId;
+    if (authUserId != _lastAuthUserId) {
+      _lastAuthUserId = authUserId;
+      setState(() {
+        _adminAccess = false;
+        _teacherAccess = false;
+        _unreadNotificationCount = 0;
+        StudentLabNavCounters.instance.notifications = 0;
+      });
     }
 
     _pendingToResume = null;

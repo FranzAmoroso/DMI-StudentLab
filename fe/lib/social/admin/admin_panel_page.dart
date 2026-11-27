@@ -40,6 +40,7 @@ import 'admin_security_page.dart';
 import 'admin_support_sessions_page.dart';
 
 import 'admin_teachers_page.dart';
+import 'admin_teacher_promotions_page.dart';
 import 'admin_institutional_tutors_page.dart';
 import 'admin_student_verifications_page.dart';
 
@@ -592,6 +593,12 @@ class _AdminPanelPageState extends State<AdminPanelPage> {
           },
         ),
 
+        _AdminModuleCard(
+          icon: Icons.upgrade_rounded,
+          title: 'Promozioni a docente',
+          description: 'Studenti che chiedono di diventare docenti: approva o rifiuta.',
+          onTap: () => _openProtectedPage(const AdminTeacherPromotionsPage()),
+        ),
         _AdminModuleCard(
           icon: Icons.cast_for_education_outlined,
 

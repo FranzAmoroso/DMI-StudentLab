@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'package:fe/services/account_store.dart';
+import 'package:fe/social/auth/account_switcher_sheet.dart';
 import 'package:fe/social/social_models.dart';
 import 'package:fe/social/widgets/studentlab_user_avatar.dart';
 import 'package:fe/theme/app_palette.dart';
@@ -40,8 +42,9 @@ class StudentLabAccountMenuActions {
 /// Menu account di StudentLab, uguale in tutte le pagine.
 ///
 /// - **Ospite:** Accedi · Registrati · Tema dell'app.
+/// - **Ospite con account salvati:** anche «Account salvati».
 /// - **Con l'account:** Profilo · Tema dell'app · Colleghi · Gruppi ·
-///   (Area docente) · (Admin Panel) · Esci.
+///   (Area docente) · (Admin Panel) · Cambia account · Esci.
 ///
 /// Colori dalla palette del tema scelto. Le voci «Area docente» e
 /// «Admin Panel» compaiono solo se la pagina le abilita: i permessi veri
@@ -79,6 +82,13 @@ Future<void> showStudentLabAccountMenu(
                 subtitle: 'Crea il tuo profilo StudentLab',
                 onTap: () => go(() => actions.onRegister()),
               ),
+              if (!AccountStore.instance.isEmpty)
+                StudentLabMenuTile(
+                  icon: Icons.switch_account_rounded,
+                  label: 'Account salvati',
+                  subtitle: 'Rientra in un account di questo dispositivo',
+                  onTap: () => go(() => showStudentLabAccountSwitcher(context)),
+                ),
               StudentLabMenuTile(
                 icon: Icons.palette_outlined,
                 label: 'Tema dell’app',
@@ -127,6 +137,12 @@ Future<void> showStudentLabAccountMenu(
                   subtitle: 'Gestione e strumenti amministrativi',
                   onTap: () => go(actions.onAdminPanel),
                 ),
+              StudentLabMenuTile(
+                icon: Icons.switch_account_rounded,
+                label: 'Cambia account',
+                subtitle: 'Passa a un altro account o aggiungine uno',
+                onTap: () => go(() => showStudentLabAccountSwitcher(context)),
+              ),
               Divider(height: 1, color: p.pureWhite.withValues(alpha: 0.08)),
               StudentLabMenuTile(
                 icon: Icons.logout_rounded,

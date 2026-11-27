@@ -34,3 +34,35 @@
 - Ogni alias deve avere la sua icona: launcher_icon_notte, _ardesia, _terra, … _laguna, _set_rosso, _set_blu, _set_verde.
 - Se più alias hanno lo stesso @mipmap/launcher_icon, flutter_launcher_icons li ha sovrascritti: mandare l'output a Claude.
 - Motivo: durante la v42 l'alias Laguna non era come atteso.
+
+## StudentLab sul desktop Linux (dopo git clone o pull)
+Una volta sola, le librerie:
+  sudo apt install clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev libjsoncpp-dev libsqlite3-dev
+  (serve anche un portachiavi attivo, GNOME Keyring, per l'accesso salvato)
+
+Compila e installa (ogni volta che aggiorni il codice):
+  cd fe && flutter pub get && flutter build linux --release
+  rm -rf ~/.local/share/studentlab && cp -r build/linux/x64/release/bundle ~/.local/share/studentlab
+  cp assets/icons/app_icon.png ~/.local/share/studentlab/icon.png
+
+Collegamento nel menu e sulla Scrivania (una volta sola):
+  cat > ~/.local/share/applications/net.studentlab.app.desktop <<DESK
+  [Desktop Entry]
+  Type=Application
+  Name=StudentLab
+  Comment=Studia con StudentLab
+  Exec=$HOME/.local/share/studentlab/StudentLab
+  Icon=$HOME/.local/share/studentlab/icon.png
+  StartupWMClass=net.studentlab.app
+  Categories=Education;
+  Terminal=false
+  DESK
+  update-desktop-database ~/.local/share/applications
+  D="$(xdg-user-dir DESKTOP)"; cp ~/.local/share/applications/net.studentlab.app.desktop "$D/"
+  chmod +x "$D/net.studentlab.app.desktop"; gio set "$D/net.studentlab.app.desktop" metadata::trusted true
+
+Riferimenti:
+- nome dell'eseguibile: StudentLab (BINARY_NAME in fe/linux/CMakeLists.txt)
+- id: net.studentlab.app (APPLICATION_ID): collega la finestra all'icona nel dock
+- per cambiare icona: fe/tool/cambia_icona.sh rosso|blu|verde|default
+- se l'icona non si aggiorna: esci e rientra nella sessione, oppure tasto destro sull'icona → Consenti avvio
