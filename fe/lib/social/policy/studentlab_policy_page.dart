@@ -32,7 +32,9 @@ class StudentLabPolicyPage extends StatefulWidget {
 
   const StudentLabPolicyPage({super.key, this.requireAcceptance = false});
 
-  static const String policyVersion = '2.0';
+  /// Versione registrata dal server con l'accettazione: non si mostra all'utente.
+  /// Resta 1.0 fino alla pubblicazione; dopo, si alza insieme a StudentLab_POLICY_VERSION sul server.
+  static const String policyVersion = '1.0';
   static const String effectiveDate = '28 novembre 2026';
   static const String controllerName = 'Franz Amoroso';
   static const String controllerEmail = 'studentlabdmi@gmail.com';
@@ -232,7 +234,7 @@ class StudentLabPolicyDocument extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           const Text(
-            'Versione ${StudentLabPolicyPage.policyVersion} • In vigore dal ${StudentLabPolicyPage.effectiveDate}',
+            'Aggiornata il ${StudentLabPolicyPage.effectiveDate}',
             style: TextStyle(color: Color(0xFF6B7280), fontSize: 12),
           ),
           const SizedBox(height: 14),
@@ -362,7 +364,7 @@ class StudentLabPolicyDocument extends StatelessWidget {
           const _PolicySection(
             title: '18. Se queste regole cambiano',
             body:
-                'Se cambiano in modo importante, l’app te lo mostra e ti chiede di leggerle e accettarle di nuovo. Versione e data sono sempre in cima a questa pagina.',
+                'Se cambiano in modo importante, l’app te lo mostra e ti chiede di leggerle e accettarle di nuovo. La data dell’ultimo aggiornamento è sempre in cima a questa pagina.',
           ),
           const _PolicySection(
             title: '19. Presa visione',

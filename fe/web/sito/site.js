@@ -62,18 +62,50 @@
     }
   });
 
-  // Avviso cookie: compare una volta sola; la scelta resta in questo browser.
-  var bar = document.getElementById('cookiebar');
-  if (bar) {
-    var seen = false;
-    try { seen = localStorage.getItem('studentlab.avviso_cookie') === '1'; } catch (e) { seen = false; }
-    if (!seen) bar.hidden = false;
-    var ok = document.getElementById('cookieok');
-    if (ok) ok.addEventListener('click', function () {
-      try { localStorage.setItem('studentlab.avviso_cookie', '1'); } catch (e) {}
-      bar.hidden = true;
-    });
+  // Consenso cookie, come negli altri siti: Accetta tutti / Rifiuta / Personalizza.
+  // La scelta resta in questo browser e si richiede dopo 6 mesi o se cambia la versione.
+  // Gli script facoltativi (oggi nessuno) devono partire solo se window.studentlabConsent.allows('stats'|'ext').
+  var KEY = 'studentlab.consenso', VERSION = 1, MAX_AGE = 1000 * 60 * 60 * 24 * 182;
+  var banner = document.getElementById('consent'), prefs = document.getElementById('prefs');
+  function read() {
+    try { var c = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (c && c.v === VERSION && Date.now() - c.at < MAX_AGE) return c; } catch (e) {}
+    return null;
   }
+  function save(stats, ext) {
+    var c = { v: VERSION, at: Date.now(), necessary: true, stats: !!stats, ext: !!ext };
+    try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {}
+    if (banner) banner.hidden = true;
+    if (prefs) prefs.hidden = true;
+    document.dispatchEvent(new CustomEvent('studentlab:consent', { detail: c }));
+    return c;
+  }
+  window.studentlabConsent = {
+    get: read,
+    allows: function (k) { var c = read(); return !!(c && c[k]); },
+    open: function () {
+      var c = read() || {};
+      var s = document.getElementById('c-stats'), x = document.getElementById('c-ext');
+      if (s) s.checked = !!c.stats; if (x) x.checked = !!c.ext;
+      if (prefs) prefs.hidden = false;
+    }
+  };
+  document.querySelectorAll('[data-consent]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var a = b.getAttribute('data-consent');
+      if (a === 'accept') save(true, true);
+      else if (a === 'reject') save(false, false);
+      else if (a === 'custom') window.studentlabConsent.open();
+      else if (a === 'save') save(document.getElementById('c-stats').checked, document.getElementById('c-ext').checked);
+    });
+  });
+  document.querySelectorAll('[data-open-consent]').forEach(function (a) {
+    a.addEventListener('click', function (ev) { ev.preventDefault(); window.studentlabConsent.open(); });
+  });
+  if (prefs) prefs.addEventListener('click', function (ev) { if (ev.target === prefs) prefs.hidden = true; });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && prefs && !prefs.hidden) prefs.hidden = true; });
+  if (location.hash === '#preferenze-cookie') window.studentlabConsent.open();
+  else if (banner && !read()) banner.hidden = false;
 
   // Badge Google Play: se c'è l'immagine ufficiale la usa, altrimenti resta il badge di testo.
   var cfg = window.STUDENTLAB_DOWNLOADS || {};

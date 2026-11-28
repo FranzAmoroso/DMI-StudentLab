@@ -3,7 +3,7 @@
 window.STUDENTLAB_DOWNLOADS = {
   // Badge ufficiale di Google Play: scaricalo da https://play.google.com/intl/it/badges/ , salvalo come
   // fe/web/sito/google-play-badge.png e togli il commento qui sotto. Finché è null si vede il badge di testo nero.
-  playBadge: null /* '/sito/google-play-badge.png' */,
+  playBadge: '/sito/google-play-badge.png',
   android: { name: 'Android · telefono e tablet', hint: 'Scaricala da Google Play: si installa e si aggiorna da sola.',
              cta: 'Apri Google Play', label: 'Google Play',
              url: null /* 'https://play.google.com/store/apps/details?id=net.studentlab.app' */ },

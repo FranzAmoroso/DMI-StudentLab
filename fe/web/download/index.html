@@ -31,19 +31,38 @@
 </div>
 <p class="fine">Scaricando e usando StudentLab accetti i <a href="/termini/">Termini d’uso</a>. I dati sono trattati come descritto nell’<a href="/privacy/">Informativa</a>.</p>
 </div></section>
-<div class="cookiebar" id="cookiebar" hidden role="region" aria-label="Avviso sui cookie">
-<p>StudentLab usa <b>solo cookie tecnici</b>, necessari al funzionamento: niente pubblicità né tracciamento. <a href="/cookie/">Cookie</a> · <a href="/privacy/">Privacy</a></p>
-<button type="button" class="btn gold" id="cookieok">Ho capito</button>
+<div class="consent" id="consent" hidden role="dialog" aria-modal="false" aria-labelledby="consent-t">
+<button type="button" class="x" data-consent="reject" aria-label="Chiudi: solo strumenti necessari">×</button>
+<h3 id="consent-t">Rispettiamo la tua privacy</h3>
+<p>Usiamo strumenti tecnici necessari per far funzionare il sito e ricordare le tue scelte. Altri strumenti (statistiche, contenuti di terze parti) partirebbero <b>solo con il tuo consenso</b>: oggi StudentLab non ne usa. Puoi cambiare idea quando vuoi da «Preferenze cookie» in fondo alla pagina. <a href="/cookie/">Cookie policy</a> · <a href="/privacy/">Privacy</a></p>
+<div class="row">
+<button type="button" class="btn ghost2" data-consent="custom">Personalizza</button>
+<span class="sp"></span>
+<button type="button" class="btn ghost2" data-consent="reject">Rifiuta</button>
+<button type="button" class="btn gold" data-consent="accept">Accetta tutti</button>
+</div>
+</div>
+<div class="prefs" id="prefs" hidden role="dialog" aria-modal="true" aria-labelledby="prefs-t">
+<div class="box">
+<h3 id="prefs-t">Preferenze cookie</h3>
+<p class="muted">Scegli cosa può usare StudentLab in questo browser. Gli strumenti necessari non si possono disattivare.</p>
+<label class="opt"><span><b>Necessari</b><small>Ricordano le tue scelte e fanno funzionare il sito. Sempre attivi.</small></span><input type="checkbox" checked disabled><i></i></label>
+<label class="opt"><span><b>Statistiche</b><small>Conteggi anonimi delle visite per migliorare il sito. Oggi non attivi: partiranno solo se li consenti.</small></span><input type="checkbox" id="c-stats"><i></i></label>
+<label class="opt"><span><b>Contenuti esterni</b><small>Video o mappe di altri siti (per esempio YouTube). Oggi non usati: si caricheranno solo se li consenti.</small></span><input type="checkbox" id="c-ext"><i></i></label>
+<div class="row"><button type="button" class="btn ghost2" data-consent="reject">Rifiuta tutti</button><span class="sp"></span><button type="button" class="btn ghost2" data-consent="save">Salva le scelte</button><button type="button" class="btn gold" data-consent="accept">Accetta tutti</button></div>
+</div>
 </div><footer class="foot">
 <div class="wrap cols">
 <div class="about"><a class="brand" href="/root/"><img src="/sito/logo-256.webp" width="44" height="44" alt=""><strong>Student<span>Lab</span></strong></a>
 <p>L’app per studiare all’università: dispense, esercitazioni, calendario e appelli del tuo corso.</p></div>
 <nav aria-label="StudentLab"><h4>StudentLab</h4><a href="/root/">Presentazione</a><a href="/root/#dispositivi">L’app</a><a href="/root/#funzioni">Funzioni</a><a href="/root/#come">Come funziona</a></nav>
 <nav aria-label="Download"><h4>Scarica</h4><a href="/download/">Google Play</a><a href="/download/">Windows</a><a href="/download/">macOS</a><a href="/download/">Linux</a></nav>
-<nav aria-label="Note legali"><h4>Note legali</h4><a href="/privacy/">Privacy</a><a href="/cookie/">Cookie</a><a href="/termini/">Termini d’uso</a><a href="/community/">Regole della community</a><a href="/elimina-account/">Eliminare l’account</a></nav>
-<nav aria-label="Contatti"><h4>Contatti</h4><a href="mailto:studentlabdmi@gmail.com">Scrivici via email</a><a href="/legal/">Tutte le note legali</a></nav>
+<nav aria-label="Aiuto"><h4>Aiuto</h4><a href="mailto:studentlabdmi@gmail.com">Contattaci</a><a href="/elimina-account/">Eliminare l’account</a><a href="/community/">Segnalare un contenuto</a></nav>
 </div>
-<div class="wrap base"><span>© 2026 StudentLab · progetto indipendente nato al DMI dell’Università di Catania</span><a href="#top" class="up">Torna su ↑</a></div>
+<div class="wrap base">
+<div class="baseline"><span>© 2026 StudentLab. Tutti i diritti riservati.</span><a href="#top" class="up">Torna su ↑</a></div>
+<nav class="legal" aria-label="Note legali"><a href="/privacy/">Privacy</a><a href="/cookie/">Cookie</a><a href="/termini/">Termini d’uso</a><a href="/community/">Regole della community</a><a href="/legal/">Note legali</a><a href="/root/#preferenze-cookie" data-open-consent>Preferenze cookie</a></nav>
+</div>
 </footer>
 <script src="/sito/config.js"></script>
 <script src="/sito/site.js" defer></script>
