@@ -39,7 +39,12 @@ class StudentLabAppIcon extends ChangeNotifier with WidgetsBindingObserver {
   String get applied => _applied;
 
   /// Icona che si vuole (tema attivo se l'opzione è accesa, altrimenti Notte).
-  String get wanted => _enabled ? StudentLabLook.instance.iconId : 'notte';
+  String get wanted {
+    if (!_enabled) return 'notte';
+    final String id = StudentLabLook.instance.iconId;
+    // Il tema Oro usa il logo oro su blu notte: è lo stesso disegno del Set Blu.
+    return id == 'oro' ? 'set_blu' : id;
+  }
 
   AppIconState get state {
     if (!_enabled && _applied == 'notte') return AppIconState.off;

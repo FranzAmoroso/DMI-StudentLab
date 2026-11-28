@@ -17,6 +17,7 @@ import 'theme/theme_controller.dart';
 import 'package:fe/theme/look_controller.dart';
 import 'theme/nightTheme.dart';
 import 'widgets/studentlab_wolf_wave.dart';
+import 'web/splash_look.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -34,6 +35,9 @@ Future<void> main() async {
   await StudentLabThemeController.instance.load();
   // v42: mascotte, logo e icona scelti a parte (prima di disegnare la schermata iniziale).
   await StudentLabLook.instance.load();
+  // Sul web: index.html ricorda tema e mascotte per la schermata di caricamento.
+  rememberSplashLook();
+  StudentLabLook.instance.addListener(rememberSplashLook);
   await StudentLabAppIcon.instance.start();
 
   runApp(const MyApp());
@@ -291,6 +295,8 @@ class _AppStartupGateState extends State<AppStartupGate> {
       );
     }
 
+    // Sul web: l'app è pronta, la scena di caricamento di index.html può sfumare.
+    if (!_loading) signalAppReady();
     if (_loading) {
       return const _StartupLoadingPage(key: ValueKey<String>('caricamento'));
     }
@@ -437,7 +443,7 @@ class _StartupLoadingPage extends StatelessWidget {
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          children: [StudentLabWolfSplash(size: 320), SizedBox(height: 20)],
+          children: [StudentLabWolfSplash(size: 320), SizedBox(height: 20), StudentLabLoadingBar()],
         ),
       ),
     );
