@@ -88,14 +88,17 @@ Type=Application
 Version=1.0
 Name=StudentLab
 Comment=Dispense, quiz e piani di studio
-Exec="$DEST/$BIN"
+Exec="$DEST/$BIN" %u
 $ICON_LINE
+MimeType=x-scheme-handler/studentlab;
 Terminal=false
 Categories=Education;
 StartupWMClass=$APP_ID
 EOF
 chmod 644 "$DESKTOP_FILE"
 command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database "$APPS" || true
+# I link studentlab://apri (pulsante «Versione web» del sito) aprono StudentLab. Il browser chiede conferma la prima volta.
+command -v xdg-mime >/dev/null 2>&1 && xdg-mime default "$APP_ID.desktop" x-scheme-handler/studentlab 2>/dev/null || true
 
 # 5. Icona sulla Scrivania, se c'è
 if d="$(desktop_dir)"; then

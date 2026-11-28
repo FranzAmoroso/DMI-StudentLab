@@ -219,7 +219,25 @@
     }
     return web;
   }
-  document.querySelectorAll('a[data-webapp]').forEach(function (a) { a.setAttribute('href', webAppLink()); });
+  // Rete di sicurezza per i browser Android che non capiscono intent:// (o ignorano l'indirizzo di riserva):
+  // se dopo 1,5 secondi la pagina è ancora davanti (l'app non si è aperta), si va alla versione web.
+  function openWebApp(ev) {
+    var link = webAppLink();
+    if (link.indexOf('intent:') !== 0) return;   // non Android: il link normale va bene
+    if (ev) ev.preventDefault();
+    var gone = false;
+    var mark = function () { if (document.hidden) gone = true; };
+    document.addEventListener('visibilitychange', mark);
+    setTimeout(function () {
+      document.removeEventListener('visibilitychange', mark);
+      if (!gone && !document.hidden) window.location.href = location.origin + '/';
+    }, 1500);
+    window.location.href = link;
+  }
+  document.querySelectorAll('a[data-webapp]').forEach(function (a) {
+    a.setAttribute('href', webAppLink());
+    a.addEventListener('click', openWebApp);
+  });
 
   var rec = document.getElementById('rec');
   // Link dei negozi impostati dall'Admin Panel («Aggiornamenti dell'app»): valgono anche qui.
@@ -448,7 +466,7 @@
     if (ok) {
       go.querySelector('span').textContent = b.web ? 'Apri la versione web' : risky(r) ? 'Scarica comunque' : (os === 'android' ? 'Scarica l’APK' : 'Scarica');
       go.className = 'btn ' + (risky(r) ? 'ghost' : 'gold');
-      go.onclick = b.web ? function () { window.location.href = webAppLink(); } : function () { startDownload(b.url); dlg.close(); };
+      go.onclick = b.web ? function () { if (webAppLink().indexOf('intent:') === 0) openWebApp(); else window.location.href = webAppLink(); } : function () { startDownload(b.url); dlg.close(); };
     }
     q(dlg, '[data-cancel]').textContent = ok ? 'Annulla' : 'Chiudi';
     var sha = q(dlg, '[data-sha]'); sha.hidden = !(ok && b.sha256);
@@ -475,7 +493,7 @@
       if (b.url.indexOf('/') === 0 && !b.web) btn.setAttribute('download', ''); else btn.removeAttribute('download');
       label.textContent = b.web ? 'Apri la versione web' : os === 'android' ? 'Scarica l’APK' : 'Scarica per ' + PLAT[os].title;
       meta.textContent = facts(os, b);
-      btn.onclick = function (ev) { var rr = check(os, dev, b); if (risky(rr) || (rr.state === 'other' && dev.os)) { ev.preventDefault(); openDialog(os, true); } };
+      if (b.web) { btn.onclick = openWebApp; } else btn.onclick = function (ev) { var rr = check(os, dev, b); if (risky(rr) || (rr.state === 'other' && dev.os)) { ev.preventDefault(); openDialog(os, true); } };
     } else {
       btn.hidden = false; btn.removeAttribute('href'); btn.removeAttribute('download'); btn.setAttribute('aria-disabled', 'true');
       label.textContent = b.pending ? 'Controllo…' : (os === 'android' ? 'Scarica l’APK' : 'Scarica per ' + PLAT[os].title);
