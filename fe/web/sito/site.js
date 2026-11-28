@@ -423,11 +423,14 @@
     web: ['Tocca «Apri la versione web»: StudentLab si apre in questa scheda.',
           'Accedi con il tuo account, lo stesso dell’app.',
           'Se vuoi averla come un’app: in Chrome o Edge usa «Installa» nella barra degli indirizzi; su iPhone, in Safari, Condividi → «Aggiungi alla schermata Home».'],
-    linux: ['Scarica l’archivio StudentLab-linux-x64.tar.gz.',
-            'Apri il terminale nella cartella dei download ed estrailo: tar -xzf StudentLab-linux-x64.tar.gz',
-            'Installa, senza sudo: bash StudentLab/install_linux.sh',
-            'Trovi StudentLab nel menu delle applicazioni e sulla Scrivania. Per aggiornarla ripeti i passaggi con la versione nuova: i dati restano.',
-            'Per toglierla: bash ~/.local/share/studentlab/install_linux.sh --rimuovi']
+    // I comandi non contengono il nome utente: ~ è la tua cartella personale e xdg-user-dir trova
+    // la cartella dei download in qualsiasi lingua (Scaricati, Downloads…).
+    linux: ['Premi «Scarica» qui sotto: l’archivio StudentLab-linux-x64.tar.gz arriva nella cartella dei download.',
+            { t: 'Apri il terminale (Ctrl+Alt+T) ed entra nella cartella dei download:', c: 'cd "$(xdg-user-dir DOWNLOAD)"' },
+            { t: 'Estrai l’archivio:', c: 'tar -xzf StudentLab-linux-x64.tar.gz' },
+            { t: 'Installa StudentLab, senza sudo:', c: 'bash StudentLab/install_linux.sh' },
+            'La trovi nel menu delle applicazioni e sulla Scrivania. Per aggiornarla ripeti i passaggi con la versione nuova: i dati restano.',
+            { t: 'Per toglierla:', c: 'bash ~/.local/share/studentlab/install_linux.sh --rimuovi' }]
   };
   function risky(r) { return r.state === 'old' || r.state === 'arch'; }
   function startDownload(url) {
@@ -455,7 +458,18 @@
     else if (os === 'ios') f.textContent = 'Su iPhone e iPad le app si installano solo dall’App Store: la versione per iOS arriverà dopo quella Android.';
     else { f.appendChild(soon()); f.appendChild(document.createTextNode(os === 'android' ? ' Il file APK non è ancora pronto: arriverà a breve.' : ' La versione per ' + PLAT[os].title + ' non è ancora pronta.')); }
     var ol = q(dlg, '[data-steps]'); ol.textContent = '';
-    if (!warn) (STEPS[os] || []).forEach(function (s) { ol.appendChild(el('li', null, s)); });
+    if (!warn) (STEPS[os] || []).forEach(function (s) {
+      if (typeof s === 'string') { ol.appendChild(el('li', null, s)); return; }
+      var li = el('li', null, s.t);
+      var box = el('div', 'cmd'), code = el('code', null, s.c), cp = el('button', 'copy', 'Copia');
+      cp.type = 'button';
+      cp.addEventListener('click', function () {
+        var done = function () { cp.textContent = 'Copiato ✓'; setTimeout(function () { cp.textContent = 'Copia'; }, 1600); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s.c).then(done, function () {});
+        else { var r2 = document.createRange(); r2.selectNodeContents(code); var sl = window.getSelection(); sl.removeAllRanges(); sl.addRange(r2); }
+      });
+      box.appendChild(code); box.appendChild(cp); li.appendChild(box); ol.appendChild(li);
+    });
     ol.hidden = warn || !ol.children.length || (os !== 'ios' && !ok);
     var c = q(dlg, '[data-compat]'), msg = ok ? compatText(os, r) : null;
     c.className = 'compat ' + (risky(r) ? 'no' : r.state === 'other' ? 'info' : 'yes');
@@ -493,7 +507,10 @@
       if (b.url.indexOf('/') === 0 && !b.web) btn.setAttribute('download', ''); else btn.removeAttribute('download');
       label.textContent = b.web ? 'Apri la versione web' : os === 'android' ? 'Scarica l’APK' : 'Scarica per ' + PLAT[os].title;
       meta.textContent = facts(os, b);
-      if (b.web) { btn.onclick = openWebApp; } else btn.onclick = function (ev) { var rr = check(os, dev, b); if (risky(rr) || (rr.state === 'other' && dev.os)) { ev.preventDefault(); openDialog(os, true); } };
+      if (b.web) { btn.onclick = openWebApp; }
+      else if (os === 'linux' || os === 'windows' || os === 'macos') {
+        btn.onclick = function (ev) { ev.preventDefault(); openDialog(os, risky(check(os, dev, b))); };
+      } else btn.onclick = function (ev) { var rr = check(os, dev, b); if (risky(rr) || (rr.state === 'other' && dev.os)) { ev.preventDefault(); openDialog(os, true); } };
     } else {
       btn.hidden = false; btn.removeAttribute('href'); btn.removeAttribute('download'); btn.setAttribute('aria-disabled', 'true');
       label.textContent = b.pending ? 'Controllo…' : (os === 'android' ? 'Scarica l’APK' : 'Scarica per ' + PLAT[os].title);

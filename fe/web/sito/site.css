@@ -210,6 +210,10 @@ a.pl[href]:hover{border-color:rgba(242,210,143,.6);background:rgba(217,174,98,.0
 .dlg .facts:empty{display:none}
 .steps-dl{margin:16px 0 0;padding:16px 18px 16px 40px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(242,210,143,.14);color:var(--on-dark);font-size:15px;line-height:1.5;display:grid;gap:8px}
 .steps-dl[hidden]{display:none}
+.steps-dl .cmd{display:flex;align-items:center;gap:8px;margin-top:6px;background:#060A16;border:1px solid rgba(242,210,143,.18);border-radius:10px;padding:8px 8px 8px 12px}
+.steps-dl .cmd code{flex:1;font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#F3EBDD;white-space:pre-wrap;word-break:break-all}
+.steps-dl .copy{flex:none;font:inherit;font-size:12px;font-weight:800;cursor:pointer;border-radius:8px;padding:5px 10px;border:1px solid rgba(242,210,143,.35);background:transparent;color:var(--gold2)}
+.steps-dl .copy:hover{background:rgba(242,210,143,.12)}
 .steps-dl li::marker{color:var(--gold2);font-weight:800}
 .tag[hidden]{display:none}
 .dlg-act{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
