@@ -31,7 +31,6 @@ class _InstitutionalNewsPageState extends State<InstitutionalNewsPage> {
   List<PublicNews> _items = [];
   List<DmiExternalNotice> _officialNotices = [];
   List<String> _availableTeachers = [];
-  bool _hasOfficialSource = false;
   bool _loading = true;
   bool _loadingMore = false;
   String? _error;
@@ -251,7 +250,6 @@ class _InstitutionalNewsPageState extends State<InstitutionalNewsPage> {
                     _teacherKey(news.author.fullName): news.author.fullName,
               }.values.toList()..sort());
         _officialNotices = official.where(_matchesOfficialNotice).toList();
-        _hasOfficialSource = official.isNotEmpty;
         _total = manualSubject == null ? result.total : items.length;
         _offset = result.items.length;
         _loading = false;
@@ -424,21 +422,6 @@ class _InstitutionalNewsPageState extends State<InstitutionalNewsPage> {
     return values.values.toList()..sort();
   }
 
-  List<_SubjectFilterValue> get _subjects {
-    final Map<String, _SubjectFilterValue> values = {};
-    for (final PublicNews news in _items) {
-      final String name = news.subjectName.trim();
-      if (name.isEmpty) continue;
-      values[name.toLowerCase()] = _SubjectFilterValue(
-        id: news.subjectId,
-        name: name,
-      );
-    }
-    final List<_SubjectFilterValue> result = values.values.toList()
-      ..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
-    return result;
-  }
-
   Future<void> _selectStringFilter({
     required String title,
     required List<String> values,
@@ -577,109 +560,6 @@ class _InstitutionalNewsPageState extends State<InstitutionalNewsPage> {
     manualController.dispose();
     if (result == null || !mounted) return;
     onSelected(result.trim().isEmpty ? null : result.trim());
-    await _load();
-  }
-
-  Future<void> _selectSubjectFilter() async {
-    final TextEditingController manualController =
-        TextEditingController(text: _selectedSubjectName ?? '');
-
-    final _SubjectFilterValue? result =
-        await showModalBottomSheet<_SubjectFilterValue>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: AppColors.eleganceDeepNavy,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
-      ),
-      builder: (BuildContext sheetContext) {
-        return SafeArea(
-          child: Padding(
-            padding: EdgeInsets.fromLTRB(
-              18,
-              16,
-              18,
-              18 + MediaQuery.viewInsetsOf(sheetContext).bottom,
-            ),
-            child: SizedBox(
-              height: MediaQuery.sizeOf(sheetContext).height * 0.65,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Seleziona materia',
-                    style: TextStyle(
-                      color: AppColors.pureWhite,
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  ListTile(
-                    leading: const Icon(Icons.filter_alt_off_outlined),
-                    title: Text(
-                      'Qualsiasi materia',
-                      style: TextStyle(color: AppColors.pureWhite),
-                    ),
-                    onTap: () => Navigator.pop(
-                      sheetContext,
-                      const _SubjectFilterValue(id: null, name: ''),
-                    ),
-                  ),
-                  Expanded(
-                    child: ListView(
-                      children: [
-                        for (final _SubjectFilterValue subject in _subjects)
-                          ListTile(
-                            leading: Icon(
-                              Icons.menu_book_outlined,
-                              color: AppColors.materialSky,
-                            ),
-                            title: Text(
-                              subject.name,
-                              style: TextStyle(color: AppColors.pureWhite),
-                            ),
-                            onTap: () => Navigator.pop(sheetContext, subject),
-                          ),
-                        Divider(color: AppColors.white10),
-                        TextField(
-                          controller: manualController,
-                          style: TextStyle(color: AppColors.pureWhite),
-                          decoration: const InputDecoration(
-                            labelText: 'Materia manuale',
-                            prefixIcon: Icon(Icons.edit_outlined),
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        ElevatedButton(
-                          onPressed: () {
-                            final String value = manualController.text.trim();
-                            if (value.isEmpty) return;
-                            Navigator.pop(
-                              sheetContext,
-                              _SubjectFilterValue(id: null, name: value),
-                            );
-                          },
-                          child: const Text('Usa valore manuale'),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        );
-      },
-    );
-
-    manualController.dispose();
-    if (result == null || !mounted) return;
-
-    setState(() {
-      _selectedSubjectId = result.id;
-      _selectedSubjectName = result.name.isEmpty ? null : result.name;
-    });
     await _load();
   }
 
@@ -1634,16 +1514,6 @@ class _StateCard extends StatelessWidget {
       ),
     );
   }
-}
-
-class _SubjectFilterValue {
-  final int? id;
-  final String name;
-
-  const _SubjectFilterValue({
-    required this.id,
-    required this.name,
-  });
 }
 
 class _PublicNewsReportSheet extends StatefulWidget {

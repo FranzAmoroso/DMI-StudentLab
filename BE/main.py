@@ -4991,3 +4991,7 @@ app.include_router(teacher_promotion_router)
 # Fonti degli avvisi gestite dall'admin (Admin Panel → Istituzione).
 from routes.notice_sources import router as notice_sources_router  # noqa: E402
 app.include_router(notice_sources_router)
+
+# Continuità di accesso e punti (Admin Panel → Account).
+from routes.user_engagement import router as user_engagement_router  # noqa: E402
+app.include_router(user_engagement_router)

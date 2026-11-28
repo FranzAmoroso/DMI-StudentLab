@@ -2081,18 +2081,6 @@ class _SocialUserProfilePageState extends State<SocialUserProfilePage> {
     ).push(MaterialPageRoute(builder: (_) => ContactUserPage(user: _user)));
   }
 
-  Future<void> _requestConnection() async {
-    if (!_isAuthenticated) {
-      _showAuthenticationRequired();
-
-      return;
-    }
-
-    _showMessage(
-      'Il sistema di collegamenti verrà attivato con il modulo connessioni.',
-    );
-  }
-
 
   Future<void> _openAccountSecurity() async {
     if (!_isOwnProfile || !_isAuthenticated) {

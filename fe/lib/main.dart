@@ -3,6 +3,8 @@ import 'dart:ui';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'widgets/studentlab_ui/quiet_messenger.dart';
+import 'pages/studentlab_intro.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -144,6 +146,9 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
       builder: (BuildContext context, Widget? child) => MaterialApp(
         title: 'StudentLab',
         debugShowCheckedModeBanner: false,
+        // Nessun messaggio a comparsa dal basso, in tutta l'app.
+        builder: (BuildContext context, Widget? child) =>
+            StudentLabQuietMessenger(child: child ?? const SizedBox.shrink()),
         // Con Notte i valori sono quelli di prima. Vedi
         // StudentLabThemeController.buildTheme.
         theme: themes.buildTheme(),
@@ -165,12 +170,38 @@ class _AppStartupGateState extends State<AppStartupGate> {
 
   bool _loading = true;
   bool _optionalUpdateShown = false;
+
+  /// Introduzione col libro: una volta ogni 24 ore (null = non ancora deciso).
+  bool? _introDue;
+  bool _introDone = false;
+
+  /// Deciso una volta sola all'avvio: su desktop l'introduzione finisce col
+  /// logo e si apre la Home; su smartphone e tablet finisce col lupo.
+  bool? _introWithWolf;
+  AppUpdateInfo? _pendingOptionalUpdate;
   AppUpdateInfo? _updateInfo;
 
   @override
   void initState() {
     super.initState();
+    _decideIntro();
     _checkApplicationVersion();
+  }
+
+  Future<void> _decideIntro() async {
+    final bool due = await StudentLabIntroSchedule.isDue();
+    if (!mounted) return;
+    setState(() {
+      _introDue = due;
+      if (!due) _introDone = true;
+    });
+  }
+
+  bool _isDesktop(BuildContext context) {
+    if (kIsWeb) return MediaQuery.sizeOf(context).width >= 1000;
+    return defaultTargetPlatform == TargetPlatform.linux ||
+        defaultTargetPlatform == TargetPlatform.windows ||
+        defaultTargetPlatform == TargetPlatform.macOS;
   }
 
   Future<void> _checkApplicationVersion() async {
@@ -196,8 +227,12 @@ class _AppStartupGateState extends State<AppStartupGate> {
         _optionalUpdateShown = true;
 
         WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (mounted) {
+          if (!mounted) return;
+          // Durante l'introduzione l'avviso aspetta la fine.
+          if (_introDone) {
             _showOptionalUpdate(info);
+          } else {
+            _pendingOptionalUpdate = info;
           }
         });
       }
@@ -215,8 +250,42 @@ class _AppStartupGateState extends State<AppStartupGate> {
 
   @override
   Widget build(BuildContext context) {
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 450),
+      child: _buildStage(context),
+    );
+  }
+
+  Widget _buildStage(BuildContext context) {
+    // Introduzione: si vede tutta e non si salta, anche se il caricamento
+    // finisce prima. Intanto il controllo della versione va avanti.
+    if (_introDue == null) {
+      return const ColoredBox(key: ValueKey<String>('attesa'), color: Color(0xFFF8F4EC), child: SizedBox.expand());
+    }
+    if (!_introDone) {
+      final bool withWolf = _introWithWolf ??= !_isDesktop(context);
+      return StudentLabIntro(
+        key: const ValueKey<String>('intro'),
+        withWolf: withWolf,
+        onFinished: () {
+          if (mounted) {
+            setState(() {
+              _introDone = true;
+            });
+            final AppUpdateInfo? pending = _pendingOptionalUpdate;
+            if (pending != null) {
+              _pendingOptionalUpdate = null;
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                if (mounted) _showOptionalUpdate(pending);
+              });
+            }
+          }
+        },
+      );
+    }
+
     if (_loading) {
-      return const _StartupLoadingPage();
+      return const _StartupLoadingPage(key: ValueKey<String>('caricamento'));
     }
 
     final AppUpdateInfo? info = _updateInfo;
@@ -235,7 +304,7 @@ class _AppStartupGateState extends State<AppStartupGate> {
       );
     }
 
-    return const HomePage();
+    return const HomePage(key: ValueKey<String>('home'));
   }
 
   Future<void> _showOptionalUpdate(AppUpdateInfo info) async {
@@ -345,7 +414,7 @@ class _AppStartupGateState extends State<AppStartupGate> {
 }
 
 class _StartupLoadingPage extends StatelessWidget {
-  const _StartupLoadingPage();
+  const _StartupLoadingPage({super.key});
 
   @override
   Widget build(BuildContext context) {

@@ -16,6 +16,7 @@ import '../../services/api_service.dart';
 import '../../theme/nightTheme.dart';
 
 import 'admin_hub_page.dart';
+import 'admin_engagement_page.dart';
 import '../../services/teacher_promotion_api_service.dart';
 
 import 'admin_news_manage_page.dart';
@@ -673,7 +674,7 @@ class _AdminPanelPageState extends State<AdminPanelPage> {
         _AdminModuleCard(
           icon: Icons.manage_accounts_outlined,
           title: 'Account',
-          description: 'Utenti (disattiva, elimina), verifiche, promozioni a docente, tutor e recensioni.',
+          description: 'Utenti (disattiva, elimina), continuità di accesso, verifiche, promozioni a docente, tutor e recensioni.',
           onTap: () => _openHub(
             title: 'Account',
             subtitle: 'Gestione degli account e delle verifiche dei profili.',
@@ -685,6 +686,12 @@ class _AdminPanelPageState extends State<AdminPanelPage> {
                   title: 'Utenti',
                   description: 'Visualizza, abilita, disabilita ed elimina gli account.',
                   builder: (_) => const AdminUsersPage(),
+                ),
+                AdminHubEntry(
+                  icon: Icons.local_fire_department_outlined,
+                  title: 'Continuità di accesso',
+                  description: 'Giorni di fila in cui ogni utente usa l’app, record e punti.',
+                  builder: (_) => const AdminEngagementPage(),
                 ),
                 const AdminHubEntry.comingSoon(
                   icon: Icons.person_add_alt_1_outlined,

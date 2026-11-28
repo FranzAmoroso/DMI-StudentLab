@@ -3013,50 +3013,6 @@ class ApiService {
     );
   }
 
-  String _fileNameFromPath(String filePath) {
-    final String normalized = filePath.replaceAll('\\', '/');
-
-    final List<String> parts = normalized.split('/');
-
-    if (parts.isEmpty) {
-      return 'file';
-    }
-
-    final String name = parts.last;
-
-    if (name.isEmpty) {
-      return 'file';
-    }
-
-    return name;
-  }
-
-  String _materialMimeType(String fileName) {
-    final String lower = fileName.toLowerCase();
-
-    if (lower.endsWith('.pdf')) {
-      return 'application/pdf';
-    }
-
-    if (lower.endsWith('.txt')) {
-      return 'text/plain';
-    }
-
-    if (lower.endsWith('.zip')) {
-      return 'application/zip';
-    }
-
-    if (lower.endsWith('.docx')) {
-      return 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
-    }
-
-    if (lower.endsWith('.pptx')) {
-      return 'application/vnd.openxmlformats-officedocument.presentationml.presentation';
-    }
-
-    throw Exception('Tipo di file non supportato.');
-  }
-
   int _requireCurrentUserId() {
     final int? userId = AuthSession.instance.currentUserId;
 
