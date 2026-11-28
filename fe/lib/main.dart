@@ -330,6 +330,13 @@ class _AppStartupGateState extends State<AppStartupGate> {
                 'È disponibile StudentLab ${info.latestVersion}.',
                 style: TextStyle(color: AppColors.white70),
               ),
+              if (info.sideloaded) ...[
+                const SizedBox(height: 12),
+                Text(
+                  'Hai installato StudentLab senza Google Play: tocca «Aggiorna», scarica la nuova versione dal sito e installala sopra quella attuale. I tuoi dati restano.',
+                  style: TextStyle(color: AppColors.white60, fontSize: 13),
+                ),
+              ],
               if (info.message.isNotEmpty) ...[
                 const SizedBox(height: 12),
                 Text(
@@ -496,6 +503,14 @@ class _RequiredUpdatePage extends StatelessWidget {
                         height: 1.4,
                       ),
                     ),
+                    if (info.sideloaded) ...[
+                      const SizedBox(height: 12),
+                      Text(
+                        'Hai installato StudentLab senza Google Play: scarica la nuova versione dal sito e installala sopra quella attuale. I tuoi dati restano.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: AppColors.white60, fontSize: 13, height: 1.4),
+                      ),
+                    ],
                     if (info.message.isNotEmpty) ...[
                       const SizedBox(height: 16),
                       Text(

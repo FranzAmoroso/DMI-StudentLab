@@ -139,6 +139,18 @@
     return 'android';
   }
   var which = detect();
+  var apkEl = document.querySelector('.pl[data-os="apk"]');
+  if (apkEl && cfg.apk && cfg.apk.url && window.fetch) {
+    var apkUrl = cfg.apk.url; cfg.apk.url = null;
+    fetch(apkUrl, { method: 'HEAD' }).then(function (r) {
+      var type = (r.headers.get('content-type') || '');
+      if (r.ok && type.indexOf('text/html') === -1) {
+        cfg.apk.url = apkUrl;
+        apkEl.setAttribute('href', apkUrl);
+        var t = apkEl.querySelector('.tag'); if (t) { t.textContent = cfg.apk.label; t.classList.add('ok'); }
+      }
+    }).catch(function () {});
+  }
   document.querySelectorAll('.pl[data-os]').forEach(function (el) {
     var os = el.getAttribute('data-os');
     var c = cfg[os] || {};

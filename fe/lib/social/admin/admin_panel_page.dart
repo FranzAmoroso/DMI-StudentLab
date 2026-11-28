@@ -16,6 +16,7 @@ import '../../services/api_service.dart';
 import '../../theme/nightTheme.dart';
 
 import 'admin_hub_page.dart';
+import 'admin_app_updates_page.dart';
 import 'admin_engagement_page.dart';
 import '../../services/teacher_promotion_api_service.dart';
 
@@ -716,6 +717,12 @@ class _AdminPanelPageState extends State<AdminPanelPage> {
               AdminHubGroup(title: 'Recensioni', entries: [_reviewsEntry]),
             ],
           ),
+        ),
+        _AdminModuleCard(
+          icon: Icons.system_update_outlined,
+          title: 'Aggiornamenti dell’app',
+          description: 'Versione più recente e minima, avvisi di aggiornamento e link per Android, computer e APK.',
+          onTap: () => _openProtectedPage(const AdminAppUpdatesPage()),
         ),
         _AdminModuleCard(
           icon: Icons.shield_outlined,

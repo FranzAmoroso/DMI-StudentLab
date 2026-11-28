@@ -4995,3 +4995,7 @@ app.include_router(notice_sources_router)
 # Continuità di accesso e punti (Admin Panel → Account).
 from routes.user_engagement import router as user_engagement_router  # noqa: E402
 app.include_router(user_engagement_router)
+
+# Aggiornamenti dell'app (Admin Panel → Aggiornamenti dell'app).
+from routes.admin_app_config import router as admin_app_config_router  # noqa: E402
+app.include_router(admin_app_config_router)
