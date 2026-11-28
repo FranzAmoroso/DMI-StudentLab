@@ -58,7 +58,7 @@ class Settings:
 
         self.current_policy_version = (
             self._env("StudentLab_POLICY_VERSION")
-            or "1.0"
+            or "2.0"
         )
 
         self.minimum_registration_age = self._env_int(
