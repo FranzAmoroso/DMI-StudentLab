@@ -217,7 +217,7 @@ a.pl[href]:hover{border-color:rgba(242,210,143,.6);background:rgba(217,174,98,.0
 .form .count{justify-self:end;font-size:12px;color:var(--muted);margin-top:-10px}
 /* fondo, a colonne come gli altri siti */
 .foot{background:var(--n0);color:var(--on-dark2);font-size:15px;border-top:3px solid var(--gold)}
-.foot .cols{display:grid;grid-template-columns:2fr 1fr;gap:28px;padding-top:46px;padding-bottom:34px}
+.foot .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:28px;padding-top:46px;padding-bottom:34px}
 .foot .about p{margin:12px 0 0;max-width:300px;line-height:1.55}
 .foot .brand{display:inline-flex}
 .foot nav{display:flex;flex-direction:column;gap:9px}
@@ -229,6 +229,6 @@ a.pl[href]:hover{border-color:rgba(242,210,143,.6);background:rgba(217,174,98,.0
 .foot .legal{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px 22px;margin-top:12px;font-size:13.5px}
 .foot .legal a{color:var(--on-dark2)}
 .foot .up{color:var(--gold2)}
-@media (max-width:700px){.foot .cols{grid-template-columns:1fr}}
+@media (max-width:760px){.foot .cols{grid-template-columns:1fr 1fr}.foot .about{grid-column:1/-1}}
 @media (max-width:560px){.foot .legal{gap:8px 16px}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.card{opacity:1;transform:none}.sparks{display:none}.device .screen img.b{opacity:0}}
