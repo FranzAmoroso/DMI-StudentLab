@@ -208,17 +208,27 @@
   }
   paintPlay(stores.android && stores.android.url);
 
+  // «Versione web»: su Android, se StudentLab è installata si apre l'app (intent con il nome del pacchetto),
+  // altrimenti Chrome apre la versione web. Altrove porta alla versione web e basta.
+  function webAppLink() {
+    var web = location.origin + '/';
+    var ua = navigator.userAgent || '';
+    if (/android/i.test(ua) && !/CrOS/.test(ua)) {
+      return 'intent://apri#Intent;scheme=studentlab;package=' + (cfg.packageId || 'net.studentlab.app') +
+        ';S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
+    }
+    return web;
+  }
+  document.querySelectorAll('a[data-webapp]').forEach(function (a) { a.setAttribute('href', webAppLink()); });
+
   var rec = document.getElementById('rec');
   // Link dei negozi impostati dall'Admin Panel («Aggiornamenti dell'app»): valgono anche qui.
   var remote = getJSON(API + '/app_version', 3500).then(function (j) {
     if (!j) return null;
-    var https = /^https:\/\/[^\s"'<>]+$/;
     if (/^https:\/\/play\.google\.com\//.test(j.android_url || '')) { stores.android = stores.android || {}; stores.android.url = j.android_url; }
     if (/^https:\/\/apps\.apple\.com\//.test(j.ios_url || '')) { stores.ios = stores.ios || {}; stores.ios.url = j.ios_url; }
-    ['windows', 'macos', 'linux'].forEach(function (os) {
-      var u = j[os + '_url'] || '';
-      if (https.test(u) && builds[os] && !builds[os].url) builds[os].url = u;
-    });
+    // windows_url, linux_url, macos_url dell'Admin Panel servono all'app (avviso di aggiornamento → questa pagina):
+    // qui non si usano, i file arrivano dai .json qui sotto.
     if (stores.android && stores.android.url) paintPlay(stores.android.url);
     return j;
   });
@@ -274,7 +284,8 @@
     ios: { title: 'iPhone e iPad', what: 'iOS e iPadOS', store: 'ios' },
     windows: { title: 'Windows', what: 'Windows 10 e 11' },
     macos: { title: 'macOS', what: 'Mac con processore Intel o Apple' },
-    linux: { title: 'Linux', what: 'Ubuntu e derivate' }
+    linux: { title: 'Linux', what: 'Ubuntu e derivate' },
+    web: { title: 'Web', what: 'dal browser, senza installare' }
   };
   // API di Android → versione di Android, per leggere il minimo richiesto dall'APK
   var SDK = { 21: 5, 22: 5.1, 23: 6, 24: 7, 25: 7.1, 26: 8, 27: 8.1, 28: 9, 29: 10, 30: 11, 31: 12, 32: 12.1, 33: 13, 34: 14, 35: 15, 36: 16 };
@@ -300,6 +311,7 @@
   // --- 2. Il file del sito va bene per questo dispositivo? ---
   function check(os, d, b) {
     if (!b || !b.url) return { state: 'none' };
+    if (b.web) return { state: 'web' };   // versione web: va su qualsiasi browser
     if (d.os !== os) return { state: 'other' };
     if (d.ver && !d.approx && b.minOs && d.ver < b.minOs) return { state: 'old' };
     if (d.arch && b.arch && b.arch.indexOf(d.arch) === -1) {
@@ -311,17 +323,25 @@
   }
   function size(n) { return n ? (n / 1048576).toFixed(1).replace('.', ',') + ' MB' : ''; }
 
-  // L'APK c'è davvero? Lo dice /download/apk.json, scritto da pubblica_sito.sh --apk.
-  var apkInfo = builds.android && builds.android.info ? getJSON(builds.android.info, 4000).then(function (j) {
-    var host = cfg.releases || '';
-    var ok = j && j.size >= 1000000 && typeof j.url === 'string' && host && j.url.indexOf(host) === 0 && !/[\s"'<>]/.test(j.url);
-    if (!ok) { builds.android.url = null; return null; }
-    builds.android.url = j.url;
-    if (j.minSdk && SDK[j.minSdk]) builds.android.minOs = SDK[j.minSdk];
-    builds.android.version = j.version; builds.android.size = j.size; builds.android.sha256 = j.sha256;
-    return j;
-  }) : Promise.resolve(null);
-  if (builds.android && builds.android.info) builds.android.pending = true;
+  // I file ci sono davvero? Lo dicono /download/apk.json, /download/linux.json…, scritti da pubblica_sito.sh.
+  // Il file vero sta su GitHub Releases: si accettano solo indirizzi che iniziano con cfg.releases.
+  function loadInfo(os) {
+    var b = builds[os];
+    if (!b || !b.info) return Promise.resolve(null);
+    b.pending = true;
+    return getJSON(b.info, 4000).then(function (j) {
+      b.pending = false;
+      var host = cfg.releases || '';
+      var ok = j && j.size >= 1000000 && typeof j.url === 'string' && host && j.url.indexOf(host) === 0 && !/[\s"'<>]/.test(j.url);
+      if (!ok) { b.url = null; return null; }
+      b.url = j.url; b.version = j.version; b.size = j.size; b.sha256 = j.sha256;
+      if (os === 'android' && j.minSdk && SDK[j.minSdk]) b.minOs = SDK[j.minSdk];
+      if (typeof j.requires === 'string') b.requires = j.requires.slice(0, 80);
+      if (typeof j.file === 'string' && /^[\w.+-]{1,80}$/.test(j.file)) b.file = j.file;
+      return j;
+    });
+  }
+  var infos = Promise.all(Object.keys(builds).map(loadInfo));
 
   // --- 3. In alto: negozio ufficiale e download per il dispositivo di chi guarda ---
   var dev = { os: null }, top = null;
@@ -334,11 +354,14 @@
     return 'Versione ' + vv[0] + (vv[1] ? ' (build ' + vv[1] + ')' : '');
   }
   function facts(os, b) {
+    if (b && b.web) return 'Niente da installare: si apre nel browser (Chrome, Firefox, Edge o Safari aggiornati).';
     var bits = [];
     if (os === 'android') bits.push('APK');
     var v = versionText(b); if (v) bits.push(v);
     if (b && b.size) bits.push(size(b.size));
-    if (b && b.minOs) bits.push(OSN[os] + ' ' + nice(b.minOs) + ' o successivo');
+    if (b && b.requires) bits.push(b.requires);
+    else if (b && b.minOs) bits.push(OSN[os] + ' ' + nice(b.minOs) + ' o successivo');
+    if (b && b.url && b.arch && os !== 'android') bits.push(b.arch.map(function (x) { return ARCH[x]; }).join(' e '));
     return bits.join(' · ');
   }
   function storeBadge(os) {
@@ -379,10 +402,14 @@
     macos: ['Scarica il file .dmg e aprilo.',
             'Trascina StudentLab nella cartella Applicazioni.',
             'Al primo avvio fai clic con il tasto destro sull’icona e scegli «Apri».'],
-    linux: ['Scarica l’archivio StudentLab-linux.tar.gz.',
-            'Estrailo: tar -xzf StudentLab-linux.tar.gz',
-            'Entra nella cartella e lancia: bash install_linux.sh (niente sudo).',
-            'Trovi StudentLab nel menu delle applicazioni e sulla Scrivania.']
+    web: ['Tocca «Apri la versione web»: StudentLab si apre in questa scheda.',
+          'Accedi con il tuo account, lo stesso dell’app.',
+          'Se vuoi averla come un’app: in Chrome o Edge usa «Installa» nella barra degli indirizzi; su iPhone, in Safari, Condividi → «Aggiungi alla schermata Home».'],
+    linux: ['Scarica l’archivio StudentLab-linux-x64.tar.gz.',
+            'Apri il terminale nella cartella dei download ed estrailo: tar -xzf StudentLab-linux-x64.tar.gz',
+            'Installa, senza sudo: bash StudentLab/install_linux.sh',
+            'Trovi StudentLab nel menu delle applicazioni e sulla Scrivania. Per aggiornarla ripeti i passaggi con la versione nuova: i dati restano.',
+            'Per toglierla: bash ~/.local/share/studentlab/install_linux.sh --rimuovi']
   };
   function risky(r) { return r.state === 'old' || r.state === 'arch'; }
   function startDownload(url) {
@@ -397,7 +424,7 @@
     var b = builds[os], r = check(os, dev, b);
     var icon = document.querySelector('.pl[data-os="' + os + '"] svg');
     var ic = q(dlg, '[data-icon]'); ic.textContent = ''; if (icon) ic.appendChild(icon.cloneNode(true));
-    q(dlg, '[data-title]').textContent = !warn ? 'StudentLab per ' + PLAT[os].title
+    q(dlg, '[data-title]').textContent = !warn ? (os === 'web' ? 'StudentLab nel browser' : 'StudentLab per ' + PLAT[os].title)
       : r.state === 'other' ? 'Questa versione è per ' + PLAT[os].title : 'Il tuo dispositivo potrebbe non essere compatibile';
     q(dlg, '[data-what]').textContent = PLAT[os].what;
     var st = q(dlg, '[data-store]'); st.textContent = '';
@@ -406,7 +433,7 @@
     st.hidden = !badge;
     var f = q(dlg, '[data-facts]'); f.textContent = '';
     var ok = b && b.url;
-    if (ok) f.textContent = facts(os, b) + (b.arch && os !== 'android' ? ' · ' + b.arch.map(function (x) { return ARCH[x]; }).join(' e ') : '');
+    if (ok) f.textContent = facts(os, b);
     else if (os === 'ios') f.textContent = 'Su iPhone e iPad le app si installano solo dall’App Store: la versione per iOS arriverà dopo quella Android.';
     else { f.appendChild(soon()); f.appendChild(document.createTextNode(os === 'android' ? ' Il file APK non è ancora pronto: arriverà a breve.' : ' La versione per ' + PLAT[os].title + ' non è ancora pronta.')); }
     var ol = q(dlg, '[data-steps]'); ol.textContent = '';
@@ -419,9 +446,9 @@
     var go = q(dlg, '[data-go]');
     go.hidden = !ok;
     if (ok) {
-      go.querySelector('span').textContent = risky(r) ? 'Scarica comunque' : (os === 'android' ? 'Scarica l’APK' : 'Scarica');
+      go.querySelector('span').textContent = b.web ? 'Apri la versione web' : risky(r) ? 'Scarica comunque' : (os === 'android' ? 'Scarica l’APK' : 'Scarica');
       go.className = 'btn ' + (risky(r) ? 'ghost' : 'gold');
-      go.onclick = function () { startDownload(b.url); dlg.close(); };
+      go.onclick = b.web ? function () { window.location.href = webAppLink(); } : function () { startDownload(b.url); dlg.close(); };
     }
     q(dlg, '[data-cancel]').textContent = ok ? 'Annulla' : 'Chiudi';
     var sha = q(dlg, '[data-sha]'); sha.hidden = !(ok && b.sha256);
@@ -444,9 +471,9 @@
     meta.textContent = ''; btn.onclick = null;
     if (!b) { btn.hidden = true; }   // iPhone e iPad: solo l'App Store
     else if (b.url) {
-      btn.hidden = false; btn.href = b.url; btn.removeAttribute('aria-disabled');
-      if (b.url.indexOf('/') === 0) btn.setAttribute('download', '');
-      label.textContent = os === 'android' ? 'Scarica l’APK' : 'Scarica per ' + PLAT[os].title;
+      btn.hidden = false; btn.href = b.web ? webAppLink() : b.url; btn.removeAttribute('aria-disabled');
+      if (b.url.indexOf('/') === 0 && !b.web) btn.setAttribute('download', ''); else btn.removeAttribute('download');
+      label.textContent = b.web ? 'Apri la versione web' : os === 'android' ? 'Scarica l’APK' : 'Scarica per ' + PLAT[os].title;
       meta.textContent = facts(os, b);
       btn.onclick = function (ev) { var rr = check(os, dev, b); if (risky(rr) || (rr.state === 'other' && dev.os)) { ev.preventDefault(); openDialog(os, true); } };
     } else {
@@ -476,10 +503,7 @@
     dev = d;
     top = fromHash() || (d.os && PLAT[d.os] ? d.os : 'android');   // in alto il dispositivo di chi guarda
     tiles(); renderTop();
-    Promise.all([apkInfo, remote]).then(function () {
-      if (builds.android) builds.android.pending = false;
-      tiles(); renderTop();
-    });
+    Promise.all([infos, remote]).then(function () { tiles(); renderTop(); });
   });
   window.addEventListener('hashchange', function () { var h = fromHash(); if (h) { top = h; renderTop(); } });
 })();

@@ -5,6 +5,7 @@ window.STUDENTLAB_API = 'https://dmi-student-lab.vercel.app';
 window.STUDENTLAB_DOWNLOADS = {
   // Badge ufficiale di Google Play (scaricato da https://play.google.com/intl/it/badges/).
   playBadge: '/sito/google-play-badge.png',
+  packageId: 'net.studentlab.app',
 
   // Negozi ufficiali. null = «In arrivo». Il link messo nell'Admin Panel («Aggiornamenti dell'app»)
   // vale anche qui: quando inserisci lì il link di Google Play, il sito lo usa da solo.
@@ -25,6 +26,8 @@ window.STUDENTLAB_DOWNLOADS = {
     android: { url: null, info: '/download/apk.json', minOs: 7, arch: ['arm64', 'arm', 'x64', 'x86'], ext: '.apk' },
     windows: { url: null, minOs: 10, arch: ['x64'], ext: '.exe' },
     macos:   { url: null, minOs: 11, arch: ['arm64', 'x64'], ext: '.dmg' },
-    linux:   { url: null, arch: ['x64'], ext: '.tar.gz' }
+    linux:   { url: null, info: '/download/linux.json', arch: ['x64'], ext: '.tar.gz' },
+    // Versione web: l'app Flutter su studentlab.net, si apre nel browser.
+    web:     { url: '/', web: true }
   }
 };

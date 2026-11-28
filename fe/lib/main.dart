@@ -189,6 +189,13 @@ class _AppStartupGateState extends State<AppStartupGate> {
   }
 
   Future<void> _decideIntro() async {
+    // Sul web niente introduzione col libro: nel browser si caricherebbe a lungo.
+    // Si va subito alla schermata col lupo (_StartupLoadingPage).
+    if (kIsWeb) {
+      _introDue = false;
+      _introDone = true;
+      return;
+    }
     final bool due = await StudentLabIntroSchedule.isDue();
     if (!mounted) return;
     setState(() {

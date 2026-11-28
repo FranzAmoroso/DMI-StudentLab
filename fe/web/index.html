@@ -34,6 +34,10 @@
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
+  <!-- Lupo con la scritta mentre il browser scarica l'app: sparisce al primo fotogramma di Flutter. -->
+  <style>#sl-splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#0B1124;color:#fff;font:700 30px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;transition:opacity .35s ease}#sl-splash img{width:min(240px,55vw);height:auto}#sl-splash span{color:#D9AE62}#sl-splash.out{opacity:0;pointer-events:none}</style>
+  <div id="sl-splash" aria-hidden="true"><img src="/sito/lupo.webp" alt="" width="240" height="240"><div>Student<span>Lab</span></div></div>
+  <script>window.addEventListener("flutter-first-frame",function(){var s=document.getElementById("sl-splash");if(s){s.classList.add("out");setTimeout(function(){s.remove();},400);}});</script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

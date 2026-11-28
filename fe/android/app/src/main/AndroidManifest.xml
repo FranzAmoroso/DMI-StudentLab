@@ -45,6 +45,15 @@
                 <category android:name="android.intent.category.DEFAULT"/>
                 <data android:mimeType="*/*"/>
             </intent-filter>
+            <!-- Il sito apre l'app con studentlab://apri (se è installata). Solo apertura: nessun dato passa nel link. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="studentlab" android:host="apri"/>
+            </intent-filter>
+            <!-- Flutter non deve leggere il link come una pagina: l'app si apre e basta. -->
+            <meta-data android:name="flutter_deeplinking_enabled" android:value="false"/>
         </activity>
         <!-- Icona nella home del telefono: un alias per tema, attivo uno alla volta.
              Li gestisce MainActivity (canale "studentlab/app_icon"). Notte è quello predefinito. -->
