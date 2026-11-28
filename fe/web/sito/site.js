@@ -1,0 +1,136 @@
+(function () {
+  // Schede che compaiono entrando nello schermo.
+  var cards = document.querySelectorAll('.card');
+  if (!('IntersectionObserver' in window)) { cards.forEach(function (c) { c.classList.add('in'); }); }
+  else {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    cards.forEach(function (c) { io.observe(c); });
+  }
+
+  // Scintille dorate.
+  var box = document.querySelector('.sparks');
+  if (box && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (var i = 0; i < 24; i++) {
+      var s = document.createElement('i');
+      s.style.left = (Math.random() * 100) + '%';
+      s.style.top = (55 + Math.random() * 45) + '%';
+      s.style.animationDelay = (-Math.random() * 7) + 's';
+      s.style.animationDuration = (5 + Math.random() * 5) + 's';
+      var k = 0.5 + Math.random();
+      s.style.width = s.style.height = (4 * k) + 'px';
+      box.appendChild(s);
+    }
+  }
+
+  // Frecce delle schermate.
+  var strip = document.querySelector('.strip');
+  document.querySelectorAll('[data-scroll]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (strip) strip.scrollBy({ left: Number(b.getAttribute('data-scroll')) * 260, behavior: 'smooth' });
+    });
+  });
+
+  // Schede Computer / Tablet / Smartphone.
+  var tabs = document.querySelectorAll('[role=tab]');
+  tabs.forEach(function (tb) {
+    tb.addEventListener('click', function () {
+      tabs.forEach(function (o) {
+        var on = o === tb;
+        o.setAttribute('aria-selected', on ? 'true' : 'false');
+        var p = document.getElementById(o.getAttribute('aria-controls'));
+        if (p) p.hidden = !on;
+      });
+    });
+  });
+
+  // Presentazioni a dissolvenza: cambiano da sole ogni 4,5 s (solo il pannello visibile).
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.show').forEach(function (show) {
+    var imgs = show.querySelectorAll('.frames img');
+    var dots = show.querySelectorAll('.dots button');
+    var i = 0;
+    function go(n) {
+      i = (n + imgs.length) % imgs.length;
+      imgs.forEach(function (im, k) { im.classList.toggle('on', k === i); });
+      dots.forEach(function (d, k) { d.classList.toggle('on', k === i); });
+    }
+    dots.forEach(function (d, k) { d.addEventListener('click', function () { go(k); }); });
+    if (!still && imgs.length > 1) {
+      setInterval(function () { if (show.offsetParent !== null && !document.hidden) go(i + 1); }, 4500);
+    }
+  });
+
+  // Avviso cookie: compare una volta sola; la scelta resta in questo browser.
+  var bar = document.getElementById('cookiebar');
+  if (bar) {
+    var seen = false;
+    try { seen = localStorage.getItem('studentlab.avviso_cookie') === '1'; } catch (e) { seen = false; }
+    if (!seen) bar.hidden = false;
+    var ok = document.getElementById('cookieok');
+    if (ok) ok.addEventListener('click', function () {
+      try { localStorage.setItem('studentlab.avviso_cookie', '1'); } catch (e) {}
+      bar.hidden = true;
+    });
+  }
+
+  // Badge Google Play: se c'è l'immagine ufficiale la usa, altrimenti resta il badge di testo.
+  var cfg = window.STUDENTLAB_DOWNLOADS || {};
+  document.querySelectorAll('.gp').forEach(function (a) {
+    var url = cfg.android && cfg.android.url;
+    if (url) { a.setAttribute('href', url); a.removeAttribute('aria-disabled'); var s = a.querySelector('.soon'); if (s) s.remove(); }
+    var src = cfg.playBadge;
+    if (!src) return;
+    var img = new Image();
+    img.onload = function () {
+      img.alt = 'Disponibile su Google Play';
+      a.textContent = '';
+      a.appendChild(img);
+      a.classList.add('has-img');
+      if (!url) { var t = document.createElement('span'); t.className = 'soon'; t.textContent = 'In arrivo'; a.appendChild(t); }
+    };
+    img.src = src;
+  });
+
+  // Pagina di download: riconosce il dispositivo.
+  var rec = document.getElementById('rec');
+  if (!rec) return;
+  function detect() {
+    var ua = navigator.userAgent || '';
+    var p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+    if (/android/i.test(ua)) return 'android';
+    if (/iPhone|iPad|iPod/i.test(ua) || (p === 'MacIntel' && navigator.maxTouchPoints > 1)) return 'ios';
+    if (/Win/i.test(p) || /Windows/i.test(ua)) return 'windows';
+    if (/Mac/i.test(p) || /Mac OS X/i.test(ua)) return 'macos';
+    if (/Linux|X11|CrOS/i.test(p + ' ' + ua)) return 'linux';
+    return 'android';
+  }
+  var which = detect();
+  document.querySelectorAll('.pl[data-os]').forEach(function (el) {
+    var os = el.getAttribute('data-os');
+    var c = cfg[os] || {};
+    var tag = el.querySelector('.tag');
+    if (c.url) { el.setAttribute('href', c.url); if (tag) { tag.textContent = c.label || 'Disponibile'; tag.classList.add('ok'); } }
+    else { el.removeAttribute('href'); if (tag) tag.textContent = 'In arrivo'; }
+    if (os === which) el.classList.add('rec');
+  });
+  var item = cfg[which] || {};
+  rec.querySelector('[data-name]').textContent = item.name || '';
+  rec.querySelector('[data-hint]').textContent = item.hint || '';
+  var icon = document.querySelector('.pl[data-os="' + which + '"] svg');
+  if (icon) rec.querySelector('[data-icon]').replaceWith(icon.cloneNode(true));
+  var act = rec.querySelector('.act');
+  if (which === 'android') {
+    var store = document.querySelector('.store');
+    var gp = store && store.querySelector('.gp');
+    if (gp) { act.replaceWith(gp); store.hidden = true; }
+  } else if (item.url) {
+    act.setAttribute('href', item.url);
+    act.querySelector('span').textContent = item.cta;
+  } else {
+    act.removeAttribute('href');
+    act.setAttribute('aria-disabled', 'true');
+    act.querySelector('span').textContent = 'In arrivo';
+  }
+})();
