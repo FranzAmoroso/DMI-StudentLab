@@ -13,12 +13,16 @@ window.STUDENTLAB_DOWNLOADS = {
     ios:     { url: null }
   },
 
-  // File scaricabili dal sito. Compaiono solo se il file c'è davvero.
+  // I file (APK, Linux…) stanno su GitHub Releases: gratis, senza limiti di traffico. Il sito accetta
+  // solo indirizzi che iniziano così.
+  releases: 'https://github.com/FranzAmoroso/studentlab-releases/releases/download/',
+
+  // File scaricabili. Compaiono solo se il file c'è davvero.
   //   minOs: versione minima del sistema · arch: processori supportati (arm64, arm, x64, x86)
   builds: {
-    // L'APK universale (va su tutti i processori). Lo carica pubblica_sito.sh --apk, che scrive anche
-    // /download/apk.json con versione, peso, impronta SHA-256 e Android minimo.
-    android: { url: '/download/StudentLab.apk', info: '/download/apk.json', minOs: 7, arch: ['arm64', 'arm', 'x64', 'x86'], ext: '.apk' },
+    // L'APK universale (va su tutti i processori). pubblica_sito.sh --apk lo carica su GitHub Releases e
+    // scrive /download/apk.json con indirizzo, versione, peso, impronta SHA-256 e Android minimo.
+    android: { url: null, info: '/download/apk.json', minOs: 7, arch: ['arm64', 'arm', 'x64', 'x86'], ext: '.apk' },
     windows: { url: null, minOs: 10, arch: ['x64'], ext: '.exe' },
     macos:   { url: null, minOs: 11, arch: ['arm64', 'x64'], ext: '.dmg' },
     linux:   { url: null, arch: ['x64'], ext: '.tar.gz' }

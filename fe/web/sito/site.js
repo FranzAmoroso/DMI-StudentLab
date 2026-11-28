@@ -313,7 +313,10 @@
 
   // L'APK c'è davvero? Lo dice /download/apk.json, scritto da pubblica_sito.sh --apk.
   var apkInfo = builds.android && builds.android.info ? getJSON(builds.android.info, 4000).then(function (j) {
-    if (!j || !j.size || j.size < 1000000) { builds.android.url = null; return null; }
+    var host = cfg.releases || '';
+    var ok = j && j.size >= 1000000 && typeof j.url === 'string' && host && j.url.indexOf(host) === 0 && !/[\s"'<>]/.test(j.url);
+    if (!ok) { builds.android.url = null; return null; }
+    builds.android.url = j.url;
     if (j.minSdk && SDK[j.minSdk]) builds.android.minOs = SDK[j.minSdk];
     builds.android.version = j.version; builds.android.size = j.size; builds.android.sha256 = j.sha256;
     return j;
@@ -361,6 +364,26 @@
     if (r.state === 'other') return dev.os ? 'Stai usando un dispositivo ' + OSN[dev.os] + ': qui non si installa. Puoi scaricarla e passarla su un telefono o tablet ' + PLAT[os].title + '.' : null;
     return null;
   }
+  // Come si installa, passo per passo (finestra di dettaglio)
+  var STEPS = {
+    android: ['Tocca «Scarica l’APK»: il file arriva nella cartella Download.',
+              'Aprilo dalla notifica del download o dall’app File.',
+              'Se Android lo chiede, consenti «Installa app sconosciute» per il browser o per File.',
+              'Tocca «Installa» e apri StudentLab. Quando esce una nuova versione l’app ti avvisa e ti riporta qui: la installi sopra e i dati restano.',
+              'Se hai già StudentLab da Google Play non installare l’APK sopra: continua ad aggiornarla da Play.'],
+    ios: ['StudentLab per iPhone e iPad arriverà sull’App Store dopo la versione Android.'],
+    windows: ['Scarica il programma di installazione (.exe).',
+              'Aprilo con un doppio clic e segui i passaggi.',
+              'Se compare «Windows ha protetto il PC», scegli «Ulteriori informazioni» e poi «Esegui comunque».',
+              'Trovi StudentLab nel menu Start.'],
+    macos: ['Scarica il file .dmg e aprilo.',
+            'Trascina StudentLab nella cartella Applicazioni.',
+            'Al primo avvio fai clic con il tasto destro sull’icona e scegli «Apri».'],
+    linux: ['Scarica l’archivio StudentLab-linux.tar.gz.',
+            'Estrailo: tar -xzf StudentLab-linux.tar.gz',
+            'Entra nella cartella e lancia: bash install_linux.sh (niente sudo).',
+            'Trovi StudentLab nel menu delle applicazioni e sulla Scrivania.']
+  };
   function risky(r) { return r.state === 'old' || r.state === 'arch'; }
   function startDownload(url) {
     var a = document.createElement('a'); a.href = url;
@@ -386,6 +409,9 @@
     if (ok) f.textContent = facts(os, b) + (b.arch && os !== 'android' ? ' · ' + b.arch.map(function (x) { return ARCH[x]; }).join(' e ') : '');
     else if (os === 'ios') f.textContent = 'Su iPhone e iPad le app si installano solo dall’App Store: la versione per iOS arriverà dopo quella Android.';
     else { f.appendChild(soon()); f.appendChild(document.createTextNode(os === 'android' ? ' Il file APK non è ancora pronto: arriverà a breve.' : ' La versione per ' + PLAT[os].title + ' non è ancora pronta.')); }
+    var ol = q(dlg, '[data-steps]'); ol.textContent = '';
+    if (!warn) (STEPS[os] || []).forEach(function (s) { ol.appendChild(el('li', null, s)); });
+    ol.hidden = warn || !ol.children.length || (os !== 'ios' && !ok);
     var c = q(dlg, '[data-compat]'), msg = ok ? compatText(os, r) : null;
     c.className = 'compat ' + (risky(r) ? 'no' : r.state === 'other' ? 'info' : 'yes');
     c.textContent = msg || (ok && dev.os === os ? '✓ Compatibile con il tuo dispositivo.' : '');
@@ -437,10 +463,8 @@
       var tag = p.querySelector('.tag');
       var s = stores[os] && stores[os].url, b = builds[os] && builds[os].url;
       tag.className = 'tag';
-      if (s) { tag.textContent = os === 'android' ? 'Google Play' : 'App Store'; tag.classList.add('ok'); }
-      else if (b) { tag.textContent = 'Disponibile · ' + (os === 'android' ? 'APK' : builds[os].ext || 'file'); tag.classList.add('ok'); }
-      else if (builds[os] && builds[os].pending) tag.textContent = '…';
-      else { tag.textContent = 'In arrivo'; tag.classList.add('wob'); }
+      tag.hidden = !!(s || b || (builds[os] && builds[os].pending));
+      if (!tag.hidden) { tag.textContent = 'In arrivo'; tag.classList.add('wob'); }
     });
   }
   document.querySelectorAll('.pl[data-os]').forEach(function (p) {
