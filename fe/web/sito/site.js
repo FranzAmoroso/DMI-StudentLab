@@ -32,18 +32,18 @@
     });
   });
 
-  // Schede Computer / Tablet / Smartphone.
-  var tabs = document.querySelectorAll('[role=tab]');
-  tabs.forEach(function (tb) {
-    tb.addEventListener('click', function () {
-      tabs.forEach(function (o) {
-        var on = o === tb;
-        o.setAttribute('aria-selected', on ? 'true' : 'false');
-        var p = document.getElementById(o.getAttribute('aria-controls'));
-        if (p) p.hidden = !on;
-      });
+  // Mostra solo le immagini del dispositivo da cui si apre la pagina.
+  (function () {
+    var ua = navigator.userAgent || '';
+    var touchMac = (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var device = 'pc';
+    if (/iPhone|iPod/i.test(ua) || (/Android/i.test(ua) && /Mobile/i.test(ua))) device = 'tel';
+    else if (/iPad|Tablet/i.test(ua) || /Android/i.test(ua) || touchMac) device = 'tab';
+    else if (window.innerWidth < 600) device = 'tel';
+    document.querySelectorAll('.panel[data-device]').forEach(function (p) {
+      p.hidden = p.getAttribute('data-device') !== device;
     });
-  });
+  })();
 
   // Presentazioni a dissolvenza: cambiano da sole ogni 4,5 s (solo il pannello visibile).
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -106,6 +106,65 @@
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && prefs && !prefs.hidden) prefs.hidden = true; });
   if (location.hash === '#preferenze-cookie') window.studentlabConsent.open();
   else if (banner && !read()) banner.hidden = false;
+
+  // Moduli «Contattaci» e «Segnala un contenuto»: arrivano per email a StudentLab.
+  document.querySelectorAll('form[data-contact]').forEach(function (form) {
+    var started = Date.now();
+    var status = form.querySelector('.status');
+    var btn = form.querySelector('button[type=submit]');
+    var msg = form.querySelector('textarea');
+    var count = form.querySelector('.count');
+    if (msg && count) msg.addEventListener('input', function () { count.textContent = msg.value.length + ' / 4000'; });
+    var params = new URLSearchParams(location.search);
+    var preset = params.get('link');
+    if (preset && form.elements.link) form.elements.link.value = preset.slice(0, 500);
+    var topic = params.get('argomento');
+    if (topic && form.elements.subject) {
+      Array.prototype.forEach.call(form.elements.subject.options, function (o) {
+        if (o.text.toLowerCase().indexOf(topic.toLowerCase()) === 0) form.elements.subject.value = o.value;
+      });
+    }
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (!form.reportValidity()) return;
+      var f = form.elements;
+      var data = {
+        kind: form.getAttribute('data-contact'),
+        name: f.name.value, email: f.email.value,
+        subject: f.subject ? f.subject.value : '', reason: f.reason ? f.reason.value : '',
+        link: f.link ? f.link.value.trim() : '', message: f.message.value,
+        consent: f.consent.checked, website: f.website.value, elapsed_ms: Date.now() - started
+      };
+      btn.disabled = true; status.className = 'status'; status.textContent = 'Invio in corso…';
+      // Il server scarta come automatici gli invii fatti in meno di 3 secondi: chi compila
+      // molto in fretta (o con il riempimento automatico) aspetta solo un attimo in più.
+      var wait = Math.max(0, 3200 - (Date.now() - started));
+      setTimeout(function () { send(data); }, wait);
+    });
+    function send(data) {
+      data.elapsed_ms = Date.now() - started;
+      fetch((window.STUDENTLAB_API || '') + '/site/contact', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; });
+      }).then(function (res) {
+        if (res.ok) {
+          form.reset(); if (count) count.textContent = '0 / 4000';
+          status.className = 'status ok';
+          status.textContent = data.kind === 'segnalazione'
+            ? 'Grazie: la segnalazione è arrivata. La controlliamo e, se serve, ti scriviamo.'
+            : 'Grazie: il messaggio è arrivato. Ti rispondiamo all’email che hai indicato.';
+        } else {
+          status.className = 'status err';
+          status.textContent = (res.j && typeof res.j.detail === 'string') ? res.j.detail
+            : 'Non siamo riusciti a inviare il messaggio. Riprova o scrivi a studentlabdmi@gmail.com.';
+        }
+      }).catch(function () {
+        status.className = 'status err';
+        status.textContent = 'Connessione non riuscita. Riprova o scrivi a studentlabdmi@gmail.com.';
+      }).then(function () { btn.disabled = false; });
+    }
+  });
 
   // Badge Google Play: se c'è l'immagine ufficiale la usa, altrimenti resta il badge di testo.
   var cfg = window.STUDENTLAB_DOWNLOADS || {};

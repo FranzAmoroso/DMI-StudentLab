@@ -87,6 +87,8 @@ section h2{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 12px;color
 .frames{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;box-shadow:0 26px 60px rgba(18,26,51,.22);background:var(--n1)}
 .frames img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
 .frames img.on{opacity:1}
+.show.tall .frames{aspect-ratio:9/16;max-width:330px;margin:0 auto;border-radius:26px}
+.show.wide{max-width:960px;margin:0 auto}
 .dots{display:flex;gap:8px;justify-content:center;margin-top:16px}
 .dots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:#D8CBB0;cursor:pointer}
 .dots button.on{background:var(--gold3);width:26px;border-radius:999px}
@@ -190,9 +192,32 @@ a.pl[href]:hover{border-color:rgba(242,210,143,.6);background:rgba(217,174,98,.0
 .req{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:22px}
 .req div{padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(242,210,143,.12);font-size:14px;color:var(--on-dark2)}
 .req b{color:#fff;display:block;margin-bottom:4px;font-size:15px}
+/* moduli */
+.formpage{background:var(--cream);padding:46px 0 70px;min-height:70vh}
+.formpage .wrap{max-width:720px}
+.formpage .brand{display:inline-flex;color:var(--n1);margin-bottom:22px}
+.formpage .brand strong span{color:var(--gold3)}
+.formpage h1{font-size:clamp(28px,4vw,38px);margin:0 0 8px;color:var(--n1)}
+.formpage .sub{margin-bottom:24px}
+.form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:16px}
+.form label{display:grid;gap:6px;font-weight:700;color:var(--n1);font-size:15px}
+.form label small{font-weight:400;color:var(--muted);font-size:13px}
+.form input[type=text],.form input[type=email],.form input[type=url],.form select,.form textarea{font:inherit;font-weight:400;padding:12px 14px;border:1px solid #DCCFB4;border-radius:12px;background:var(--paper);color:var(--ink);width:100%}
+.form textarea{min-height:150px;resize:vertical}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:560px){.form .two{grid-template-columns:1fr}}
+.form .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--muted)}
+.form .check input{margin-top:3px;width:18px;height:18px;accent-color:var(--gold3)}
+.form .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form .btn{justify-self:start}
+.form .status{margin:0;font-size:15px}
+.form .status.ok{color:#1E7A4F}
+.form .status.err{color:#B4432A}
+.form .count{justify-self:end;font-size:12px;color:var(--muted);margin-top:-10px}
 /* fondo, a colonne come gli altri siti */
 .foot{background:var(--n0);color:var(--on-dark2);font-size:15px;border-top:3px solid var(--gold)}
-.foot .cols{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:28px;padding-top:46px;padding-bottom:34px}
+.foot .cols{display:grid;grid-template-columns:2fr 1fr;gap:28px;padding-top:46px;padding-bottom:34px}
 .foot .about p{margin:12px 0 0;max-width:300px;line-height:1.55}
 .foot .brand{display:inline-flex}
 .foot nav{display:flex;flex-direction:column;gap:9px}
@@ -204,6 +229,6 @@ a.pl[href]:hover{border-color:rgba(242,210,143,.6);background:rgba(217,174,98,.0
 .foot .legal{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px 22px;margin-top:12px;font-size:13.5px}
 .foot .legal a{color:var(--on-dark2)}
 .foot .up{color:var(--gold2)}
-@media (max-width:980px){.foot .cols{grid-template-columns:repeat(3,1fr)}.foot .about{grid-column:1/-1}}
-@media (max-width:560px){.foot .cols{grid-template-columns:1fr 1fr;gap:22px 16px}.foot .legal{gap:8px 16px}}
+@media (max-width:700px){.foot .cols{grid-template-columns:1fr}}
+@media (max-width:560px){.foot .legal{gap:8px 16px}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.card{opacity:1;transform:none}.sparks{display:none}.device .screen img.b{opacity:0}}

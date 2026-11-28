@@ -274,7 +274,7 @@ class StudentLabPolicyDocument extends StatelessWidget {
                 '• Attività nell’app: giorni in cui usi l’app (solo il giorno e l’ora del primo accesso), punti, risultati di esercizi e ripassi, eventi del calendario seguiti, notifiche.\n'
                 '• Dispositivo e sicurezza: identificativo del dispositivo creato dall’app, nome del dispositivo, sessioni di accesso, chiavi pubbliche per cifrare i dati tra i tuoi dispositivi.\n'
                 '• Dati tecnici: indirizzo IP nei log del server; per chi risponde come ospite, solo un’impronta non reversibile dell’IP contro lo spam.\n'
-                '• Assistenza: le segnalazioni di errore che decidi di inviarci.\n\n'
+                '• Assistenza: le segnalazioni di errore che decidi di inviarci e i messaggi dei moduli «Contattaci» e «Segnala un contenuto» del sito (nome, email, messaggio ed eventuale link), usati solo per rispondere e tenuti nella casella di posta di StudentLab il tempo necessario.\n\n'
                 'StudentLab non raccoglie posizione, rubrica, foto o video dalla fotocamera, dati di pagamento o dati sanitari. Non usa pubblicità né strumenti di analisi di terze parti e non vende i dati.',
           ),
           const _PolicySection(
@@ -290,7 +290,7 @@ class StudentLabPolicyDocument extends StatelessWidget {
           const _PolicySection(
             title: '5. Fornitori tecnici',
             body:
-                'I dati sono trattati, solo per far funzionare il servizio, da fornitori che lavorano per conto di StudentLab come responsabili del trattamento: Neon (database), Vercel (server e trasferimento dei file), Google Drive (archivio del materiale pubblicato), MEGA (raccolta temporanea dei file da controllare), il servizio email di Google (email di servizio), Firebase Hosting di Google (sito studentlab.net). Alcuni hanno sede o server fuori dallo Spazio economico europeo, soprattutto negli Stati Uniti: il trasferimento avviene con le garanzie del GDPR (decisione di adeguatezza EU-US Data Privacy Framework o clausole contrattuali tipo). Non condividiamo dati con inserzionisti o broker di dati.',
+                'I dati sono trattati, solo per far funzionare il servizio, da fornitori che lavorano per conto di StudentLab come responsabili del trattamento: Neon (database), Vercel (server e trasferimento dei file), Google Drive (archivio del materiale pubblicato), MEGA (raccolta temporanea dei file da controllare), Hostinger (invio delle email di servizio e dei messaggi dei moduli del sito), Gmail di Google (casella di posta di StudentLab), Firebase Hosting di Google (sito studentlab.net). Alcuni hanno sede o server fuori dallo Spazio economico europeo, soprattutto negli Stati Uniti: il trasferimento avviene con le garanzie del GDPR (decisione di adeguatezza EU-US Data Privacy Framework o clausole contrattuali tipo). Non condividiamo dati con inserzionisti o broker di dati.',
           ),
           const _PolicySection(
             title: '6. Per quanto tempo',
@@ -357,7 +357,7 @@ class StudentLabPolicyDocument extends StatelessWidget {
           const _PolicySection(
             title: '17. Segnalare',
             body:
-                'Su avvisi, gruppi, conversazioni, profili e domande c’è il comando «Segnala»: le segnalazioni arrivano agli admin, che decidono se togliere il contenuto. Puoi anche bloccare un utente. Per i casi urgenti scrivi a $_email. Chi non rispetta le regole riceve, secondo la gravità, un avviso, una limitazione o la sospensione; i ruoli di docente e tutor possono essere revocati.',
+                'Su avvisi, gruppi, conversazioni, profili e domande c’è il comando «Segnala»: le segnalazioni arrivano agli admin, che decidono se togliere il contenuto. Puoi anche bloccare un utente. Senza l’app, o per il materiale, usa il modulo «Segnala un contenuto» su studentlab.net/segnala. Per i casi urgenti scrivi a $_email. Chi non rispetta le regole riceve, secondo la gravità, un avviso, una limitazione o la sospensione; i ruoli di docente e tutor possono essere revocati.',
           ),
           const SizedBox(height: 6),
           const _PolicyPart('Modifiche e accettazione'),

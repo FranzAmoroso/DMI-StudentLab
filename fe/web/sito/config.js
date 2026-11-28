@@ -1,5 +1,8 @@
 // Indirizzi dei download di StudentLab: si cambiano SOLO qui.
 // null = il pulsante mostra «In arrivo».
+// Server che riceve i moduli «Contattaci» e «Segnala un contenuto».
+window.STUDENTLAB_API = 'https://dmi-student-lab.vercel.app';
+
 window.STUDENTLAB_DOWNLOADS = {
   // Badge ufficiale di Google Play: scaricalo da https://play.google.com/intl/it/badges/ , salvalo come
   // fe/web/sito/google-play-badge.png e togli il commento qui sotto. Finché è null si vede il badge di testo nero.
