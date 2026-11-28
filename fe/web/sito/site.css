@@ -178,14 +178,50 @@ a.pl[href]:hover{border-color:rgba(242,210,143,.6);background:rgba(217,174,98,.0
 .pl.rec{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 14px 40px rgba(217,174,98,.18)}
 .tag{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.04em;padding:3px 9px;border-radius:999px;background:rgba(242,210,143,.14);color:var(--gold2)}
 .tag.ok{background:rgba(43,182,115,.16);color:#7FE0B0}
-.recbox{display:flex;gap:22px;align-items:center;flex-wrap:wrap;padding:26px;border-radius:22px;background:rgba(217,174,98,.07);border:1px solid rgba(242,210,143,.35);margin:8px 0 30px}
-.recbox > svg{width:60px;height:60px;color:var(--gold2);flex:none}
-.recbox h3{margin:0 0 4px;font-size:22px}
-.recbox p{margin:0;color:var(--on-dark2)}
-.recbox .act{margin-left:auto}
-@media (max-width:700px){.recbox .act{margin-left:0}}
-.store{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin:4px 0 34px}
-.store p{margin:0;color:var(--on-dark2);font-size:15px;max-width:420px}
+/* pagina download */
+.hero-dl{margin:10px 0 44px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.hero-btns .slot{position:relative;display:inline-flex}
+.hero-btns .slot[hidden],.hero-btns .act[hidden]{display:none}
+.hero-btns .act{min-height:58px}
+.hero-dl .meta,.hero-dl .note{margin:12px 0 0;color:var(--on-dark2);font-size:14px}
+.hero-dl .meta:empty,.hero-dl .note:empty{display:none}
+.allv{color:#fff;font-size:20px;margin:0 0 14px}
+.pl{cursor:pointer;font:inherit;text-align:left}
+.pl[hidden]{display:none}
+.soon.inl,.facts .soon,.note .soon{margin:0 4px 0 0;font-size:11px;font-weight:800;color:var(--n1);background:var(--gold2);border-radius:999px;padding:2px 8px;vertical-align:1px}
+.gp.ios{background:#000;color:#fff}
+/* finestra di dettaglio */
+.dlg{width:min(520px,calc(100vw - 32px));border:1px solid rgba(242,210,143,.35);border-radius:22px;padding:26px;background:linear-gradient(180deg,#1A2547,#0B1124);color:#fff;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.dlg::backdrop{background:rgba(5,8,18,.65);backdrop-filter:blur(3px)}
+.dlg .x{position:absolute;top:12px;right:14px;background:none;border:0;color:var(--on-dark2);font-size:26px;cursor:pointer;line-height:1}
+.dlg-head{display:flex;gap:14px;align-items:center;margin-bottom:16px;padding-right:24px}
+.dlg-ic svg{width:44px;height:44px;color:var(--gold2);display:block}
+.dlg h3{margin:0;font-size:20px;line-height:1.25}
+.dlg-head p{margin:2px 0 0;color:var(--on-dark2);font-size:14px}
+.dlg .slot{position:relative;display:inline-flex;margin:4px 0 12px}
+.dlg .slot[hidden]{display:none}
+.dlg .facts{margin:0 0 10px;color:var(--on-dark2);font-size:14px}
+.dlg .facts:empty{display:none}
+.dlg-act{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
+.dlg-act [hidden]{display:none}
+.compat{margin:0;font-size:15px;line-height:1.45}
+.compat.yes{color:#7FE0B0}
+.compat.no{color:#F2A58E}
+.compat.info{color:var(--gold2)}
+.compat:empty{display:none}
+.sha{font-size:13px;color:var(--on-dark2);margin-top:14px}
+.sha[hidden]{display:none}
+.sha summary{cursor:pointer;color:var(--gold2)}
+.sha code{display:block;word-break:break-all;margin:8px 0 6px;background:rgba(255,255,255,.06);padding:8px 10px;border-radius:8px;color:#F3EBDD;font-size:12px}
+.sha small code{display:inline;padding:1px 5px;margin:0}
+/* «In arrivo» che dondola, come nell'app (Simulazione esami) */
+@keyframes wob{from{transform:translateX(-1.6px) rotate(-1.43deg)}to{transform:translateX(1.6px) rotate(1.43deg)}}
+.wob{display:inline-block;animation:wob .76s ease-in-out infinite alternate}
+.compat .soon{margin:0 4px 0 0;font-size:11px;font-weight:800;color:var(--n1);background:var(--gold2);border-radius:999px;padding:2px 8px;vertical-align:1px}
+.gp.has-img{position:relative}
+.gp.has-img .soon{position:absolute;top:-9px;right:-10px;margin:0;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.gp .soon{margin-left:6px}
 .fine{font-size:14px;color:var(--on-dark2);margin-top:26px}
 .fine a{color:var(--gold2)}
 .fine code{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px;color:#F3EBDD}

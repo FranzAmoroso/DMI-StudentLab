@@ -87,6 +87,15 @@
             "value": "public, max-age=600"
           }
         ]
+      },
+      {
+        "source": "/download/apk.json",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
       }
     ]
   }
