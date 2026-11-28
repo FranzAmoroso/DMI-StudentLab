@@ -340,6 +340,7 @@
   }
   function storeBadge(os) {
     if (!PLAT[os].store) return null;
+    if (dev.os !== os) return null;   // Google Play solo su Android/Chromebook, App Store solo su iPhone/iPad
     var s = stores[os] || {};
     if (os === 'android') {
       var gp = document.querySelector('.store-src .gp');
@@ -357,7 +358,7 @@
     if (r.state === 'old') return 'Il tuo dispositivo ha ' + OSN[os] + ' ' + nice(dev.ver) + ': StudentLab richiede ' + OSN[os] + ' ' + nice(b.minOs) + ' o successivo. Probabilmente non si installa.';
     if (r.state === 'arch') return 'Questa versione è per processori ' + (b.arch || []).map(function (x) { return ARCH[x]; }).join(' e ') + '; il tuo dispositivo ha un processore ' + (ARCH[dev.arch] || dev.arch) + '. Probabilmente non parte.';
     if (r.state === 'emu') return 'Sul tuo ' + who + ' funziona in modalità compatibilità: un po’ più lenta.';
-    if (r.state === 'other') return dev.os ? 'Stai usando un dispositivo ' + OSN[dev.os] + ': qui non si installa. Scaricala e passala sul dispositivo ' + PLAT[os].title + '.' : null;
+    if (r.state === 'other') return dev.os ? 'Stai usando un dispositivo ' + OSN[dev.os] + ': qui non si installa. Puoi scaricarla e passarla su un telefono o tablet ' + PLAT[os].title + '.' : null;
     return null;
   }
   function risky(r) { return r.state === 'old' || r.state === 'arch'; }
@@ -373,7 +374,8 @@
     var b = builds[os], r = check(os, dev, b);
     var icon = document.querySelector('.pl[data-os="' + os + '"] svg');
     var ic = q(dlg, '[data-icon]'); ic.textContent = ''; if (icon) ic.appendChild(icon.cloneNode(true));
-    q(dlg, '[data-title]').textContent = warn ? 'Il tuo dispositivo potrebbe non essere compatibile' : 'StudentLab per ' + PLAT[os].title;
+    q(dlg, '[data-title]').textContent = !warn ? 'StudentLab per ' + PLAT[os].title
+      : r.state === 'other' ? 'Questa versione è per ' + PLAT[os].title : 'Il tuo dispositivo potrebbe non essere compatibile';
     q(dlg, '[data-what]').textContent = PLAT[os].what;
     var st = q(dlg, '[data-store]'); st.textContent = '';
     var badge = warn ? null : storeBadge(os);
@@ -407,27 +409,26 @@
   }
 
   function renderTop() {
-    var os = top, b = builds[os], r = check(os, dev, b);
+    var os = top, b = builds[os];
     var slot = q(rec, '[data-store]'); slot.textContent = '';
     var badge = storeBadge(os); if (badge) slot.appendChild(badge);
     slot.hidden = !badge;
-    var btn = q(rec, '[data-direct-btn]'), meta = q(rec, '[data-meta]'), note = q(rec, '[data-note]');
-    note.textContent = '';
-    if (b && b.url) {
+    var btn = q(rec, '[data-direct-btn]'), meta = q(rec, '[data-meta]'), label = btn.querySelector('span');
+    var old = btn.querySelector('.soon'); if (old) old.remove();
+    meta.textContent = ''; btn.onclick = null;
+    if (!b) { btn.hidden = true; }   // iPhone e iPad: solo l'App Store
+    else if (b.url) {
       btn.hidden = false; btn.href = b.url; btn.removeAttribute('aria-disabled');
       if (b.url.indexOf('/') === 0) btn.setAttribute('download', '');
-      btn.querySelector('span').textContent = os === 'android' ? 'Scarica l’APK' : 'Scarica per ' + PLAT[os].title;
+      label.textContent = os === 'android' ? 'Scarica l’APK' : 'Scarica per ' + PLAT[os].title;
       meta.textContent = facts(os, b);
-      btn.onclick = function (ev) { if (risky(check(os, dev, b))) { ev.preventDefault(); openDialog(os, true); } };
-    } else if (b && b.pending) {
-      btn.hidden = false; btn.removeAttribute('href'); btn.setAttribute('aria-disabled', 'true');
-      btn.querySelector('span').textContent = 'Controllo…'; meta.textContent = ''; btn.onclick = null;
+      btn.onclick = function (ev) { var rr = check(os, dev, b); if (risky(rr) || (rr.state === 'other' && dev.os)) { ev.preventDefault(); openDialog(os, true); } };
     } else {
-      btn.hidden = true; meta.textContent = '';
-      if (os === 'ios') note.textContent = 'Su iPhone e iPad StudentLab arriverà sull’App Store dopo la versione Android.';
-      else if (b) { note.appendChild(soon()); note.appendChild(document.createTextNode(os === 'android' ? ' Il file APK arriverà a breve.' : ' La versione per ' + PLAT[os].title + ' è in arrivo.')); }
+      btn.hidden = false; btn.removeAttribute('href'); btn.removeAttribute('download'); btn.setAttribute('aria-disabled', 'true');
+      label.textContent = b.pending ? 'Controllo…' : (os === 'android' ? 'Scarica l’APK' : 'Scarica per ' + PLAT[os].title);
+      if (!b.pending) btn.appendChild(soon());
     }
-    // in basso, gli altri dispositivi (quello di chi guarda è già in alto)
+    // in basso gli altri dispositivi: quello in alto non si ripete
     document.querySelectorAll('.pl[data-os]').forEach(function (p) { p.hidden = p.getAttribute('data-os') === os; });
   }
   function tiles() {
@@ -449,7 +450,7 @@
 
   detect().then(function (d) {
     dev = d;
-    top = fromHash() || (d.os && PLAT[d.os] ? d.os : 'android');
+    top = fromHash() || (d.os && PLAT[d.os] ? d.os : 'android');   // in alto il dispositivo di chi guarda
     tiles(); renderTop();
     Promise.all([apkInfo, remote]).then(function () {
       if (builds.android) builds.android.pending = false;

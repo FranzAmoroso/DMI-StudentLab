@@ -179,13 +179,16 @@ a.pl[href]:hover{border-color:rgba(242,210,143,.6);background:rgba(217,174,98,.0
 .tag{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.04em;padding:3px 9px;border-radius:999px;background:rgba(242,210,143,.14);color:var(--gold2)}
 .tag.ok{background:rgba(43,182,115,.16);color:#7FE0B0}
 /* pagina download */
-.hero-dl{margin:10px 0 44px}
+.hero-dl{margin:24px 0 44px}
+.hero-btns .act[aria-disabled=true]{opacity:1;background:rgba(242,210,143,.14);color:var(--gold2);box-shadow:none;border:1px solid rgba(242,210,143,.3)}
 .hero-btns{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
 .hero-btns .slot{position:relative;display:inline-flex}
 .hero-btns .slot[hidden],.hero-btns .act[hidden]{display:none}
 .hero-btns .act{min-height:58px}
-.hero-dl .meta,.hero-dl .note{margin:12px 0 0;color:var(--on-dark2);font-size:14px}
-.hero-dl .meta:empty,.hero-dl .note:empty{display:none}
+.hero-dl .meta{margin:12px 0 0;color:var(--on-dark2);font-size:14px}
+.hero-dl .meta:empty{display:none}
+.hero-btns .act{position:relative}
+.hero-btns .act .soon{position:absolute;top:-9px;right:-10px;font-size:11px;font-weight:800;color:var(--n1);background:var(--gold2);border-radius:999px;padding:2px 8px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
 .allv{color:#fff;font-size:20px;margin:0 0 14px}
 .pl{cursor:pointer;font:inherit;text-align:left}
 .pl[hidden]{display:none}
@@ -225,7 +228,7 @@ a.pl[href]:hover{border-color:rgba(242,210,143,.6);background:rgba(217,174,98,.0
 .fine{font-size:14px;color:var(--on-dark2);margin-top:26px}
 .fine a{color:var(--gold2)}
 .fine code{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px;color:#F3EBDD}
-.req{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:22px}
+.req{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:22px;align-items:start}
 .req div{padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(242,210,143,.12);font-size:14px;color:var(--on-dark2)}
 .req b{color:#fff;display:block;margin-bottom:4px;font-size:15px}
 /* moduli */
