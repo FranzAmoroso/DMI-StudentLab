@@ -17,6 +17,46 @@
         "source": "/privacy-policy",
         "destination": "/privacy/",
         "type": 301
+      },
+      {
+        "source": "/legal",
+        "destination": "/legal/",
+        "type": 301
+      },
+      {
+        "source": "/privacy",
+        "destination": "/privacy/",
+        "type": 301
+      },
+      {
+        "source": "/cookie",
+        "destination": "/cookie/",
+        "type": 301
+      },
+      {
+        "source": "/termini",
+        "destination": "/termini/",
+        "type": 301
+      },
+      {
+        "source": "/community",
+        "destination": "/community/",
+        "type": 301
+      },
+      {
+        "source": "/elimina-account",
+        "destination": "/elimina-account/",
+        "type": 301
+      },
+      {
+        "source": "/root",
+        "destination": "/root/",
+        "type": 301
+      },
+      {
+        "source": "/download",
+        "destination": "/download/",
+        "type": 301
       }
     ],
     "headers": [
