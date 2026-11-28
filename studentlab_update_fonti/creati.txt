@@ -1,7 +1,0 @@
-BE/models/notice_source.py
-BE/schemas/notice_source.py
-BE/services/notice_sources.py
-BE/routes/notice_sources.py
-fe/lib/services/notice_sources_api_service.dart
-fe/lib/social/admin/admin_notice_sources_page.dart
-BE/alembic/versions/b942notice_sources.py

@@ -1,8 +1,0 @@
-BE/models/teacher_promotion_request.py
-BE/schemas/teacher_promotion.py
-BE/services/teacher_promotion.py
-BE/routes/teacher_promotion.py
-fe/lib/services/teacher_promotion_api_service.dart
-fe/lib/social/teacher/teacher_promotion_page.dart
-fe/lib/social/admin/admin_teacher_promotions_page.dart
-BE/alembic/versions/b941teacher_promotion.py
