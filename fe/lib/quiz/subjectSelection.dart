@@ -20,7 +20,7 @@ import 'package:fe/quiz/exercises/exercise_catalog_page.dart';
 
 /// Scheda "Esercizi" temporaneamente nascosta; catalogo e area docente conservati.
 /// Per spegnerla di nuovo basta rimettere false.
-const bool kExerciseCatalogEnabled = false;
+const bool kExerciseCatalogEnabled = true;
 
 /// Pagina "Esercitazione" (v23): prima il percorso, poi cosa fare.
 ///
