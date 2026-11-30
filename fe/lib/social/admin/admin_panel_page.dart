@@ -475,8 +475,9 @@ class _AdminPanelPageState extends State<AdminPanelPage> {
   AdminHubEntry get _coursesEntry => AdminHubEntry(
         icon: Icons.add_link_rounded,
         title: 'Corsi da associare',
-        description: 'Corsi indicati dagli studenti che non sono ancora nel catalogo.',
+        description: 'Corsi dichiarati che non sono nel catalogo, e corsi aggiunti con passi ancora da fare.',
         builder: (_) => const AdminAcademicCatalogPage(),
+        count: _countOf(() => _apiService.getAcademicCatalogRequests(admin: true)),
       );
 
   AdminHubEntry get _questionsEntry => AdminHubEntry(
@@ -713,6 +714,7 @@ class _AdminPanelPageState extends State<AdminPanelPage> {
                 _tutorsEntry,
                 _gradesEntry,
                 _pathsEntry,
+                _coursesEntry,
               ]),
               AdminHubGroup(title: 'Recensioni', entries: [_reviewsEntry]),
             ],

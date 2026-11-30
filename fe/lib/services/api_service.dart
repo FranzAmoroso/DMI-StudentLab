@@ -2279,6 +2279,71 @@ class ApiService {
     return data.map(SocialAcademicPath.fromJson).toList();
   }
 
+  // ------------------------------------------------ catalogo: verifica percorsi e corsi aggiunti
+  // Strumenti dell'admin (BE/routes/academic_catalog_setup.py).
+
+  Future<Map<String, dynamic>> getAcademicCatalogOptions() async {
+    final url = Uri.parse('$baseUrl/academic-catalog/admin/options');
+    return _decodeMapResponse(await http.get(url, headers: _jsonHeaders),
+        'Catalogo non disponibile');
+  }
+
+  Future<Map<String, dynamic>> getAcademicPathCatalogStatus(int pathId) async {
+    final url = Uri.parse('$baseUrl/academic-catalog/admin/paths/$pathId');
+    return _decodeMapResponse(await http.get(url, headers: _jsonHeaders),
+        'Stato del percorso non disponibile');
+  }
+
+  Future<Map<String, dynamic>> associateAcademicPath(int pathId, Map<String, dynamic> data) async {
+    final url = Uri.parse('$baseUrl/academic-catalog/admin/paths/$pathId/associate');
+    return _decodeMapResponse(await http.post(url, headers: _jsonHeaders, body: jsonEncode(data)),
+        'Impossibile associare il percorso');
+  }
+
+  Future<Map<String, dynamic>> correctAcademicPath(int pathId, Map<String, dynamic> data) async {
+    final url = Uri.parse('$baseUrl/academic-catalog/admin/paths/$pathId');
+    return _decodeMapResponse(await http.patch(url, headers: _jsonHeaders, body: jsonEncode(data)),
+        'Impossibile correggere il percorso');
+  }
+
+  Future<Map<String, dynamic>> requestAcademicPathCorrection(int pathId, String note) async {
+    final url = Uri.parse('$baseUrl/academic-catalog/admin/paths/$pathId/correction');
+    return _decodeMapResponse(
+        await http.post(url, headers: _jsonHeaders, body: jsonEncode({'note': note})),
+        'Impossibile inviare la richiesta');
+  }
+
+  Future<List<Map<String, dynamic>>> getCatalogCoursesSetup({bool includeDone = false}) async {
+    final url = Uri.parse('$baseUrl/academic-catalog/admin/courses/setup?include_done=$includeDone');
+    return _decodeListResponse(await http.get(url, headers: _jsonHeaders),
+        'Corsi da completare non disponibili');
+  }
+
+  Future<Map<String, dynamic>> setCatalogCourseSetupDone(int courseId, {bool done = true}) async {
+    final url = Uri.parse('$baseUrl/academic-catalog/admin/courses/$courseId/${done ? 'done' : 'reopen'}');
+    return _decodeMapResponse(await http.post(url, headers: _jsonHeaders),
+        'Impossibile aggiornare il corso');
+  }
+
+  Future<List<Map<String, dynamic>>> getCatalogCourseSubjects(int courseId) async {
+    final url = Uri.parse('$baseUrl/academic-catalog/admin/courses/$courseId/subjects');
+    return _decodeListResponse(await http.get(url, headers: _jsonHeaders),
+        'Materie non disponibili');
+  }
+
+  Future<Map<String, dynamic>> addCatalogCourseSubject(int courseId, String name, int? studyYear) async {
+    final url = Uri.parse('$baseUrl/academic-catalog/admin/courses/$courseId/subjects');
+    return _decodeMapResponse(
+        await http.post(url, headers: _jsonHeaders,
+            body: jsonEncode({'name': name, 'study_year': studyYear})),
+        'Impossibile aggiungere la materia');
+  }
+
+  Future<void> removeCatalogCourseSubject(int courseId, int subjectId) async {
+    final url = Uri.parse('$baseUrl/academic-catalog/admin/courses/$courseId/subjects/$subjectId');
+    _decodeMapResponse(await http.delete(url, headers: _jsonHeaders), 'Impossibile togliere la materia');
+  }
+
   Future<List<Map<String, dynamic>>> getAcademicCatalogRequests({bool admin = false}) async {
     final url = Uri.parse('$baseUrl/academic-catalog/${admin ? 'admin/requests' : 'requests/me'}');
     return _decodeListResponse(await http.get(url, headers: _jsonHeaders),

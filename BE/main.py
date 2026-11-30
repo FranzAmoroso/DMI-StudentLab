@@ -5003,3 +5003,7 @@ app.include_router(admin_app_config_router)
 # Moduli «Contattaci» e «Segnala un contenuto» del sito: arrivano per email a StudentLab.
 from routes.site_contact import router as site_contact_router  # noqa: E402
 app.include_router(site_contact_router)
+
+# Verifica percorsi e corsi aggiunti al catalogo: strumenti dell'admin (associa, correggi, passi facoltativi).
+from routes.academic_catalog_setup import router as academic_catalog_setup_router  # noqa: E402
+app.include_router(academic_catalog_setup_router)
