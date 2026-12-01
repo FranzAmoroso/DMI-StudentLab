@@ -258,7 +258,8 @@ def get_public_news_feed(
     total = query.count()
     items = (
         query
-        .order_by(PublicNews.created_at.desc())
+        # Prima gli avvisi in evidenza, poi i più recenti.
+        .order_by(PublicNews.pinned_at.is_(None), PublicNews.pinned_at.desc(), PublicNews.created_at.desc())
         .offset(safe_offset)
         .limit(safe_limit)
         .all()

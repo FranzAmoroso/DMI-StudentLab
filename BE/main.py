@@ -5013,3 +5013,7 @@ app.include_router(academic_catalog_setup_router)
 # Blocchi tra utenti visti dagli admin (chi, quando, perché) e sblocco per conto dell'utente.
 from routes.admin_user_blocks import router as admin_user_blocks_router  # noqa: E402
 app.include_router(admin_user_blocks_router)
+
+# Avvisi «In evidenza»: un amministratore fissa in alto un avviso.
+from routes.news_pins import router as news_pins_router  # noqa: E402
+app.include_router(news_pins_router)

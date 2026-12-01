@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 from core.database import get_db
 from models.dmi_external_notice import DmiExternalNotice, utc_now
 from schemas.dmi_external_notice import DmiNoticeResponse, DmiNoticeSyncRequest
+from routes.news_pins import pinned_first
 from services.notice_sources import load_source_map, public_list
 from services.news_filter_scope import COURSES, code as academic_code, teacher_name_key, unambiguous_course_mention
 
@@ -145,6 +146,7 @@ def list_notices(limit: int = Query(default=200, ge=1, le=500),
         return []
     rows = (db.query(DmiExternalNotice)
             .order_by(DmiExternalNotice.published_on.desc(), DmiExternalNotice.id.desc()).all())
+    rows = pinned_first(rows)  # in evidenza in cima, nello stesso ambito di prima
     if not department and not course:
         return [_response(row) for row in rows if _is_university_news(row)
                 and _effective_source(row)[1] is None][:limit]
