@@ -223,7 +223,8 @@ def get_public_news_feed(
             query = query.filter(matches(PublicNews.department, PublicNews.department_code,
                                          department, 'department'))
     elif department:
-        query = query.filter(PublicNews.target_type == 'department',
+        # Dipartimento: le news rivolte al dipartimento e quelle di tutti i suoi corsi e materie.
+        query = query.filter(PublicNews.target_type.in_(('department', 'course', 'subject')),
             matches(PublicNews.department, PublicNews.department_code, department, 'department'))
     else:
         query = query.filter(PublicNews.target_type.in_(('all', 'university')))

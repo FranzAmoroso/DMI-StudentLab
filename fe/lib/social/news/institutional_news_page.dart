@@ -278,7 +278,8 @@ class _InstitutionalNewsPageState extends State<InstitutionalNewsPage> {
         return false;
       }
     } else if (_selectedDepartment != null) {
-      return false; // Nessun feed ufficiale autonomo per il dipartimento.
+      // Dipartimento: gli avvisi del dipartimento e di tutti i suoi corsi.
+      if (noticeDepartment == null || _departmentKey(_selectedDepartment!) != noticeDepartment) return false;
     } else if (noticeCourse != null || noticeDepartment != null) {
       return false;
     }
@@ -296,7 +297,8 @@ class _InstitutionalNewsPageState extends State<InstitutionalNewsPage> {
           _matchesCourseOnly(news);
     }
     if (_selectedDepartment != null) {
-      return news.targetType == 'department' &&
+      // Dipartimento: news del dipartimento e di tutti i suoi corsi e materie.
+      return const {'department', 'course', 'subject'}.contains(news.targetType) &&
           _departmentKey(news.departmentCode.isNotEmpty ? news.departmentCode : news.department) ==
               _departmentKey(_selectedDepartment!);
     }

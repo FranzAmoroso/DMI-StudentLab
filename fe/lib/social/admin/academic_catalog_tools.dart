@@ -47,6 +47,11 @@ String catalogErrorText(Object error, [String fallback = 'L\'operazione non è r
   return friendlyError(error, '$fallback. Controlla la connessione e riprova.');
 }
 
+/// Chiude un campo di testo dopo l'animazione di chiusura della finestra (che lo mostra ancora per un attimo).
+void disposeAfterDialog(TextEditingController controller) {
+  Future<void>.delayed(const Duration(milliseconds: 600), controller.dispose);
+}
+
 void _toast(BuildContext context, String message) {
   ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
 }
@@ -731,7 +736,7 @@ Future<bool> showCorrectPathDialog(
     },
   );
   for (final TextEditingController c in fields.values) {
-    c.dispose();
+    disposeAfterDialog(c);
   }
   return saved == true;
 }
@@ -807,7 +812,7 @@ Future<bool> showCorrectionRequestDialog(
       });
     },
   );
-  note.dispose();
+  disposeAfterDialog(note);
   return sent == true;
 }
 

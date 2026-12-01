@@ -1069,7 +1069,8 @@ def api_users(
     ),
     current_user: User | None = Depends(get_optional_current_user),
 ):
-    users = get_available_users(db)
+    # Chi ha fatto l'accesso vede tutti gli studenti e docenti attivi; i visitatori solo i «Disponibili».
+    users = get_available_users(db, include_unavailable=current_user is not None)
     if current_user is None:
         return users
     from services.user_block import get_mutually_restricted_user_ids
@@ -1095,6 +1096,7 @@ def api_user(
     user = get_available_user_by_id(
         db,
         user_id,
+        include_unavailable=current_user is not None,
     )
 
     if user is None:
@@ -5007,3 +5009,7 @@ app.include_router(site_contact_router)
 # Verifica percorsi e corsi aggiunti al catalogo: strumenti dell'admin (associa, correggi, passi facoltativi).
 from routes.academic_catalog_setup import router as academic_catalog_setup_router  # noqa: E402
 app.include_router(academic_catalog_setup_router)
+
+# Blocchi tra utenti visti dagli admin (chi, quando, perché) e sblocco per conto dell'utente.
+from routes.admin_user_blocks import router as admin_user_blocks_router  # noqa: E402
+app.include_router(admin_user_blocks_router)

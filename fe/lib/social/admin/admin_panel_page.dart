@@ -29,6 +29,7 @@ import '../social_models.dart';
 
 import 'admin_academic_paths_page.dart';
 import 'admin_academic_catalog_page.dart';
+import 'admin_user_blocks_page.dart';
 
 import 'admin_grades_page.dart';
 
@@ -688,6 +689,13 @@ class _AdminPanelPageState extends State<AdminPanelPage> {
                   title: 'Utenti',
                   description: 'Visualizza, abilita, disabilita ed elimina gli account.',
                   builder: (_) => const AdminUsersPage(),
+                ),
+                AdminHubEntry(
+                  icon: Icons.block_rounded,
+                  title: 'Blocchi tra utenti',
+                  description: 'Chi ha bloccato chi, quando e perché; sblocca per conto dell\'utente.',
+                  builder: (_) => const AdminUserBlocksPage(),
+                  count: _countOf(() => _apiService.getAdminUserBlocks()),
                 ),
                 AdminHubEntry(
                   icon: Icons.local_fire_department_outlined,

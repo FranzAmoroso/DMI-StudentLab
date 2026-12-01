@@ -3,7 +3,7 @@ from datetime import (
     timezone,
 )
 
-from sqlalchemy import or_
+from sqlalchemy import or_, true
 from sqlalchemy.orm import (
     Session,
     joinedload,
@@ -241,6 +241,7 @@ def get_users(
 
 def get_available_users(
     db: Session,
+    include_unavailable: bool = False,
 ):
     return (
         _user_query(
@@ -253,6 +254,8 @@ def get_available_users(
             User.email_verified_at.is_not(
                 None,
             ),
+            # «Disponibile» serve ai visitatori senza account; chi ha fatto l'accesso vede tutti.
+            true() if include_unavailable else
             or_(User.available.is_(True), User.available_for_private_lessons.is_(True),
                 User.institutional_tutor_status == 'verified'),
             User.role.in_(
@@ -273,6 +276,7 @@ def get_available_users(
 def get_available_user_by_id(
     db: Session,
     user_id: int,
+    include_unavailable: bool = False,
 ):
     return (
         _user_query(
@@ -287,6 +291,8 @@ def get_available_user_by_id(
             User.email_verified_at.is_not(
                 None,
             ),
+            # «Disponibile» serve ai visitatori senza account; chi ha fatto l'accesso vede tutti.
+            true() if include_unavailable else
             or_(User.available.is_(True), User.available_for_private_lessons.is_(True),
                 User.institutional_tutor_status == 'verified'),
             User.role.in_(

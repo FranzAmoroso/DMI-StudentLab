@@ -113,7 +113,8 @@ def _visible_for_scope(row, department=None, course=None):
         return source_course is not None and _scope(course) == _scope(source_course) and (
             not department or _scope(department, 'department') == _scope(source_department, 'department'))
     if department:
-        return source_department is not None and source_course is None and (
+        # Dipartimento: gli avvisi del dipartimento e di tutti i suoi corsi.
+        return source_department is not None and (
             _scope(department, 'department') == _scope(source_department, 'department'))
     # No course/department: show only the university's own news feed.
     return source_department is None and source_course is None and _is_university_news(row)

@@ -2425,7 +2425,34 @@ class ApiService {
     );
   }
 
-  Future<Map<String, dynamic>> blockUser(int userId) async {
+  // ------------------------------------------------ admin: tutti gli account e blocchi tra utenti
+  // Server: GET /admin/users e BE/routes/admin_user_blocks.py.
+
+  /// Tutti gli account (anche disattivati, senza percorso o con l'email da confermare): solo admin.
+  Future<List<SocialUser>> getAdminUsers() async {
+    final http.Response response = await http.get(_apiUri('/admin/users'), headers: _jsonHeaders);
+    return _decodeListResponse(response, 'Errore caricamento utenti').map(SocialUser.fromJson).toList();
+  }
+
+  Future<List<Map<String, dynamic>>> getAdminUserBlocks({int? userId}) async {
+    final Uri url = _apiUri('/admin/user-blocks').replace(
+        queryParameters: userId == null ? null : <String, String>{'user_id': '$userId'});
+    return _decodeListResponse(await http.get(url, headers: _jsonHeaders), 'Blocchi non disponibili');
+  }
+
+  Future<Map<String, dynamic>> getAdminUserBlockCounts() async {
+    return _decodeMapResponse(
+        await http.get(_apiUri('/admin/user-blocks/counts'), headers: _jsonHeaders), 'Blocchi non disponibili');
+  }
+
+  Future<void> adminRemoveUserBlock(int blockId, String note) async {
+    _decodeMapResponse(
+        await http.post(_apiUri('/admin/user-blocks/$blockId/remove'),
+            headers: _jsonHeaders, body: jsonEncode({'note': note})),
+        'Impossibile rimuovere il blocco');
+  }
+
+  Future<Map<String, dynamic>> blockUser(int userId, {String? reason}) async {
     if (userId <= 0) {
       throw ArgumentError('Identificativo utente non valido.');
     }
@@ -2435,7 +2462,10 @@ class ApiService {
     final http.Response response = await http.post(
       url,
       headers: _jsonHeaders,
-      body: jsonEncode({'blocked_user_id': userId}),
+      body: jsonEncode({
+        'blocked_user_id': userId,
+        if ((reason ?? '').trim().isNotEmpty) 'reason': reason!.trim(),
+      }),
     );
 
     return _decodeMapResponse(response, 'Errore blocco utente');
