@@ -4,6 +4,8 @@ from datetime import (
 )
 
 from sqlalchemy import or_, true
+
+from services.community_visibility import visibility_condition
 from sqlalchemy.orm import (
     Session,
     joinedload,
@@ -258,12 +260,8 @@ def get_available_users(
             true() if include_unavailable else
             or_(User.available.is_(True), User.available_for_private_lessons.is_(True),
                 User.institutional_tutor_status == 'verified'),
-            User.role.in_(
-                [
-                    "student",
-                    "teacher",
-                ]
-            ),
+            # Ruoli ed eccezioni: Admin → Sicurezza → Visibilità nella community.
+            visibility_condition(db),
         )
         .order_by(
             User.last_name.asc(),
@@ -295,12 +293,8 @@ def get_available_user_by_id(
             true() if include_unavailable else
             or_(User.available.is_(True), User.available_for_private_lessons.is_(True),
                 User.institutional_tutor_status == 'verified'),
-            User.role.in_(
-                [
-                    "student",
-                    "teacher",
-                ]
-            ),
+            # Ruoli ed eccezioni: Admin → Sicurezza → Visibilità nella community.
+            visibility_condition(db),
         )
         .first()
     )

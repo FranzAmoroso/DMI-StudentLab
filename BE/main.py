@@ -1071,6 +1071,8 @@ def api_users(
 ):
     # Chi ha fatto l'accesso vede tutti gli studenti e docenti attivi; i visitatori solo i «Disponibili».
     users = get_available_users(db, include_unavailable=current_user is not None)
+    from services.community_visibility import add_labels
+    add_labels(db, users)
     if current_user is None:
         return users
     from services.user_block import get_mutually_restricted_user_ids
@@ -1105,6 +1107,8 @@ def api_user(
             detail="Utente non trovato.",
         )
 
+    from services.community_visibility import add_labels
+    add_labels(db, [user])
     return user
 
 
@@ -5017,3 +5021,7 @@ app.include_router(admin_user_blocks_router)
 # Avvisi «In evidenza»: un amministratore fissa in alto un avviso.
 from routes.news_pins import router as news_pins_router  # noqa: E402
 app.include_router(news_pins_router)
+
+# Admin → Sicurezza → Visibilità nella community.
+from routes.admin_community_visibility import router as admin_community_visibility_router  # noqa: E402
+app.include_router(admin_community_visibility_router)

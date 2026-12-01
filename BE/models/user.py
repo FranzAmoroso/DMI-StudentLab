@@ -175,6 +175,12 @@ class User(Base):
         default=False,
     )
 
+    # Visibilità nella community (Admin → Sicurezza): auto = segue il ruolo, visible = sempre, hidden = mai.
+    community_visibility = Column(String(10), nullable=False, default="auto", server_default="auto", index=True)
+    community_visibility_note = Column(String(300), nullable=True)
+    community_visibility_by = Column(Integer, nullable=True)
+    community_visibility_at = Column(DateTime(timezone=True), nullable=True)
+
     is_active = Column(
         Boolean,
         nullable=False,

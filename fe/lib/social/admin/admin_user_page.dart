@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'admin_community_visibility_page.dart';
 import 'admin_user_blocks_page.dart';
 
 import '../../services/api_service.dart';
@@ -753,6 +754,7 @@ class _AdminUserCard extends StatelessWidget {
           ],
           if (blocks != null)
             AdminUserBlocksLine(userId: user.id, userName: user.name, counts: blocks!),
+          AdminVisibilityLine(userId: user.id),
           const SizedBox(height: 16),
           if (processing)
             const LinearProgressIndicator()

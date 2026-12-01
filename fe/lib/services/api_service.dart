@@ -2452,6 +2452,44 @@ class ApiService {
         'Impossibile rimuovere il blocco');
   }
 
+  // ------------------------------------------------ admin: visibilità nella community
+  // Server: BE/routes/admin_community_visibility.py (Admin → Sicurezza → Visibilità nella community).
+
+  Future<Map<String, dynamic>> getCommunityVisibilityRules() async {
+    return _decodeMapResponse(
+        await http.get(_apiUri('/admin/community-visibility/rules'), headers: _jsonHeaders), 'Regole non disponibili');
+  }
+
+  Future<Map<String, dynamic>> saveCommunityVisibilityRules(Map<String, dynamic> rules) async {
+    return _decodeMapResponse(
+        await http.put(_apiUri('/admin/community-visibility/rules'), headers: _jsonHeaders, body: jsonEncode(rules)),
+        'Impossibile salvare le regole');
+  }
+
+  /// [view]: hidden, exceptions o all; [kind] (solo per hidden): rule, manual o account.
+  Future<Map<String, dynamic>> getCommunityVisibilityPeople({String view = 'hidden', String? kind, String? q}) async {
+    final Uri url = _apiUri('/admin/community-visibility/people').replace(queryParameters: <String, String>{
+      'view': view,
+      if (kind != null) 'kind': kind,
+      if ((q ?? '').trim().isNotEmpty) 'q': q!.trim(),
+    });
+    return _decodeMapResponse(await http.get(url, headers: _jsonHeaders), 'Elenco non disponibile');
+  }
+
+  Future<Map<String, dynamic>> getCommunityVisibilityPerson(int userId) async {
+    return _decodeMapResponse(
+        await http.get(_apiUri('/admin/community-visibility/users/$userId'), headers: _jsonHeaders),
+        'Visibilità non disponibile');
+  }
+
+  /// [mode]: auto (segue il ruolo), visible (sempre visibile) o hidden (sempre nascosto).
+  Future<Map<String, dynamic>> setCommunityVisibility(int userId, String mode, String note) async {
+    return _decodeMapResponse(
+        await http.post(_apiUri('/admin/community-visibility/users/$userId'),
+            headers: _jsonHeaders, body: jsonEncode({'mode': mode, 'note': note})),
+        'Impossibile salvare la visibilità');
+  }
+
   Future<Map<String, dynamic>> blockUser(int userId, {String? reason}) async {
     if (userId <= 0) {
       throw ArgumentError('Identificativo utente non valido.');
