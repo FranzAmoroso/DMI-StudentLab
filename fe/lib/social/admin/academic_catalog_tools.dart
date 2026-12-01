@@ -7,23 +7,44 @@
 //   (avvisi e news, calendario, materie) da completare.
 // Lo stile riprende quello della scheda di verifica: pulsanti con raggio 12, badge con raggio 8,
 // riquadri con raggio 11 e i colori di AppColors (verde, ambra, rosso).
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
 
 import '../../calendar/calendar_home_page.dart';
 import '../../services/api_service.dart';
 import '../../services/notice_sources_api_service.dart';
+import '../../services/user_facing_error.dart';
 import '../../theme/nightTheme.dart';
 import '../social_models.dart';
 
 const String _newValue = '__nuovo__';
 
-/// Testo leggibile da un errore del server (prende il «detail» se c'è).
-String catalogErrorText(Object error) {
-  final String text = error.toString().replaceFirst('Exception: ', '');
-  final RegExpMatch? detail = RegExp(r'"detail"\s*:\s*"([^"]+)"').firstMatch(text);
-  if (detail != null) return detail.group(1)!;
-  if (text.contains('"detail"')) return 'Controlla i dati inseriti.';
-  return text;
+/// Frase per l'utente a partire da un errore; il dettaglio tecnico va solo nei log (console).
+///
+/// Regola StudentLab: nell'app niente codici HTTP, JSON o nomi di eccezioni. Le frasi del server
+/// («detail») sono già scritte per le persone e si mostrano così come sono.
+String catalogErrorText(Object error, [String fallback = 'L\'operazione non è riuscita']) {
+  debugPrint('[catalogo] ${error.runtimeType}: $error');
+  if (error is UserFacingError) return error.message;
+  // Errori di ApiService: «messaggio: 409 - {"detail": "..."}».
+  final RegExpMatch? httpError = RegExp(r':\s(\d{3})\s-\s(.*)$', dotAll: true).firstMatch(error.toString());
+  if (httpError != null) {
+    try {
+      final dynamic body = jsonDecode(httpError.group(2)!);
+      if (body is Map && body['detail'] is String && isReadable((body['detail'] as String).trim())) {
+        return (body['detail'] as String).trim();
+      }
+    } catch (_) {/* corpo non JSON: messaggio generico */}
+    return friendlyStatusMessage(int.parse(httpError.group(1)!), fallback);
+  }
+  // Sul web un errore del server senza risposta leggibile arriva come errore di rete.
+  if (kIsWeb && error is http.ClientException) {
+    return '$fallback: il servizio non ha risposto. Riprova tra qualche minuto.';
+  }
+  return friendlyError(error, '$fallback. Controlla la connessione e riprova.');
 }
 
 void _toast(BuildContext context, String message) {
