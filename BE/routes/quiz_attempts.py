@@ -107,11 +107,20 @@ def api_complete_quiz_attempt(
     db: Session = Depends(get_db),
 ):
     try:
-        return complete_quiz_attempt(db, current_user, attempt_id, data)
+        attempt = complete_quiz_attempt(db, current_user, attempt_id, data)
     except (ValueError, PermissionError) as exc:
         _raise(exc)
     except Exception:
         _raise_internal(db, "Non è stato possibile completare il quiz.")
+    # Punteggio: se non riesce, il quiz resta consegnato (dettaglio nei log).
+    try:
+        from services.game_scoring import award_practice
+        attempt.points = award_practice(db, attempt)
+    except Exception:
+        db.rollback()
+        import logging
+        logging.getLogger(__name__).exception("Punteggio non assegnato al quiz %s", attempt_id)
+    return attempt
 
 
 @router.get("/me", response_model=QuizAttemptHistoryResponse)

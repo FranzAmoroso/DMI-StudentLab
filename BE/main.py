@@ -5033,3 +5033,7 @@ app.include_router(admin_email_domains_router)
 # Admin → Utenti → Modifica account (motivo obbligatorio e registro delle modifiche).
 from routes.admin_account_edit import router as admin_account_edit_router  # noqa: E402
 app.include_router(admin_account_edit_router)
+
+# Esercitazioni: punteggio, classifica e peso delle materie (CFU).
+from routes.game import router as game_router  # noqa: E402
+app.include_router(game_router)

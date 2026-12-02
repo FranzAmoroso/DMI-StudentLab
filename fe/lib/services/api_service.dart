@@ -2584,6 +2584,34 @@ class ApiService {
         await http.delete(_apiUri('/admin/email-domains/$id'), headers: _jsonHeaders), 'Dominio non rimosso.');
   }
 
+  // ------------------------------------------------ punteggio (Esercitazioni) e peso delle materie
+  // Server: BE/routes/game.py.
+
+  Future<Map<String, dynamic>> getGameSummary() async {
+    return _decodeMapResponse(await http.get(_apiUri('/game/me'), headers: _jsonHeaders), 'Punteggio non disponibile.');
+  }
+
+  Future<Map<String, dynamic>> getSubjectsCfu({String? query, bool missingOnly = false}) async {
+    final Uri url = _apiUri('/game/admin/subjects').replace(queryParameters: <String, String>{
+      if ((query ?? '').trim().isNotEmpty) 'q': query!.trim(),
+      if (missingOnly) 'missing': 'true',
+    });
+    return _decodeMapResponse(await http.get(url, headers: _jsonHeaders), 'Materie non disponibili.');
+  }
+
+  Future<Map<String, dynamic>> setSubjectCfu(int subjectId, int? cfu) async {
+    return _decodeMapResponse(
+        await http.patch(_apiUri('/game/admin/subjects/$subjectId'),
+            headers: _jsonHeaders, body: jsonEncode({'cfu': cfu})),
+        'CFU non salvati.');
+  }
+
+  Future<Map<String, dynamic>> fillSubjectsCfuFromData() async {
+    return _decodeMapResponse(
+        await http.post(_apiUri('/game/admin/subjects/cfu-from-data'), headers: _jsonHeaders),
+        'CFU non compilati.');
+  }
+
   Future<Map<String, dynamic>> blockUser(int userId, {String? reason}) async {
     if (userId <= 0) {
       throw ArgumentError('Identificativo utente non valido.');

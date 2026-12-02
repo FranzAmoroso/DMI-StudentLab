@@ -29,6 +29,7 @@ import '../social_models.dart';
 
 import 'admin_academic_paths_page.dart';
 import 'admin_academic_catalog_page.dart';
+import 'admin_subjects_cfu_page.dart';
 import 'admin_email_domains_page.dart';
 import 'admin_user_blocks_page.dart';
 
@@ -666,6 +667,12 @@ class _AdminPanelPageState extends State<AdminPanelPage> {
               ]),
               AdminHubGroup(title: 'Catalogo', entries: [
                 _coursesEntry,
+                AdminHubEntry(
+                  icon: Icons.scale_outlined,
+                  title: 'Peso delle materie (CFU)',
+                  description: 'I CFU pesano i punti delle Esercitazioni: 6 CFU ×1, 9 CFU ×1,5, 12 CFU ×2.',
+                  builder: (_) => const AdminSubjectsCfuPage(),
+                ),
                 AdminHubEntry(
                   icon: Icons.alternate_email_rounded,
                   title: 'Domini email degli atenei',

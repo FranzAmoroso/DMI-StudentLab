@@ -11,6 +11,7 @@ import '../services/auth_session.dart';
 import '../social/social_models.dart';
 
 import 'assigned_quizzes_page.dart';
+import 'game/game_score_card.dart';
 
 import 'quiz.dart';
 
@@ -999,6 +1000,9 @@ class _SubjectSelectionState extends State<SubjectSelection> {
                 ),
 
                 const SizedBox(height: 20),
+
+                // Punteggio dello studente (solo con l'account).
+                if (_isAuthenticated) const GameScoreCard(),
 
                 if (_applyingPath) ...[
                   const LinearProgressIndicator(),
