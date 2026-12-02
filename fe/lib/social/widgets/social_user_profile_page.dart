@@ -728,8 +728,6 @@ class _SocialUserProfilePageState extends State<SocialUserProfilePage> {
             crossAxisAlignment: CrossAxisAlignment.start,
 
             children: [
-              if (_isAuthenticated) ProfileClassEmblem(key: ValueKey<String>('cls${_user.id}'), userId: _user.id),
-
               StudentLabUserAvatar(type: _user.type, radius: 36),
 
               const SizedBox(width: 15),

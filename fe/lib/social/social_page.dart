@@ -422,6 +422,8 @@ class _SocialPageState extends State<SocialPage> {
             const SizedBox(width: 6),
           ],
 
+          if (!_session.isGuest)
+            const Padding(padding: EdgeInsets.only(left: 2, right: 4), child: NavClassEmblem()),
           Padding(
             padding: const EdgeInsets.only(right: 10, left: 2),
             child: StudentLabNavAccount(
@@ -430,8 +432,6 @@ class _SocialPageState extends State<SocialPage> {
               onGuest: _showGuestMenu,
             ),
           ),
-          if (!_session.isGuest)
-            const Padding(padding: EdgeInsets.only(right: 10), child: NavClassEmblem()),
         ],
       ),
 

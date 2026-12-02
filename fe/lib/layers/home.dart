@@ -1007,14 +1007,14 @@ super.dispose();
                     margin: const EdgeInsets.symmetric(horizontal: 10),
                     color: AppColors.pureWhite.withValues(alpha: 0.10),
                   ),
+                  const NavClassEmblem(),
+                  const SizedBox(width: 6),
                   SlAccountButton(
                     user: _currentUser!,
                     name: _displayName,
                     compact: compactAccount,
                     onPressed: _showUserMenu,
                   ),
-                  const SizedBox(width: 6),
-                  const NavClassEmblem(),
                 ],
               ] else ...[
                 SlGuestAccountButton(onPressed: _showGuestMenu, compact: compactAccount),

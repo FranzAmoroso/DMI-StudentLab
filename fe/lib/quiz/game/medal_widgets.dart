@@ -425,7 +425,7 @@ class ProfileClassEmblem extends StatelessWidget {
   }
 }
 
-/// Nome della classe accanto a «Studente»/«Docente».
+/// Classe accanto a «Studente»/«Docente»: stemma piccolo e nome.
 class ProfileClassName extends StatelessWidget {
   const ProfileClassName({super.key, required this.userId});
 
@@ -449,8 +449,15 @@ class ProfileClassName extends StatelessWidget {
               borderRadius: BorderRadius.circular(999),
               border: Border.all(color: c[1].withValues(alpha: 0.45)),
             ),
-            child: Text(cls['name']?.toString() ?? '',
-                style: TextStyle(color: c[1], fontSize: 11, fontWeight: FontWeight.w700)),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                ClassEmblem(code: cls['code']?.toString() ?? '', material: cls['material']?.toString() ?? '', size: 16),
+                const SizedBox(width: 5),
+                Text(cls['name']?.toString() ?? '',
+                    style: TextStyle(color: c[1], fontSize: 11, fontWeight: FontWeight.w700)),
+              ],
+            ),
           ),
         );
       },
