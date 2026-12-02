@@ -97,7 +97,7 @@ def opponents(q: str = Query(min_length=2, max_length=80), db: Session = Depends
         rows = (db.query(User).filter(User.id != user.id, User.is_active.is_(True), User.email_verified_at.isnot(None),
                                       full.like(like), visibility_condition(db), ~User.id.in_(refused))
                 .order_by(User.first_name, User.last_name).limit(20).all())
-        return [{'id': u.id, 'name': gc._name(u), 'course': u.course} for u in rows
+        return [{'id': u.id, 'name': gc._name(u), 'course': u.course, 'role': ('teacher' if (getattr(u, 'role', '') or '') == 'teacher' else 'student')} for u in rows
                 if not is_block_relationship_present(db, user.id, u.id)]
 
 

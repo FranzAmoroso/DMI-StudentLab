@@ -1,8 +1,9 @@
 // Richieste: le conversazioni nate da «Contatta» (Profilo → Contatta), ricevute e inviate.
-// Stesso stile delle Comunicazioni private. Server: BE/routes/contact_threads.py.
+// Stesso stile delle Comunicazioni private; la conversazione è a fumetti come Telegram/WhatsApp, con l'icona
+// di studente o docente. Server: BE/routes/contact_threads.py.
 import 'package:flutter/material.dart';
 
-import '../../quiz/game/game_widgets.dart' show gameError;
+import '../../quiz/game/game_widgets.dart' show gameError, myAvatar, userAvatar;
 import '../../services/api_service.dart';
 import '../../theme/nightTheme.dart';
 import 'widgets/private_news_widgets.dart';
@@ -56,6 +57,7 @@ class _RequestsPageState extends State<RequestsPage> {
       builder: (_) => RequestThreadPage(
         threadId: int.parse('${thread['id']}'),
         otherName: (thread['other'] as Map?)?['name']?.toString() ?? '',
+        otherRole: (thread['other'] as Map?)?['role']?.toString(),
       ),
     ));
     if (mounted) _load();
@@ -187,12 +189,7 @@ class _RequestCard extends StatelessWidget {
           ),
         ),
         child: Row(children: <Widget>[
-          CircleAvatar(
-            radius: 21,
-            backgroundColor: AppColors.brandNightBlue,
-            child: Text(initialsFrom(name),
-                style: TextStyle(color: AppColors.skyBlue, fontWeight: FontWeight.w700, fontSize: 14)),
-          ),
+          userAvatar((thread['other'] as Map?)?['role'], radius: 21),
           const SizedBox(width: 13),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
@@ -240,10 +237,11 @@ class _RequestCard extends StatelessWidget {
 }
 
 class RequestThreadPage extends StatefulWidget {
-  const RequestThreadPage({super.key, required this.threadId, required this.otherName});
+  const RequestThreadPage({super.key, required this.threadId, required this.otherName, this.otherRole});
 
   final int threadId;
   final String otherName;
+  final String? otherRole;
 
   @override
   State<RequestThreadPage> createState() => _RequestThreadPageState();
@@ -348,7 +346,20 @@ class _RequestThreadPageState extends State<RequestThreadPage> {
         backgroundColor: AppColors.brandNightBlue,
         foregroundColor: AppColors.pureWhite,
         elevation: 0,
-        title: Text(widget.otherName),
+        titleSpacing: 0,
+        title: Row(children: <Widget>[
+          userAvatar((data?['other'] as Map?)?['role'] ?? widget.otherRole, radius: 18),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
+              Text(widget.otherName,
+                  maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 16)),
+              if (data != null)
+                Text(_roleLabel((data['other'] as Map?)?['role'] ?? widget.otherRole),
+                    style: TextStyle(fontSize: 11.5, color: AppColors.pureWhite.withValues(alpha: 0.6))),
+            ]),
+          ),
+        ]),
         actions: <Widget>[
           if (data != null && data['status'] != 'closed')
             IconButton(tooltip: 'Chiudi la richiesta', onPressed: _close, icon: const Icon(Icons.task_alt_rounded)),
@@ -389,20 +400,46 @@ class _RequestThreadPageState extends State<RequestThreadPage> {
         .whereType<Map>()
         .map((Map item) => Map<String, dynamic>.from(item))
         .toList();
-    return ListView(padding: const EdgeInsets.all(16), children: <Widget>[
-      Padding(
-        padding: const EdgeInsets.only(bottom: 14),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
-          Text(data['subject']?.toString() ?? '',
-              style: TextStyle(color: AppColors.pureWhite, fontSize: 16, fontWeight: FontWeight.w700)),
-          const SizedBox(height: 3),
-          Text(data['request_label']?.toString() ?? '',
-              style: TextStyle(color: AppColors.skyBlue.withValues(alpha: 0.85), fontSize: 12)),
-        ]),
-      ),
-      for (final Map<String, dynamic> m in messages)
-        Padding(padding: const EdgeInsets.only(bottom: 12), child: _MessageCard(message: m, otherName: widget.otherName)),
-    ]);
+    final Object? otherRole = (data['other'] as Map?)?['role'] ?? widget.otherRole;
+    final List<Widget> items = <Widget>[
+      _PinnedRequest(subject: data['subject']?.toString() ?? '', label: data['request_label']?.toString() ?? ''),
+    ];
+    String? lastDay;
+    for (int i = 0; i < messages.length; i++) {
+      final Map<String, dynamic> m = messages[i];
+      final DateTime? at = DateTime.tryParse(m['created_at']?.toString() ?? '')?.toLocal();
+      final String day = at == null ? '' : _dayLabel(at);
+      if (day.isNotEmpty && day != lastDay) {
+        items.add(_DayChip(text: day));
+        lastDay = day;
+      }
+      final bool mine = m['mine'] == true;
+      final bool firstOfRun = i == 0 || (messages[i - 1]['mine'] == true) != mine || day != _dayOf(messages[i - 1]);
+      final bool lastOfRun = i == messages.length - 1 ||
+          (messages[i + 1]['mine'] == true) != mine ||
+          day != _dayOf(messages[i + 1]);
+      items.add(_Bubble(
+        message: m,
+        mine: mine,
+        at: at,
+        showName: firstOfRun && !mine,
+        showAvatar: lastOfRun,
+        tail: lastOfRun,
+        otherName: widget.otherName,
+        otherRole: otherRole,
+      ));
+    }
+    // Come in Telegram: la lista parte dal basso, l'ultimo messaggio è sempre in vista.
+    return ListView(
+      reverse: true,
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+      children: items.reversed.toList(),
+    );
+  }
+
+  String _dayOf(Map<String, dynamic> m) {
+    final DateTime? at = DateTime.tryParse(m['created_at']?.toString() ?? '')?.toLocal();
+    return at == null ? '' : _dayLabel(at);
   }
 
   Widget _composerBar() {
@@ -428,18 +465,20 @@ class _RequestThreadPageState extends State<RequestThreadPage> {
               hintStyle: TextStyle(color: AppColors.pureWhite.withValues(alpha: 0.42)),
               filled: true,
               fillColor: AppColors.brandNightBlue,
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none),
+              contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+              border: OutlineInputBorder(borderRadius: BorderRadius.circular(24), borderSide: BorderSide.none),
             ),
           ),
         ),
-        const SizedBox(width: 10),
+        const SizedBox(width: 8),
         IconButton(
           tooltip: 'Invia',
           onPressed: _sending ? null : _send,
           style: IconButton.styleFrom(
-            backgroundColor: AppColors.socialBlue.withValues(alpha: 0.22),
-            foregroundColor: AppColors.skyBlue,
-            padding: const EdgeInsets.all(14),
+            backgroundColor: AppColors.socialBlue,
+            foregroundColor: AppColors.pureWhite,
+            padding: const EdgeInsets.all(13),
+            shape: const CircleBorder(),
           ),
           icon: _sending
               ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
@@ -450,52 +489,167 @@ class _RequestThreadPageState extends State<RequestThreadPage> {
   }
 }
 
-/// Stesso stile di PrivateMessageCard: i tuoi messaggi in blu, quelli dell'altro sul fondo scuro.
-class _MessageCard extends StatelessWidget {
-  const _MessageCard({required this.message, required this.otherName});
+String _roleLabel(Object? role) => role?.toString() == 'teacher' ? 'Docente' : 'Studente';
 
-  final Map<String, dynamic> message;
-  final String otherName;
+const List<String> _months = <String>['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio',
+  'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+
+String _dayLabel(DateTime at) {
+  final DateTime now = DateTime.now();
+  final int days = DateTime(now.year, now.month, now.day).difference(DateTime(at.year, at.month, at.day)).inDays;
+  if (days == 0) return 'Oggi';
+  if (days == 1) return 'Ieri';
+  return '${at.day} ${_months[at.month - 1]}${at.year == now.year ? '' : ' ${at.year}'}';
+}
+
+String _time(DateTime? at) =>
+    at == null ? '' : '${at.hour.toString().padLeft(2, '0')}:${at.minute.toString().padLeft(2, '0')}';
+
+/// In alto, come un messaggio fissato: oggetto e tipo della richiesta.
+class _PinnedRequest extends StatelessWidget {
+  const _PinnedRequest({required this.subject, required this.label});
+
+  final String subject;
+  final String label;
 
   @override
   Widget build(BuildContext context) {
-    final bool mine = message['mine'] == true;
-    final String author = message['author']?.toString() ?? (mine ? 'Tu' : otherName);
-    final DateTime? at = DateTime.tryParse(message['created_at']?.toString() ?? '')?.toLocal();
     return Container(
-      padding: const EdgeInsets.all(15),
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.fromLTRB(12, 10, 14, 10),
       decoration: BoxDecoration(
-        color: mine ? AppColors.socialBlue.withValues(alpha: 0.12) : AppColors.eleganceMidnight,
-        borderRadius: BorderRadius.circular(17),
-        border: Border.all(
-          color: mine ? AppColors.socialBlue.withValues(alpha: 0.30) : AppColors.skyBlue.withValues(alpha: 0.12),
-        ),
+        color: AppColors.eleganceMidnight,
+        borderRadius: BorderRadius.circular(14),
+        border: Border(left: BorderSide(color: AppColors.socialBlue, width: 3)),
       ),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
-        Row(children: <Widget>[
-          CircleAvatar(
-            radius: 19,
-            backgroundColor: AppColors.brandNightBlue,
-            child: Text(initialsFrom(author),
-                style: TextStyle(color: AppColors.skyBlue, fontWeight: FontWeight.w700, fontSize: 13)),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
-              Text(mine ? 'Tu → $otherName' : author,
-                  style: TextStyle(color: AppColors.pureWhite, fontWeight: FontWeight.w700, fontSize: 14)),
-              if (at != null) ...<Widget>[
-                const SizedBox(height: 3),
-                Text(formatPrivateNewsTimestamp(at),
-                    style: TextStyle(color: AppColors.pureWhite.withValues(alpha: 0.48), fontSize: 11)),
-              ],
-            ]),
-          ),
-        ]),
-        const SizedBox(height: 13),
-        SelectableText(message['body']?.toString() ?? '',
-            style: TextStyle(color: AppColors.pureWhite.withValues(alpha: 0.86), fontSize: 13, height: 1.45)),
+      child: Row(children: <Widget>[
+        Icon(Icons.push_pin_rounded, size: 18, color: AppColors.skyBlue),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
+            Text(subject,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(color: AppColors.pureWhite, fontWeight: FontWeight.w700, fontSize: 13.5)),
+            if (label.isNotEmpty)
+              Text(label, style: TextStyle(color: AppColors.skyBlue.withValues(alpha: 0.85), fontSize: 11.5)),
+          ]),
+        ),
       ]),
+    );
+  }
+}
+
+class _DayChip extends StatelessWidget {
+  const _DayChip({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Container(
+        margin: const EdgeInsets.symmetric(vertical: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+        decoration: BoxDecoration(
+          color: AppColors.brandNightBlue.withValues(alpha: 0.85),
+          borderRadius: BorderRadius.circular(999),
+        ),
+        child: Text(text,
+            style: TextStyle(color: AppColors.pureWhite.withValues(alpha: 0.75), fontSize: 11.5, fontWeight: FontWeight.w600)),
+      ),
+    );
+  }
+}
+
+/// Fumetto del messaggio: i tuoi a destra, quelli dell'altro a sinistra con la sua icona;
+/// nome e ruolo sul primo fumetto di una serie, ora in basso a destra, «coda» sull'ultimo.
+class _Bubble extends StatelessWidget {
+  const _Bubble({
+    required this.message,
+    required this.mine,
+    required this.at,
+    required this.showName,
+    required this.showAvatar,
+    required this.tail,
+    required this.otherName,
+    required this.otherRole,
+  });
+
+  final Map<String, dynamic> message;
+  final bool mine;
+  final DateTime? at;
+  final bool showName;
+  final bool showAvatar;
+  final bool tail;
+  final String otherName;
+  final Object? otherRole;
+
+  @override
+  Widget build(BuildContext context) {
+    const Radius r = Radius.circular(16);
+    const Radius small = Radius.circular(4);
+    final BorderRadius radius = BorderRadius.only(
+      topLeft: r,
+      topRight: r,
+      bottomLeft: !mine && tail ? small : r,
+      bottomRight: mine && tail ? small : r,
+    );
+    final Widget bubble = LayoutBuilder(builder: (BuildContext context, BoxConstraints box) {
+      return ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: (box.maxWidth * 0.78).clamp(220.0, 560.0).toDouble()),
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(12, 8, 10, 6),
+          decoration: BoxDecoration(
+            color: mine ? AppColors.socialBlue.withValues(alpha: 0.20) : AppColors.eleganceMidnight,
+            borderRadius: radius,
+            border: Border.all(
+              color: mine ? AppColors.socialBlue.withValues(alpha: 0.35) : AppColors.skyBlue.withValues(alpha: 0.12),
+            ),
+          ),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: <Widget>[
+            if (showName)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 3),
+                child: Text.rich(TextSpan(children: <InlineSpan>[
+                  TextSpan(
+                      text: otherName,
+                      style: TextStyle(color: AppColors.skyBlue, fontWeight: FontWeight.w700, fontSize: 12.5)),
+                  TextSpan(
+                      text: '  ${_roleLabel(otherRole)}',
+                      style: TextStyle(color: AppColors.pureWhite.withValues(alpha: 0.5), fontSize: 11)),
+                ])),
+              ),
+            SelectableText(message['body']?.toString() ?? '',
+                style: TextStyle(color: AppColors.pureWhite.withValues(alpha: 0.92), fontSize: 14, height: 1.4)),
+            const SizedBox(height: 2),
+            Align(
+              alignment: Alignment.bottomRight,
+              child: Text(_time(at),
+                  style: TextStyle(color: AppColors.pureWhite.withValues(alpha: 0.5), fontSize: 10.5)),
+            ),
+          ]),
+        ),
+      );
+    });
+    const double avatarRadius = 15;
+    return Padding(
+      padding: EdgeInsets.only(bottom: tail ? 10 : 3),
+      child: Row(
+        mainAxisAlignment: mine ? MainAxisAlignment.end : MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: <Widget>[
+          if (!mine) ...<Widget>[
+            showAvatar ? userAvatar(otherRole, radius: avatarRadius) : const SizedBox(width: avatarRadius * 2),
+            const SizedBox(width: 8),
+          ],
+          Flexible(child: bubble),
+          if (mine) ...<Widget>[
+            const SizedBox(width: 8),
+            showAvatar ? myAvatar(radius: avatarRadius) : const SizedBox(width: avatarRadius * 2),
+          ],
+        ],
+      ),
     );
   }
 }

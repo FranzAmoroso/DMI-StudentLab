@@ -49,7 +49,7 @@ def thread_data(thread: ContactThread, viewer_id: int, other: User | None, last:
     return {
         'id': thread.id,
         'box': 'sent' if mine else 'received',
-        'other': {'id': other.id if other else None, 'name': _name(other)},
+        'other': {'id': other.id if other else None, 'name': _name(other), 'role': ('teacher' if (getattr(other, 'role', '') or '') == 'teacher' else 'student')},
         'request_type': thread.request_type,
         'request_label': TYPE_LABELS.get(thread.request_type, 'Richiesta'),
         'subject': thread.subject,

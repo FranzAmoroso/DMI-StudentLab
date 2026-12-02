@@ -5,7 +5,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../services/api_service.dart';
-import '../../social/news/widgets/private_news_widgets.dart' show PrivateNewsStateView, initialsFrom;
+import '../../social/news/widgets/private_news_widgets.dart' show PrivateNewsStateView;
 import '../../theme/nightTheme.dart';
 import 'game_widgets.dart';
 import 'my_challenges_page.dart';
@@ -157,11 +157,13 @@ class _SubjectTile extends StatelessWidget {
 }
 
 class LaunchChallengePage extends StatefulWidget {
-  const LaunchChallengePage({super.key, this.initialSubject, this.opponentId, this.opponentName});
+  const LaunchChallengePage(
+      {super.key, this.initialSubject, this.opponentId, this.opponentName, this.opponentRole});
 
   final ChallengeSubject? initialSubject;
   final int? opponentId;
   final String? opponentName;
+  final String? opponentRole;
 
   @override
   State<LaunchChallengePage> createState() => _LaunchChallengePageState();
@@ -182,7 +184,11 @@ class _LaunchChallengePageState extends State<LaunchChallengePage> {
   void initState() {
     super.initState();
     if (widget.opponentId != null) {
-      _opponent = <String, dynamic>{'id': widget.opponentId, 'name': widget.opponentName ?? ''};
+      _opponent = <String, dynamic>{
+        'id': widget.opponentId,
+        'name': widget.opponentName ?? '',
+        'role': widget.opponentRole,
+      };
     }
     _subject = widget.initialSubject;
     _random = widget.initialSubject == null;
@@ -312,7 +318,7 @@ class _LaunchChallengePageState extends State<LaunchChallengePage> {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
       _label('Avversario'),
       if (chosen != null)
-        _PersonCard(name: chosen['name']?.toString() ?? '', subtitle: '', selected: true,
+        _PersonCard(name: chosen['name']?.toString() ?? '', subtitle: '', selected: true, role: chosen['role'],
             onTap: widget.opponentId != null ? null : () => setState(() => _opponent = null))
       else ...<Widget>[
         TextField(
@@ -340,6 +346,7 @@ class _LaunchChallengePageState extends State<LaunchChallengePage> {
             child: _PersonCard(
               name: user['name']?.toString() ?? '',
               subtitle: user['course']?.toString() ?? '',
+              role: user['role'],
               selected: false,
               onTap: () => setState(() => _opponent = user),
             ),
@@ -381,9 +388,11 @@ class _LaunchChallengePageState extends State<LaunchChallengePage> {
 }
 
 class _PersonCard extends StatelessWidget {
-  const _PersonCard({required this.name, required this.subtitle, required this.selected, required this.onTap});
+  const _PersonCard(
+      {required this.name, required this.subtitle, required this.selected, required this.onTap, this.role});
 
   final String name;
+  final Object? role;
   final String subtitle;
   final bool selected;
   final VoidCallback? onTap;
@@ -404,12 +413,7 @@ class _PersonCard extends StatelessWidget {
                   : AppColors.skyBlue.withValues(alpha: 0.12)),
         ),
         child: Row(children: <Widget>[
-          CircleAvatar(
-            radius: 19,
-            backgroundColor: AppColors.brandNightBlue,
-            child: Text(initialsFrom(name),
-                style: TextStyle(color: AppColors.skyBlue, fontWeight: FontWeight.w700, fontSize: 13)),
-          ),
+          userAvatar(role),
           const SizedBox(width: 12),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[

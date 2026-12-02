@@ -3,7 +3,10 @@
 import 'package:flutter/material.dart';
 
 import '../../services/api_service.dart';
+import '../../services/auth_session.dart';
 import '../../social/admin/academic_catalog_tools.dart' show catalogErrorText;
+import '../../social/social_models.dart' show SocialUserType;
+import '../../social/widgets/studentlab_user_avatar.dart';
 import '../../theme/nightTheme.dart';
 import '../../widgets/studentlab_coming_soon_badge.dart';
 import '../quiz.dart';
@@ -18,6 +21,16 @@ Widget gameBody(Widget child, {double maxWidth = kGameMaxWidth}) {
 }
 
 String gameError(Object error, String fallback) => catalogErrorText(error, fallback);
+
+/// Icona dello studente o del docente, come nel resto dell'app (role: 'teacher' o 'student').
+Widget userAvatar(Object? role, {double radius = 19}) => StudentLabUserAvatar(
+      type: role?.toString() == 'teacher' ? SocialUserType.teacher : SocialUserType.student,
+      radius: radius,
+    );
+
+/// La tua icona.
+Widget myAvatar({double radius = 19}) =>
+    StudentLabUserAvatar(type: AuthSession.instance.currentUser?.type ?? SocialUserType.student, radius: radius);
 
 /// Lo stesso movimento del badge «IN ARRIVO» della home (Simulazione esame).
 class WiggleComingSoonBadge extends StatefulWidget {

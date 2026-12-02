@@ -67,16 +67,17 @@ class _GameBadgesSectionState extends State<GameBadgesSection> {
 
 /// «Sfida» accanto a «Contatta»: stessa forma, contorno invece del pieno.
 class ChallengeUserButton extends StatelessWidget {
-  const ChallengeUserButton({super.key, required this.userId, required this.userName});
+  const ChallengeUserButton({super.key, required this.userId, required this.userName, this.userRole});
 
   final int userId;
   final String userName;
+  final String? userRole;
 
   @override
   Widget build(BuildContext context) {
     return OutlinedButton.icon(
       onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
-        builder: (_) => LaunchChallengePage(opponentId: userId, opponentName: userName),
+        builder: (_) => LaunchChallengePage(opponentId: userId, opponentName: userName, opponentRole: userRole),
       )),
       icon: const Icon(Icons.sports_kabaddi_outlined),
       label: const Text('Sfida'),

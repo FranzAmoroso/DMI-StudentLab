@@ -41,7 +41,7 @@ def leaderboard(limit: int = Query(default=50, ge=1, le=100), scope: str = Query
     """Classifica per punti (generale, del tuo dipartimento o del tuo corso): solo nome, iniziale e punti;
     rispetta «Visibilità nella community»."""
     from models.user import UserAcademicPath
-    query = (db.query(User.id, User.first_name, User.last_name, UserEngagement.points)
+    query = (db.query(User.id, User.first_name, User.last_name, UserEngagement.points, User.role)
              .join(UserEngagement, UserEngagement.user_id == User.id)
              .filter(User.is_active.is_(True), User.email_verified_at.isnot(None), UserEngagement.points > 0,
                      visibility_condition(db)))
@@ -71,7 +71,8 @@ def leaderboard(limit: int = Query(default=50, ge=1, le=100), scope: str = Query
                                          .filter(GamePlayerSettings.rank_level == mine)))
     rows = query.order_by(UserEngagement.points.desc(), User.id.asc()).limit(limit).all()
     return [{'position': i + 1, 'user_id': r[0], 'name': f'{r[1] or ""} {(r[2] or "")[:1]}.'.strip(),
-             'points': r[3], 'me': r[0] == user.id} for i, r in enumerate(rows)]
+             'points': r[3], 'me': r[0] == user.id,
+             'role': 'teacher' if (r[4] or '') == 'teacher' else 'student'} for i, r in enumerate(rows)]
 
 
 @router.get('/classes')

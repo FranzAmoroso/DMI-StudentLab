@@ -4,7 +4,7 @@
 import 'package:flutter/material.dart';
 
 import '../../services/api_service.dart';
-import '../../social/news/widgets/private_news_widgets.dart' show PrivateNewsStateView, initialsFrom;
+import '../../social/news/widgets/private_news_widgets.dart' show PrivateNewsStateView;
 import '../../theme/nightTheme.dart';
 import 'game_widgets.dart';
 import 'launch_challenge_page.dart';
@@ -281,12 +281,7 @@ class ChallengeRow extends StatelessWidget {
             child: Text(mark, style: TextStyle(color: color, fontWeight: FontWeight.w800, fontSize: 14)),
           ),
           const SizedBox(width: 10),
-          CircleAvatar(
-            radius: 19,
-            backgroundColor: AppColors.brandNightBlue,
-            child: Text(initialsFrom(name),
-                style: TextStyle(color: AppColors.skyBlue, fontWeight: FontWeight.w700, fontSize: 13)),
-          ),
+          userAvatar(other['role']),
           const SizedBox(width: 12),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
@@ -457,28 +452,25 @@ class _ChallengeDetailPageState extends State<ChallengeDetailPage> {
         ],
         const SizedBox(height: 16),
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
-          Expanded(child: _side('Tu', data['my_subject'] as Map?, data['my_points'], data['my_correct'])),
+          Expanded(child: _side('Tu', data['my_subject'] as Map?, data['my_points'], data['my_correct'], mine: true)),
           Padding(
             padding: const EdgeInsets.only(top: 22),
             child: Text('–', style: TextStyle(color: AppColors.pureWhite.withValues(alpha: 0.4), fontSize: 22)),
           ),
-          Expanded(child: _side(name, data['other_subject'] as Map?, data['other_points'], data['other_correct'])),
+          Expanded(
+              child: _side(name, data['other_subject'] as Map?, data['other_points'], data['other_correct'],
+                  role: (data['other'] as Map?)?['role'])),
         ]),
       ]),
     );
   }
 
-  Widget _side(String who, Map? subject, Object? points, Object? correct) {
+  Widget _side(String who, Map? subject, Object? points, Object? correct, {bool mine = false, Object? role}) {
     final int? value = (points as num?)?.toInt();
     final num? weight = subject?['weight'] as num?;
     final int? questions = (subject?['questions'] as num?)?.toInt();
     return Column(children: <Widget>[
-      CircleAvatar(
-        radius: 22,
-        backgroundColor: AppColors.brandNightBlue,
-        child: Text(initialsFrom(who),
-            style: TextStyle(color: AppColors.skyBlue, fontWeight: FontWeight.w700, fontSize: 14)),
-      ),
+      mine ? myAvatar(radius: 22) : userAvatar(role, radius: 22),
       const SizedBox(height: 6),
       Text(who,
           maxLines: 1,

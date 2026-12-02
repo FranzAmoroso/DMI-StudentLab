@@ -3,7 +3,7 @@
 import 'package:flutter/material.dart';
 
 import '../../services/api_service.dart';
-import '../../social/news/widgets/private_news_widgets.dart' show PrivateNewsStateView, initialsFrom;
+import '../../social/news/widgets/private_news_widgets.dart' show PrivateNewsStateView;
 import '../../theme/nightTheme.dart';
 import 'game_score_card.dart';
 import 'game_widgets.dart';
@@ -166,12 +166,7 @@ class _BoardRow extends StatelessWidget {
           width: 34,
           child: Text('$position°', style: TextStyle(color: medal, fontWeight: FontWeight.w800, fontSize: 14)),
         ),
-        CircleAvatar(
-          radius: 16,
-          backgroundColor: AppColors.brandNightBlue,
-          child: Text(initialsFrom(name),
-              style: TextStyle(color: AppColors.skyBlue, fontWeight: FontWeight.w700, fontSize: 11)),
-        ),
+        userAvatar(row['role'], radius: 16),
         const SizedBox(width: 10),
         Expanded(
           child: Text(me ? '$name (tu)' : name,

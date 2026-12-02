@@ -194,7 +194,11 @@ class _SocialUserProfilePageState extends State<SocialUserProfilePage> {
                             ? Row(children: [
                                 Expanded(child: _buildActions()),
                                 const SizedBox(width: 10),
-                                Expanded(child: ChallengeUserButton(userId: _user.id, userName: _user.name)),
+                                Expanded(
+                                  child: ChallengeUserButton(
+                                      userId: _user.id,
+                                      userName: _user.name,
+                                      userRole: _user.type == SocialUserType.teacher ? 'teacher' : 'student')),
                               ])
                             : _buildActions(),
 

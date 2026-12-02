@@ -378,7 +378,7 @@ def challenge_data(db, challenge: GameChallenge, viewer_id: int, users: dict[int
     return {
         'id': challenge.id, 'mode': challenge.mode, 'status': challenge.status, 'result': result,
         'role': 'challenger' if mine_is_challenger else 'opponent', 'to_play': to_play,
-        'other': {'id': other_id, 'name': _name(other)},
+        'other': {'id': other_id, 'name': _name(other), 'role': ('teacher' if (getattr(other, 'role', '') or '') == 'teacher' else 'student')},
         'my_subject': my_subject, 'other_subject': other_subject,
         'my_points': mine.total if mine else None, 'other_points': theirs.total if theirs else None,
         'my_correct': mine.correct if mine and mine.source == 'challenge' else None,
