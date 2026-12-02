@@ -191,6 +191,8 @@ def award_practice(db, attempt: QuizAttempt) -> dict | None:
     add_points(db, attempt.user_id, row.total, 'practice', attempt.subject, day)
     db.flush()
     after_quiz_badges(db, attempt, len(new_keys), weight, bonus, base, correct_all=len(keys))
+    from services.game_medals import after_attempt
+    after_attempt(db, attempt)
     from services.game_classes import check_class_up
     check_class_up(db, attempt.user_id)
     db.commit()

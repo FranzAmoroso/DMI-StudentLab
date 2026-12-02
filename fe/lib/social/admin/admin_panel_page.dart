@@ -29,6 +29,7 @@ import '../social_models.dart';
 
 import 'admin_academic_paths_page.dart';
 import 'admin_academic_catalog_page.dart';
+import 'admin_medals_page.dart';
 import 'admin_subjects_cfu_page.dart';
 import 'admin_email_domains_page.dart';
 import 'admin_user_blocks_page.dart';
@@ -672,6 +673,12 @@ class _AdminPanelPageState extends State<AdminPanelPage> {
                   title: 'Peso delle materie (CFU)',
                   description: 'I CFU pesano i punti delle Esercitazioni: 6 CFU ×1, 9 CFU ×1,5, 12 CFU ×2.',
                   builder: (_) => const AdminSubjectsCfuPage(),
+                ),
+                AdminHubEntry(
+                  icon: Icons.workspace_premium_outlined,
+                  title: 'Medaglie',
+                  description: 'Medaglie per argomento: come si ottengono, argomenti, dipendenze e visibilità.',
+                  builder: (_) => const AdminMedalsPage(),
                 ),
                 AdminHubEntry(
                   icon: Icons.alternate_email_rounded,

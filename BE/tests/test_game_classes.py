@@ -1,4 +1,5 @@
 """Classi: soglie, sfide vinte richieste, badge per le ultime due, niente salti."""
+# (ora per le ultime due classi servono medaglie e titoli: services/game_medals.py)
 from services import game_classes as gcl
 
 
@@ -13,20 +14,17 @@ def test_level_needs_points_and_wins():
     assert gcl.level_for(60_000, 4, {}) == 0
     assert gcl.level_for(60_000, 5, {}) == 1
     assert gcl.level_for(310_000, 30, {}) == 3
-    assert gcl.level_for(310_000, 14, {}) == 1      # senza vittorie non sale
+    assert gcl.level_for(310_000, 14, {}) == 1
 
 
-def test_last_classes_need_badges():
+def test_last_classes_need_medals_and_titles():
     many = 10_000
     assert gcl.level_for(800_000, many, {}) == 6
-    assert gcl.level_for(800_000, many, {'streak': 3, 'explorer': 3}) == 7
-    full = {'streak': 4, 'explorer': 4, 'perfect': 3}
-    assert gcl.level_for(2_000_000, many, full) == 8
-    assert gcl.level_for(2_000_000, many, {'streak': 4, 'explorer': 4}) == 7
+    assert gcl.level_for(800_000, many, {'medals': 10, 'titles': 0}) == 6
+    assert gcl.level_for(800_000, many, {'medals': 10, 'titles': 1}) == 7
+    assert gcl.level_for(2_000_000, many, {'medals': 25, 'titles': 3}) == 8
+    assert gcl.level_for(2_000_000, many, {'medals': 24, 'titles': 3}) == 7
 
 
-def test_requirements_are_concrete_counts():
-    top = gcl.class_info(8)
-    counts = {b['code']: b['count'] for b in top['badges']}
-    assert counts == {'streak': 100, 'explorer': 20, 'perfect': 25}
-    assert {b['code']: b['count'] for b in gcl.class_info(7)['badges']} == {'streak': 30, 'explorer': 10}
+def test_requirements_are_counts():
+    assert {b['code']: b['count'] for b in gcl.class_info(8)['badges']} == {'medals': 25, 'titles': 3}

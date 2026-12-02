@@ -2740,6 +2740,52 @@ class ApiService {
         await http.get(_apiUri('/game/badges/$userId'), headers: _jsonHeaders), 'Badge non disponibili');
   }
 
+  // ------------------------------------------------ medaglie per argomento (BE/routes/game_medals.py)
+
+  /// Classe e medaglie ottenute di un profilo: {class: {...}, medals: [...]}.
+  Future<Map<String, dynamic>> getProfileGame(int userId) async {
+    return _decodeMapResponse(
+        await http.get(_apiUri('/game/medals/user/$userId'), headers: _jsonHeaders), 'Medaglie non disponibili');
+  }
+
+  Future<Map<String, dynamic>> getMyMedalProgress() async {
+    return _decodeMapResponse(
+        await http.get(_apiUri('/game/medals/me/progress'), headers: _jsonHeaders), 'Medaglie non disponibili');
+  }
+
+  Future<Map<String, dynamic>> getAdminMedals() async {
+    return _decodeMapResponse(
+        await http.get(_apiUri('/game/admin/medals'), headers: _jsonHeaders), 'Medaglie non disponibili');
+  }
+
+  Future<List<Map<String, dynamic>>> getAdminMedalTopics() async {
+    final Map<String, dynamic> data = _decodeMapResponse(
+        await http.get(_apiUri('/game/admin/medals/topics'), headers: _jsonHeaders), 'Argomenti non disponibili');
+    return (data['topics'] as List? ?? const <dynamic>[])
+        .whereType<Map>()
+        .map((Map item) => Map<String, dynamic>.from(item))
+        .toList();
+  }
+
+  Future<Map<String, dynamic>> createAdminMedal(Map<String, dynamic> body) async {
+    return _decodeMapResponse(
+        await http.post(_apiUri('/game/admin/medals'), headers: _jsonHeaders, body: jsonEncode(body)),
+        'Medaglia non creata');
+  }
+
+  Future<Map<String, dynamic>> saveAdminMedal(String code, Map<String, dynamic> body) async {
+    return _decodeMapResponse(
+        await http.put(_apiUri('/game/admin/medals/${Uri.encodeComponent(code)}'),
+            headers: _jsonHeaders, body: jsonEncode(body)),
+        'Medaglia non salvata');
+  }
+
+  Future<Map<String, dynamic>> deleteAdminMedal(String code) async {
+    return _decodeMapResponse(
+        await http.delete(_apiUri('/game/admin/medals/${Uri.encodeComponent(code)}'), headers: _jsonHeaders),
+        'Medaglia non eliminata');
+  }
+
   Future<Map<String, dynamic>> blockUser(int userId, {String? reason}) async {
     if (userId <= 0) {
       throw ArgumentError('Identificativo utente non valido.');

@@ -15,6 +15,7 @@ import '../reviews/user_reviews_section.dart';
 import '../admin/academic_catalog_tools.dart' show catalogErrorText;
 import 'academic_paths_page.dart';
 import '../../quiz/game/game_badges_section.dart';
+import '../../quiz/game/medal_widgets.dart';
 import 'institutional_email_page.dart';
 import 'student_verification_reply_page.dart';
 import 'manage_profile_subjects_page.dart';
@@ -180,8 +181,6 @@ class _SocialUserProfilePageState extends State<SocialUserProfilePage> {
 
                     children: [
                       _buildProfileHeader(),
-                      if (_isAuthenticated)
-                        GameBadgesSection(key: ValueKey<int>(_user.id), userId: _user.id),
                       if (_isOwnProfile && _user.role == 'student') ...[
                         const SizedBox(height: 16),
                         _buildStudentVerificationActions(),
@@ -729,6 +728,8 @@ class _SocialUserProfilePageState extends State<SocialUserProfilePage> {
             crossAxisAlignment: CrossAxisAlignment.start,
 
             children: [
+              if (_isAuthenticated) ProfileClassEmblem(key: ValueKey<String>('cls${_user.id}'), userId: _user.id),
+
               StudentLabUserAvatar(type: _user.type, radius: 36),
 
               const SizedBox(width: 15),
@@ -761,6 +762,8 @@ class _SocialUserProfilePageState extends State<SocialUserProfilePage> {
 
                       children: [
                         _RoleBadge(isTeacher: _isTeacher),
+
+                        if (_isAuthenticated) ProfileClassName(key: ValueKey<String>('cn${_user.id}'), userId: _user.id),
 
                         if (_isTeacher && _user.isVerifiedTeacher)
                           _StatusBadge(
@@ -886,6 +889,8 @@ class _SocialUserProfilePageState extends State<SocialUserProfilePage> {
               ),
             ],
           ],
+
+          if (_isAuthenticated) ProfileMedalStack(key: ValueKey<String>('md${_user.id}'), userId: _user.id),
         ],
       ),
     );

@@ -5043,3 +5043,7 @@ from routes.game_challenges import router as game_challenges_router  # noqa: E40
 from routes.contact_threads import router as contact_threads_router  # noqa: E402
 app.include_router(game_challenges_router)
 app.include_router(contact_threads_router)
+
+# Medaglie per argomento (profilo e Catalogo → Medaglie).
+from routes.game_medals import router as game_medals_router  # noqa: E402
+app.include_router(game_medals_router)

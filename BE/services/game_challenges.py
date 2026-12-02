@@ -245,6 +245,8 @@ def on_attempt_completed(db, attempt: QuizAttempt) -> dict | None:
         db.add(existing)
         gs.add_points(db, attempt.user_id, existing.total, 'challenge', f'sfida {challenge.id}')
         gs.after_quiz_badges(db, attempt, correct, weight, existing.speed_bonus, existing.base_points)
+        from services.game_medals import after_attempt
+        after_attempt(db, attempt)
         db.flush()
     if attempt.id == challenge.challenger_attempt_id and challenge.status == 'playing':
         challenge.status = 'pending'

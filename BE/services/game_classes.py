@@ -3,8 +3,7 @@
 Per entrare in una classe servono tre cose insieme:
 - i punti totali (soglia sotto);
 - le sfide vinte: una ogni WIN_EVERY_POINTS punti di soglia (il «peso» della classe);
-- per Dottorando e Dottore di ricerca anche dei badge a un certo livello
-  (livelli dei badge: 1 Bronzo, 2 Acciaio, 3 Zaffiro, 4 Diamante).
+- per Dottorando e Dottore di ricerca anche un numero di medaglie e di titoli (services/game_medals.py).
 Si sale una classe alla volta, senza saltarne. La classe raggiunta si salva in
 game_player_settings.rank_level, così la classifica mostra solo chi è nella tua stessa classe.
 Le soglie stanno solo qui: cambiarle non tocca i punti di nessuno.
@@ -20,7 +19,7 @@ log = logging.getLogger(__name__)
 
 WIN_EVERY_POINTS = 10_000
 
-# codice, nome, materiale, punti, badge richiesti {codice badge: livello minimo}
+# codice, nome, materiale, punti, richieste extra {'medals': quante medaglie, 'titles': quanti titoli}
 CLASSES = (
     ('matricola', 'Matricola', 'Argilla', 0, {}),
     ('primo_anno', 'Studente del primo anno', 'Legno', 50_000, {}),
@@ -29,24 +28,24 @@ CLASSES = (
     ('dottore', 'Dottore', 'Ferro', 320_000, {}),
     ('magistrale', 'Studente magistrale', 'Acciaio', 420_000, {}),
     ('dottore_magistrale', 'Dottore magistrale', 'Titanio', 570_000, {}),
-    ('dottorando', 'Dottorando', 'Zaffiro', 770_000, {'streak': 3, 'explorer': 3}),
-    ('dottore_ricerca', 'Dottore di ricerca', 'Diamante', 1_020_000, {'streak': 4, 'explorer': 4, 'perfect': 3}),
+    ('dottorando', 'Dottorando', 'Zaffiro', 770_000, {'medals': 10, 'titles': 1}),
+    ('dottore_ricerca', 'Dottore di ricerca', 'Diamante', 1_020_000, {'medals': 25, 'titles': 3}),
 )
-BADGE_LEVEL_NAMES = ('', 'Bronzo', 'Acciaio', 'Zaffiro', 'Diamante')
 
 
 def wins_for(points: int) -> int:
     return points // WIN_EVERY_POINTS
 
 
+EXTRA_NAMES = {'medals': 'Medaglie', 'titles': 'Titoli'}
+
+
 def class_info(index: int) -> dict:
-    code, name, material, points, badges = CLASSES[index]
-    from services.game_scoring import BADGES
+    code, name, material, points, extra = CLASSES[index]
     return {'level': index, 'code': code, 'name': name, 'material': material, 'points': points,
             'wins': wins_for(points),
-            'badges': [{'code': c, 'name': BADGES[c][0], 'level': lv, 'level_name': BADGE_LEVEL_NAMES[lv],
-                        'count': BADGES[c][1][lv - 1]}
-                       for c, lv in badges.items()]}
+            'badges': [{'code': c, 'name': EXTRA_NAMES.get(c, c), 'level': 1, 'level_name': '', 'count': n}
+                       for c, n in extra.items()]}
 
 
 def ladder() -> list[dict]:
@@ -54,14 +53,14 @@ def ladder() -> list[dict]:
 
 
 def _player(db: Session, user_id: int, counts: dict | None = None) -> tuple[int, int, dict[str, int]]:
-    """(punti, sfide vinte, livello massimo di ogni badge); se passi `counts` ci mette i conteggi dei badge."""
-    from services.game_scoring import badges_for
+    """(punti, sfide vinte, {'medals': medaglie ottenute, 'titles': titoli ottenuti})."""
+    from services.game_medals import counts as medal_counts
     engagement = db.get(UserEngagement, user_id)
     points = (engagement.points if engagement else 0) or 0
-    items = badges_for(db, user_id)
-    levels = {b['code']: b['level'] for b in items}
+    medals, titles = medal_counts(db, user_id)
+    levels = {'medals': medals, 'titles': titles}
     if counts is not None:
-        counts.update({b['code']: b['count'] for b in items})
+        counts.update(levels)
     wins = db.query(GameBadge.count).filter(GameBadge.user_id == user_id, GameBadge.code == 'wins',
                                             GameBadge.partner_user_id.is_(None)).scalar() or 0
     return points, int(wins), levels
@@ -94,9 +93,9 @@ def class_summary(db: Session, user_id: int) -> dict:
         nxt['wins_missing'] = max(0, nxt['wins'] - wins)
         nxt['progress'] = round(max(0.0, min(1.0, (points - prev_points) / span)), 3)
         for badge in nxt['badges']:
-            badge['have'] = levels.get(badge['code'], 0)
             badge['have_count'] = counts.get(badge['code'], 0)
-            badge['ok'] = badge['have'] >= badge['level']
+            badge['have'] = badge['have_count']
+            badge['ok'] = badge['have_count'] >= badge['count']
         data['next'] = nxt
     else:
         data['next'] = None

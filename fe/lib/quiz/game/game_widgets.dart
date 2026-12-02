@@ -513,6 +513,10 @@ String classRequirementText(Map<dynamic, dynamic> b, {bool progress = false}) {
       return '$n sfide vinte';
     case 'correct':
       return '$n risposte giuste';
+    case 'medals':
+      return '$n medaglie';
+    case 'titles':
+      return n == '1' ? '1 titolo' : '$n titoli';
     default:
       return '${b['name']} $n';
   }
