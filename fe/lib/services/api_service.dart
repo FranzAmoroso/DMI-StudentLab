@@ -2612,6 +2612,117 @@ class ApiService {
         'CFU non compilati.');
   }
 
+  // ------------------------------------------------ sfide, badge, classifica e Richieste
+  // Server: BE/routes/game_challenges.py, BE/routes/game.py, BE/routes/contact_threads.py.
+
+  Future<Map<String, dynamic>> getMyChallenges() async {
+    return _decodeMapResponse(await http.get(_apiUri('/game/challenges'), headers: _jsonHeaders), 'Sfide non disponibili');
+  }
+
+  Future<Map<String, dynamic>> getChallenge(int challengeId) async {
+    return _decodeMapResponse(
+        await http.get(_apiUri('/game/challenges/$challengeId'), headers: _jsonHeaders), 'Sfida non disponibile');
+  }
+
+  Future<List<Map<String, dynamic>>> getChallengeSubjects() async {
+    final Map<String, dynamic> data = _decodeMapResponse(
+        await http.get(_apiUri('/game/challenges/subjects'), headers: _jsonHeaders), 'Materie non disponibili');
+    return (data['subjects'] as List? ?? const <dynamic>[])
+        .whereType<Map>()
+        .map((Map item) => Map<String, dynamic>.from(item))
+        .toList();
+  }
+
+  Future<List<Map<String, dynamic>>> searchChallengeOpponents(String query) async {
+    final Uri url = _apiUri('/game/challenges/opponents', queryParameters: <String, dynamic>{'q': query.trim()});
+    return _decodeListResponse(await http.get(url, headers: _jsonHeaders), 'Ricerca non riuscita');
+  }
+
+  /// Crea la sfida: risponde con `challenge` e `attempt` (il quiz da giocare subito).
+  Future<Map<String, dynamic>> createChallenge({
+    required int opponentId,
+    String? department,
+    String? course,
+    String? subject,
+  }) async {
+    return _decodeMapResponse(
+        await http.post(_apiUri('/game/challenges'),
+            headers: _jsonHeaders,
+            body: jsonEncode(<String, dynamic>{
+              'opponent_id': opponentId,
+              'department': department,
+              'course': course,
+              'subject': subject,
+            })),
+        'Sfida non inviata');
+  }
+
+  /// Gioca la sfida (l'avversario sceglie la materia; vuota = a caso). Risponde con `attempt`.
+  Future<Map<String, dynamic>> playChallenge(int challengeId, {String? department, String? course, String? subject}) async {
+    return _decodeMapResponse(
+        await http.post(_apiUri('/game/challenges/$challengeId/play'),
+            headers: _jsonHeaders,
+            body: jsonEncode(<String, dynamic>{'department': department, 'course': course, 'subject': subject})),
+        'Sfida non disponibile');
+  }
+
+  Future<Map<String, dynamic>> declineChallenge(int challengeId) async {
+    return _decodeMapResponse(
+        await http.post(_apiUri('/game/challenges/$challengeId/decline'), headers: _jsonHeaders), 'Sfida non rifiutata');
+  }
+
+  Future<bool> getAcceptChallenges() async {
+    final Map<String, dynamic> data =
+        _decodeMapResponse(await http.get(_apiUri('/game/settings'), headers: _jsonHeaders), 'Impostazioni non disponibili');
+    return data['accept_challenges'] != false;
+  }
+
+  Future<bool> setAcceptChallenges(bool value) async {
+    final Map<String, dynamic> data = _decodeMapResponse(
+        await http.put(_apiUri('/game/settings'),
+            headers: _jsonHeaders, body: jsonEncode(<String, dynamic>{'accept_challenges': value})),
+        'Impostazioni non salvate');
+    return data['accept_challenges'] != false;
+  }
+
+  Future<List<Map<String, dynamic>>> getGameBadges(int userId) async {
+    final Map<String, dynamic> data =
+        _decodeMapResponse(await http.get(_apiUri('/game/badges/$userId'), headers: _jsonHeaders), 'Badge non disponibili');
+    return (data['badges'] as List? ?? const <dynamic>[])
+        .whereType<Map>()
+        .map((Map item) => Map<String, dynamic>.from(item))
+        .toList();
+  }
+
+  /// scope: all | department | course
+  Future<List<Map<String, dynamic>>> getLeaderboard({String scope = 'all'}) async {
+    final Uri url = _apiUri('/game/leaderboard', queryParameters: <String, dynamic>{'scope': scope});
+    return _decodeListResponse(await http.get(url, headers: _jsonHeaders), 'Classifica non disponibile');
+  }
+
+  /// box: received | sent | all
+  Future<Map<String, dynamic>> getContactThreads({String box = 'all'}) async {
+    final Uri url = _apiUri('/contact/threads', queryParameters: <String, dynamic>{'box': box});
+    return _decodeMapResponse(await http.get(url, headers: _jsonHeaders), 'Richieste non disponibili');
+  }
+
+  Future<Map<String, dynamic>> getContactThread(int threadId) async {
+    return _decodeMapResponse(
+        await http.get(_apiUri('/contact/threads/$threadId'), headers: _jsonHeaders), 'Richiesta non disponibile');
+  }
+
+  Future<Map<String, dynamic>> replyContactThread(int threadId, String message) async {
+    return _decodeMapResponse(
+        await http.post(_apiUri('/contact/threads/$threadId/reply'),
+            headers: _jsonHeaders, body: jsonEncode(<String, dynamic>{'message': message})),
+        'Risposta non inviata');
+  }
+
+  Future<Map<String, dynamic>> closeContactThread(int threadId) async {
+    return _decodeMapResponse(
+        await http.post(_apiUri('/contact/threads/$threadId/close'), headers: _jsonHeaders), 'Richiesta non chiusa');
+  }
+
   Future<Map<String, dynamic>> blockUser(int userId, {String? reason}) async {
     if (userId <= 0) {
       throw ArgumentError('Identificativo utente non valido.');

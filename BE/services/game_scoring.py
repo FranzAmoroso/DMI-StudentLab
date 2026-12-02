@@ -4,17 +4,20 @@ Regole (modificabili qui):
 - peso della materia = CFU ÷ 6 (6 CFU = ×1, 9 = ×1,5, 12 = ×2); senza CFU vale ×1;
 - ogni domanda a risposta multipla corretta vale POINTS_PER_CORRECT × peso;
 - bonus velocità fino a +MAX_SPEED_BONUS: pieno se in media rispondi entro un terzo del tempo
-  per domanda, zero se usi tutto il tempo; il tempo è quello misurato dal server;
-- valgono solo i quiz con correzione alla consegna (modalità «Quiz»): in «Esercitati» la risposta
-  giusta si vede subito, quindi non darebbe un punteggio onesto;
+  per domanda, zero se usi tutto il tempo; si usa il tempo di risposta di ogni domanda se c'è,
+  altrimenti il tempo totale misurato dal server;
+- valgono «Quiz» (la risposta si blocca alla prima scelta) e «Simulazione»; in «Esercitati» la
+  risposta giusta si vede subito, quindi non dà punti;
 - una stessa domanda dà punti una sola volta al giorno per persona.
-Sfide (tabelle già pronte, si attivano con CHALLENGES_ENABLED): vittoria +WIN_BONUS × peso,
-mancata risposta entro CHALLENGE_HOURS ore -NO_SHOW_PENALTY × peso, in diretta tutto ×LIVE_MULTIPLIER.
+Sfide con avversario offline (services/game_challenges.py): BASE_QUESTIONS ÷ peso domande, così il
+massimo è uguale per tutti; vittoria +25% dei propri punti, pareggio +10% a testa; chi non gioca entro
+CHALLENGE_HOURS ore perde NO_SHOW_PENALTY × peso; rifiutare non costa niente.
+Sfida in diretta (serve il socket): LIVE_MULTIPLIER, non attiva.
 """
 import logging
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 
-from sqlalchemy import func
+from sqlalchemy import distinct, func
 
 from models.game import GameBadge, GameQuestionAward, GameScore
 from models.quiz_attempt import QuizAttempt, QuizAttemptAnswer
@@ -24,23 +27,52 @@ from services.user_engagement import today_rome
 
 log = logging.getLogger(__name__)
 
-CHALLENGES_ENABLED = False
+CHALLENGES_ENABLED = True
+LIVE_CHALLENGES_ENABLED = False
 POINTS_PER_CORRECT = 10
 MAX_SPEED_BONUS = 0.5
 DEFAULT_SECONDS_PER_QUESTION = 30
 CFU_UNIT = 6
-WIN_BONUS = 15
+BASE_QUESTIONS = 12
+WIN_BONUS_RATE = 0.25
+DRAW_BONUS_RATE = 0.10
 NO_SHOW_PENALTY = 10
 LIVE_MULTIPLIER = 2
 CHALLENGE_HOURS = 48
 FRIENDSHIP_LEVELS = (1, 5, 25, 100)
-SCORED_MODES = ('simulation',)
+SCORED_MODES = ('practice', 'simulation')
+PERFECT_MIN_QUESTIONS = 6
+
+# I 9 badge: codice → (nome, soglie dei livelli bronzo/argento/oro/platino).
+BADGES = {
+    'wins': ('Vittorie', (1, 10, 50, 200)),
+    'challenger': ('Sfidante', (1, 10, 50, 200)),
+    'fair_play': ('Fair play', (1, 10, 50, 200)),
+    'friendship': ('Amicizia', FRIENDSHIP_LEVELS),
+    'perfect': ('Perfetto', (1, 5, 25, 100)),
+    'lightning': ('Fulmine', (1, 10, 50, 200)),
+    'explorer': ('Esploratore', (2, 5, 10, 20)),
+    'streak': ('Costanza', (3, 7, 30, 100)),
+    'correct': ('Risposte corrette', (100, 500, 1000, 5000)),
+}
 
 
 def weight_for(cfu: int | None) -> float:
     if not cfu or cfu <= 0:
         return 1.0
     return round(max(0.5, min(3.0, cfu / CFU_UNIT)), 2)
+
+
+def penalty_for(weight: float | None) -> int:
+    return round(NO_SHOW_PENALTY * (weight or 1.0))
+
+
+def is_expired(expires_at: datetime | None) -> bool:
+    if expires_at is None:
+        return False
+    if expires_at.tzinfo is None:
+        expires_at = expires_at.replace(tzinfo=timezone.utc)
+    return expires_at <= datetime.now(timezone.utc)
 
 
 def speed_fraction(average_seconds: float | None, seconds_per_question: float) -> float:
@@ -53,6 +85,18 @@ def speed_fraction(average_seconds: float | None, seconds_per_question: float) -
     if average_seconds >= seconds_per_question:
         return 0.0
     return round((seconds_per_question - average_seconds) / (seconds_per_question - fast), 3)
+
+
+def average_seconds(answers, elapsed_seconds: int | None, count: int) -> float | None:
+    """Media dei tempi di risposta delle domande; se mancano, tempo totale ÷ domande."""
+    times = [a.response_time_seconds for a in answers
+             if getattr(a, 'is_answered', True) and isinstance(a.response_time_seconds, int)
+             and a.response_time_seconds >= 0]
+    if times and len(times) >= max(1, count // 2):
+        return sum(times) / len(times)
+    if elapsed_seconds is not None and count > 0:
+        return elapsed_seconds / count
+    return None
 
 
 def points_for(correct: int, weight: float, speed: float) -> tuple[int, int]:
@@ -80,8 +124,8 @@ def subject_cfu(db, department: str, course: str, subject: str) -> int | None:
     return row[0] if row else None
 
 
-def _add_points(db, user_id: int, points: int, kind: str, day, note: str | None) -> None:
-    """Somma i punti al totale che c'è già (accessi giornalieri + esercitazioni + sfide)."""
+def add_points(db, user_id: int, points: int, kind: str, note: str | None = None, day=None) -> None:
+    """Somma i punti al totale che c'è già (accessi giornalieri + esercitazioni + sfide). Mai sotto zero."""
     if points == 0:
         return
     row = db.get(UserEngagement, user_id)
@@ -89,8 +133,15 @@ def _add_points(db, user_id: int, points: int, kind: str, day, note: str | None)
         row = UserEngagement(user_id=user_id, points=0)
         db.add(row)
         db.flush()
-    row.points = (row.points or 0) + points
-    db.add(UserPointEvent(user_id=user_id, kind=kind, points=points, day=day, note=(note or '')[:200] or None))
+    before = row.points or 0
+    row.points = max(0, before + points)
+    applied = row.points - before
+    if applied:
+        db.add(UserPointEvent(user_id=user_id, kind=kind, points=applied, day=day or today_rome(),
+                              note=(note or '')[:200] or None))
+
+
+_add_points = add_points  # nome usato dal pacchetto precedente
 
 
 def score_data(row: GameScore | None) -> dict | None:
@@ -102,7 +153,7 @@ def score_data(row: GameScore | None) -> dict | None:
 
 
 def award_practice(db, attempt: QuizAttempt) -> dict | None:
-    """Punti di un quiz consegnato (modalità «Quiz»). Sicuro da chiamare più volte: assegna una volta sola."""
+    """Punti di un quiz consegnato (Quiz o Simulazione). Sicuro da chiamare più volte: assegna una volta sola."""
     if attempt is None or attempt.status != 'completed' or attempt.execution_mode not in SCORED_MODES:
         return None
     existing = (db.query(GameScore).filter(GameScore.user_id == attempt.user_id,
@@ -128,7 +179,7 @@ def award_practice(db, attempt: QuizAttempt) -> dict | None:
     weight = weight_for(cfu)
     count = max(1, attempt.question_count or len(answers))
     per_question = (attempt.time_limit_seconds / count) if attempt.time_limit_seconds else DEFAULT_SECONDS_PER_QUESTION
-    average = (attempt.elapsed_seconds / count) if attempt.elapsed_seconds is not None else None
+    average = average_seconds(answers, attempt.elapsed_seconds, count)
     base, bonus = points_for(len(new_keys), weight, speed_fraction(average, per_question))
 
     row = GameScore(user_id=attempt.user_id, source='practice', attempt_id=attempt.id, subject=attempt.subject,
@@ -137,17 +188,18 @@ def award_practice(db, attempt: QuizAttempt) -> dict | None:
     db.add(row)
     for key in new_keys:
         db.add(GameQuestionAward(user_id=attempt.user_id, question_key=key, day=day))
-    _add_points(db, attempt.user_id, row.total, 'practice', day, attempt.subject)
-    _bump_badge(db, attempt.user_id, 'correct', len(new_keys), (100, 500, 1000, 5000))
+    add_points(db, attempt.user_id, row.total, 'practice', attempt.subject, day)
+    db.flush()
+    after_quiz_badges(db, attempt, len(new_keys), weight, bonus, base, correct_all=len(keys))
     db.commit()
     log.info('Punteggio: utente %s +%s (quiz %s, peso %s)', attempt.user_id, row.total, attempt.id, weight)
     return score_data(row)
 
 
-def _bump_badge(db, user_id: int, code: str, amount: int, levels: tuple[int, ...],
-                partner_id: int | None = None) -> None:
-    if amount <= 0:
+def bump_badge(db, user_id: int, code: str, amount: int = 1, partner_id: int | None = None) -> None:
+    if amount <= 0 or code not in BADGES:
         return
+    levels = BADGES[code][1]
     badge = (db.query(GameBadge).filter(GameBadge.user_id == user_id, GameBadge.code == code,
                                         GameBadge.partner_user_id.is_(None) if partner_id is None
                                         else GameBadge.partner_user_id == partner_id).first())
@@ -159,6 +211,63 @@ def _bump_badge(db, user_id: int, code: str, amount: int, levels: tuple[int, ...
     badge.updated_at = func.now()
 
 
+def set_badge(db, user_id: int, code: str, count: int) -> None:
+    """Badge che misurano un valore (materie diverse, giorni di fila): tiene il massimo raggiunto."""
+    if count <= 0 or code not in BADGES:
+        return
+    badge = (db.query(GameBadge).filter(GameBadge.user_id == user_id, GameBadge.code == code,
+                                        GameBadge.partner_user_id.is_(None)).first())
+    if badge is None:
+        badge = GameBadge(user_id=user_id, code=code, count=0, level=0)
+        db.add(badge)
+    if count > (badge.count or 0):
+        badge.count = count
+        badge.level = level_for(count, BADGES[code][1])
+        badge.updated_at = func.now()
+
+
+def _bump_badge(db, user_id: int, code: str, amount: int, levels=None, partner_id: int | None = None) -> None:
+    bump_badge(db, user_id, code, amount, partner_id)  # nome usato dal pacchetto precedente
+
+
+def after_quiz_badges(db, attempt: QuizAttempt, scored: int, weight: float, speed_bonus: int, base: int,
+                      correct_all: int | None = None) -> None:
+    """Badge legati a un quiz consegnato: corrette, perfetto, fulmine, esploratore."""
+    user_id = attempt.user_id
+    correct_all = scored if correct_all is None else correct_all
+    bump_badge(db, user_id, 'correct', scored)
+    count = attempt.question_count or 0
+    if count >= PERFECT_MIN_QUESTIONS and correct_all >= count:
+        bump_badge(db, user_id, 'perfect', 1)
+    if base > 0 and speed_bonus >= round(base * MAX_SPEED_BONUS) and correct_all >= max(1, count // 2):
+        bump_badge(db, user_id, 'lightning', 1)
+    subjects = (db.query(func.count(distinct(func.lower(GameScore.subject))))
+                .filter(GameScore.user_id == user_id, GameScore.subject.isnot(None), GameScore.total > 0)
+                .scalar() or 0)
+    set_badge(db, user_id, 'explorer', int(subjects))
+
+
+def badges_for(db, user_id: int) -> list[dict]:
+    """Tutti e 9 i badge con livello (0 = da sbloccare) e prossima soglia. Amicizia = amico più sfidato."""
+    rows = db.query(GameBadge).filter(GameBadge.user_id == user_id).all()
+    by_code: dict[str, GameBadge] = {}
+    for row in rows:
+        current = by_code.get(row.code)
+        if current is None or (row.count or 0) > (current.count or 0):
+            by_code[row.code] = row
+    engagement = db.get(UserEngagement, user_id)
+    streak = max((engagement.longest_streak or 0), (engagement.current_streak or 0)) if engagement else 0
+    result = []
+    for code, (name, levels) in BADGES.items():
+        row = by_code.get(code)
+        count = streak if code == 'streak' else (row.count if row else 0) or 0
+        level = level_for(count, levels)
+        result.append({'code': code, 'name': name, 'level': level, 'count': count,
+                       'next': levels[level] if level < len(levels) else None,
+                       'partner_user_id': row.partner_user_id if row and code == 'friendship' else None})
+    return result
+
+
 def player_summary(db, user_id: int) -> dict:
     row = db.get(UserEngagement, user_id)
     points = (row.points if row else 0) or 0
@@ -166,12 +275,10 @@ def player_summary(db, user_id: int) -> dict:
     since = today_rome() - timedelta(days=7)
     week = (db.query(func.coalesce(func.sum(UserPointEvent.points), 0))
             .filter(UserPointEvent.user_id == user_id, UserPointEvent.day > since).scalar() or 0)
-    badges = (db.query(GameBadge).filter(GameBadge.user_id == user_id, GameBadge.level > 0)
-              .order_by(GameBadge.updated_at.desc()).all())
     return {
         'points': points, 'rank': better + 1, 'week_points': int(week),
         'streak': (row.current_streak if row else 0) or 0,
-        'badges': [{'code': b.code, 'level': b.level, 'count': b.count, 'partner_user_id': b.partner_user_id}
-                   for b in badges],
+        'badges': [b for b in badges_for(db, user_id) if b['level'] > 0],
         'challenges_enabled': CHALLENGES_ENABLED,
+        'live_challenges_enabled': LIVE_CHALLENGES_ENABLED,
     }

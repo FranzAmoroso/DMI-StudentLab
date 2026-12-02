@@ -33,14 +33,29 @@ def me(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
 
 
 @router.get('/leaderboard')
-def leaderboard(limit: int = Query(default=50, ge=1, le=100), db: Session = Depends(get_db),
-                user: User = Depends(get_current_user)):
-    """Classifica per punti: solo nome e iniziale e punti; rispetta «Visibilità nella community»."""
-    rows = (db.query(User.id, User.first_name, User.last_name, UserEngagement.points)
-            .join(UserEngagement, UserEngagement.user_id == User.id)
-            .filter(User.is_active.is_(True), User.email_verified_at.isnot(None), UserEngagement.points > 0,
-                    visibility_condition(db))
-            .order_by(UserEngagement.points.desc(), User.id.asc()).limit(limit).all())
+def leaderboard(limit: int = Query(default=50, ge=1, le=100), scope: str = Query(default='all', pattern='^(all|department|course)$'),
+                db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    """Classifica per punti (generale, del tuo dipartimento o del tuo corso): solo nome, iniziale e punti;
+    rispetta «Visibilità nella community»."""
+    from models.user import UserAcademicPath
+    query = (db.query(User.id, User.first_name, User.last_name, UserEngagement.points)
+             .join(UserEngagement, UserEngagement.user_id == User.id)
+             .filter(User.is_active.is_(True), User.email_verified_at.isnot(None), UserEngagement.points > 0,
+                     visibility_condition(db)))
+    if scope != 'all':
+        mine = db.query(UserAcademicPath).filter(UserAcademicPath.user_id == user.id).all()
+        if not mine:
+            return []
+        keys = {(p.department_code.lower(), p.course_code.lower()) for p in mine}
+        others = db.query(UserAcademicPath.user_id)
+        if scope == 'department':
+            others = others.filter(func.lower(UserAcademicPath.department_code).in_({k[0] for k in keys}))
+        else:
+            from sqlalchemy import or_, and_
+            others = others.filter(or_(*[and_(func.lower(UserAcademicPath.department_code) == d,
+                                              func.lower(UserAcademicPath.course_code) == c) for d, c in keys]))
+        query = query.filter(User.id.in_(others))
+    rows = query.order_by(UserEngagement.points.desc(), User.id.asc()).limit(limit).all()
     return [{'position': i + 1, 'user_id': r[0], 'name': f'{r[1] or ""} {(r[2] or "")[:1]}.'.strip(),
              'points': r[3], 'me': r[0] == user.id} for i, r in enumerate(rows)]
 

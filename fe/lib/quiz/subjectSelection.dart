@@ -11,7 +11,11 @@ import '../services/auth_session.dart';
 import '../social/social_models.dart';
 
 import 'assigned_quizzes_page.dart';
+import 'game/badges_leaderboard_page.dart';
 import 'game/game_score_card.dart';
+import 'game/game_widgets.dart' show WiggleComingSoonBadge;
+import 'game/launch_challenge_page.dart';
+import 'game/my_challenges_page.dart';
 
 import 'quiz.dart';
 
@@ -870,6 +874,32 @@ class _SubjectSelectionState extends State<SubjectSelection> {
     );
   }
 
+  ChallengeSubject? get _challengeSubject {
+    final AcademicDepartment? department = _selectedDepartment;
+    final AcademicCourse? course = _selectedCourse;
+    final String? subject = _selectedSubject;
+    if (department == null || course == null || subject == null) return null;
+    return ChallengeSubject(department: department.code, course: course.code, subject: subject);
+  }
+
+  Future<void> _openLaunchChallenge() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => LaunchChallengePage(initialSubject: _challengeSubject)),
+    );
+  }
+
+  Future<void> _openMyChallenges() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => MyChallengesPage(initialSubject: _challengeSubject)),
+    );
+  }
+
+  Future<void> _openBadges() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const BadgesLeaderboardPage()),
+    );
+  }
+
   Future<void> _openAssignedQuizzes() async {
     if (!_isAuthenticated) {
       return;
@@ -1172,6 +1202,35 @@ class _SubjectSelectionState extends State<SubjectSelection> {
                         title: 'Proponi una domanda',
                         description: 'Form guidato o JSON, con revisione.',
                         onTap: _openQuestionProposal,
+                      ),
+                    if (_isAuthenticated)
+                      _HubCard(
+                        icon: Icons.sports_kabaddi_outlined,
+                        title: 'Lancia una sfida',
+                        description: "L'altro gioca entro 48 ore.",
+                        onTap: _openLaunchChallenge,
+                      ),
+                    if (_isAuthenticated)
+                      _HubCard(
+                        icon: Icons.history_rounded,
+                        title: 'Le mie sfide',
+                        description: 'Da giocare, in attesa e storico.',
+                        onTap: _openMyChallenges,
+                      ),
+                    if (_isAuthenticated)
+                      const _HubCard(
+                        icon: Icons.bolt_rounded,
+                        title: 'Sfida in diretta',
+                        description: 'Giocate insieme, punti ×2.',
+                        onTap: null,
+                        badge: WiggleComingSoonBadge(seed: 1),
+                      ),
+                    if (_isAuthenticated)
+                      _HubCard(
+                        icon: Icons.military_tech_outlined,
+                        title: 'Badge e classifica',
+                        description: 'I tuoi badge e la classifica del corso.',
+                        onTap: _openBadges,
                       ),
                   ],
                 ),
@@ -1635,11 +1694,18 @@ class _HubCard extends StatelessWidget {
   final String title;
   final String description;
   final VoidCallback? onTap;
+  final Widget? badge;
 
-  const _HubCard({required this.icon, required this.title, required this.description, required this.onTap});
+  const _HubCard({required this.icon, required this.title, required this.description, required this.onTap, this.badge});
 
   @override
   Widget build(BuildContext context) {
+    final Widget card = _card(context);
+    if (badge == null) return card;
+    return Stack(children: [card, Positioned(top: 12, right: 12, child: badge!)]);
+  }
+
+  Widget _card(BuildContext context) {
     final ColorScheme colors = Theme.of(context).colorScheme;
     return Opacity(
       opacity: onTap == null ? 0.5 : 1,

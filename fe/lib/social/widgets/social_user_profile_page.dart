@@ -14,6 +14,7 @@ import '../reviews/user_reviews_section.dart';
 
 import '../admin/academic_catalog_tools.dart' show catalogErrorText;
 import 'academic_paths_page.dart';
+import '../../quiz/game/game_badges_section.dart';
 import 'institutional_email_page.dart';
 import 'student_verification_reply_page.dart';
 import 'manage_profile_subjects_page.dart';
@@ -193,6 +194,14 @@ class _SocialUserProfilePageState extends State<SocialUserProfilePage> {
                       _buildAbout(),
 
                       const SizedBox(height: 16),
+
+                      if (_isAuthenticated)
+                        GameBadgesSection(
+                          key: ValueKey<int>(_user.id),
+                          userId: _user.id,
+                          userName: _user.name,
+                          isOwnProfile: _isOwnProfile,
+                        ),
 
                       _buildAcademicTitles(),
 

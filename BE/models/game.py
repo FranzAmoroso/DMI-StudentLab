@@ -28,6 +28,7 @@ class GameChallenge(Base):
     winner_id = Column(Integer, ForeignKey('users.id', ondelete='SET NULL'))
     expires_at = Column(DateTime(timezone=True))
     reminded_at = Column(DateTime(timezone=True))
+    reminders_sent = Column(Integer, nullable=False, default=0)   # promemoria a 24 h e a 2 h
     created_at = Column(DateTime(timezone=True), nullable=False, default=utc_now)
     completed_at = Column(DateTime(timezone=True))
 

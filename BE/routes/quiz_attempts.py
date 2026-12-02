@@ -114,8 +114,12 @@ def api_complete_quiz_attempt(
         _raise_internal(db, "Non è stato possibile completare il quiz.")
     # Punteggio: se non riesce, il quiz resta consegnato (dettaglio nei log).
     try:
+        from services.game_challenges import challenge_for_attempt, on_attempt_completed
         from services.game_scoring import award_practice
-        attempt.points = award_practice(db, attempt)
+        if challenge_for_attempt(db, attempt.id) is not None:
+            attempt.points = on_attempt_completed(db, attempt)
+        else:
+            attempt.points = award_practice(db, attempt)
     except Exception:
         db.rollback()
         import logging
