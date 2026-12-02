@@ -653,9 +653,9 @@ class ApiService {
     return _decodeListResponse(response, 'Impossibile caricare le verifiche studenti.');
   }
 
-  Future<void> decideStudentVerification(int userId, bool approved) async {
+  Future<void> decideStudentVerification(int userId, bool approved, {String? reason}) async {
     final response = await http.patch(_apiUri('/student-verifications/admin/$userId'),
-      headers: _jsonHeaders, body: jsonEncode({'approved': approved}));
+      headers: _jsonHeaders, body: jsonEncode({'approved': approved, if (reason != null) 'reason': reason}));
     _decodeMapResponse(response, 'Impossibile aggiornare la verifica studente.');
   }
 
@@ -2488,6 +2488,100 @@ class ApiService {
         await http.post(_apiUri('/admin/community-visibility/users/$userId'),
             headers: _jsonHeaders, body: jsonEncode({'mode': mode, 'note': note})),
         'Impossibile salvare la visibilità');
+  }
+
+  // ------------------------------------------------ verifica studenti: richieste, risposte, allegati
+  // Server: BE/routes/student_verifications.py e BE/routes/admin_account_edit.py.
+
+  Future<Map<String, dynamic>> getStudentVerificationRequests() async {
+    return _decodeMapResponse(
+        await http.get(_apiUri('/student-verifications/admin/requests'), headers: _jsonHeaders),
+        'Impossibile caricare le verifiche studenti.');
+  }
+
+  Future<Map<String, dynamic>> askStudentVerificationInfo(
+      int userId, List<String> items, String message, int dueDays) async {
+    return _decodeMapResponse(
+        await http.post(_apiUri('/student-verifications/admin/$userId/ask'),
+            headers: _jsonHeaders,
+            body: jsonEncode({'items': items, 'message': message, 'due_days': dueDays})),
+        'Richiesta non inviata.');
+  }
+
+  Future<Map<String, dynamic>> getMyStudentVerification() async {
+    return _decodeMapResponse(
+        await http.get(_apiUri('/student-verifications/me'), headers: _jsonHeaders),
+        'Verifica non disponibile.');
+  }
+
+  /// Risposta dello studente: campi di testo e fino a 3 file (nome, byte).
+  Future<Map<String, dynamic>> replyStudentVerification(
+      Map<String, String> fields, List<(String, Uint8List)> files) async {
+    final http.MultipartRequest request =
+        http.MultipartRequest('POST', _apiUri('/student-verifications/me/reply'));
+    final String? token = AuthSession.instance.accessToken;
+    request.headers['Accept'] = 'application/json';
+    if (token != null && token.isNotEmpty) request.headers['Authorization'] = 'Bearer $token';
+    request.fields.addAll(fields);
+    for (final (String name, Uint8List bytes) in files) {
+      request.files.add(http.MultipartFile.fromBytes('files', bytes, filename: name));
+    }
+    final http.Response response = await http.Response.fromStream(await request.send());
+    return _decodeMapResponse(response, 'Risposta non inviata.');
+  }
+
+  /// Allegato di una verifica (path dal server: /student-verifications/attachments/{id}).
+  Future<Uint8List> downloadVerificationAttachment(String path) async {
+    final http.Response response = await http.get(_apiUri(path), headers: _jsonHeaders);
+    if (response.statusCode >= 200 && response.statusCode < 300) return response.bodyBytes;
+    _decodeMapResponse(response, 'File non disponibile.');
+    return Uint8List(0);
+  }
+
+  Future<Map<String, dynamic>> getAdminAccount(int userId) async {
+    return _decodeMapResponse(
+        await http.get(_apiUri('/admin/accounts/$userId'), headers: _jsonHeaders), 'Account non disponibile.');
+  }
+
+  Future<Map<String, dynamic>> editAdminAccount(int userId, Map<String, dynamic> body) async {
+    return _decodeMapResponse(
+        await http.patch(_apiUri('/admin/accounts/$userId'), headers: _jsonHeaders, body: jsonEncode(body)),
+        'Modifiche non salvate.');
+  }
+
+  // ------------------------------------------------ verifica con l'email dell'ateneo e domini
+
+  Future<Map<String, dynamic>> sendInstitutionalEmailCode(String localPart, String domain) async {
+    return _decodeMapResponse(
+        await http.post(_apiUri('/student-verifications/me/email/send'),
+            headers: _jsonHeaders, body: jsonEncode({'local_part': localPart, 'domain': domain})),
+        'Codice non inviato.');
+  }
+
+  Future<Map<String, dynamic>> confirmInstitutionalEmailCode(String code) async {
+    return _decodeMapResponse(
+        await http.post(_apiUri('/student-verifications/me/email/confirm'),
+            headers: _jsonHeaders, body: jsonEncode({'code': code})),
+        'Codice non confermato.');
+  }
+
+  Future<Map<String, dynamic>> getAcademicEmailDomains() async {
+    return _decodeMapResponse(
+        await http.get(_apiUri('/admin/email-domains'), headers: _jsonHeaders), 'Domini non disponibili.');
+  }
+
+  Future<Map<String, dynamic>> addAcademicEmailDomain(
+      String universityCode, String university, String domain, String kind) async {
+    return _decodeMapResponse(
+        await http.post(_apiUri('/admin/email-domains'),
+            headers: _jsonHeaders,
+            body: jsonEncode({'university_code': universityCode, 'university': university, 'domain': domain, 'kind': kind})),
+        'Dominio non aggiunto.');
+  }
+
+  Future<void> removeAcademicEmailDomain(int id) async {
+    _decodeMapResponse(
+        await http.delete(_apiUri('/admin/email-domains/$id'), headers: _jsonHeaders), 'Dominio non rimosso.');
   }
 
   Future<Map<String, dynamic>> blockUser(int userId, {String? reason}) async {

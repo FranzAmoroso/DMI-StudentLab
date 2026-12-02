@@ -29,6 +29,7 @@ import '../social_models.dart';
 
 import 'admin_academic_paths_page.dart';
 import 'admin_academic_catalog_page.dart';
+import 'admin_email_domains_page.dart';
 import 'admin_user_blocks_page.dart';
 
 import 'admin_grades_page.dart';
@@ -665,6 +666,12 @@ class _AdminPanelPageState extends State<AdminPanelPage> {
               ]),
               AdminHubGroup(title: 'Catalogo', entries: [
                 _coursesEntry,
+                AdminHubEntry(
+                  icon: Icons.alternate_email_rounded,
+                  title: 'Domini email degli atenei',
+                  description: 'Con un dominio studenti la verifica del profilo passa dall\'email dell\'ateneo.',
+                  builder: (_) => const AdminEmailDomainsPage(),
+                ),
                 const AdminHubEntry.comingSoon(
                   icon: Icons.domain_add_outlined,
                   title: 'Atenei, dipartimenti e corsi',

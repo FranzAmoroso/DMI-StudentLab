@@ -181,6 +181,11 @@ class User(Base):
     community_visibility_by = Column(Integer, nullable=True)
     community_visibility_at = Column(DateTime(timezone=True), nullable=True)
 
+    # Email dell'ateneo confermata con codice: solo dominio, data e impronta (HMAC), mai l'indirizzo.
+    institutional_email_domain = Column(String(255), nullable=True)
+    institutional_email_verified_at = Column(DateTime(timezone=True), nullable=True)
+    institutional_email_hash = Column(String(64), nullable=True, index=True)
+
     is_active = Column(
         Boolean,
         nullable=False,

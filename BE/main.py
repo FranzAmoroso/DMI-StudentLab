@@ -5025,3 +5025,11 @@ app.include_router(news_pins_router)
 # Admin → Sicurezza → Visibilità nella community.
 from routes.admin_community_visibility import router as admin_community_visibility_router  # noqa: E402
 app.include_router(admin_community_visibility_router)
+
+# Admin → Catalogo → Domini email degli atenei.
+from routes.admin_email_domains import router as admin_email_domains_router  # noqa: E402
+app.include_router(admin_email_domains_router)
+
+# Admin → Utenti → Modifica account (motivo obbligatorio e registro delle modifiche).
+from routes.admin_account_edit import router as admin_account_edit_router  # noqa: E402
+app.include_router(admin_account_edit_router)
