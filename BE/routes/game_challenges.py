@@ -179,4 +179,7 @@ def badges(user_id: int, db: Session = Depends(get_db), user: User = Depends(get
         names = {u.id: gc._name(u) for u in db.query(User).filter(User.id.in_(partner_ids)).all()} if partner_ids else {}
         for b in items:
             b['partner_name'] = names.get(b.pop('partner_user_id', None))
-        return {'badges': items}
+        from services.game_classes import check_class_up, class_info
+        level = check_class_up(db, user_id)
+        db.commit()
+        return {'badges': items, 'class': class_info(level)}

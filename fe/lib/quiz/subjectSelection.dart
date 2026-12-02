@@ -11,7 +11,6 @@ import '../services/auth_session.dart';
 import '../social/social_models.dart';
 
 import 'assigned_quizzes_page.dart';
-import 'game/badges_leaderboard_page.dart';
 import 'game/game_score_card.dart';
 import 'game/game_widgets.dart' show WiggleComingSoonBadge;
 import 'game/launch_challenge_page.dart';
@@ -894,12 +893,6 @@ class _SubjectSelectionState extends State<SubjectSelection> {
     );
   }
 
-  Future<void> _openBadges() async {
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => const BadgesLeaderboardPage()),
-    );
-  }
-
   Future<void> _openAssignedQuizzes() async {
     if (!_isAuthenticated) {
       return;
@@ -1224,13 +1217,6 @@ class _SubjectSelectionState extends State<SubjectSelection> {
                         description: 'Giocate insieme, punti ×2.',
                         onTap: null,
                         badge: WiggleComingSoonBadge(seed: 1),
-                      ),
-                    if (_isAuthenticated)
-                      _HubCard(
-                        icon: Icons.leaderboard_outlined,
-                        title: 'Classifica',
-                        description: 'Generale, del dipartimento e del corso.',
-                        onTap: _openBadges,
                       ),
                   ],
                 ),

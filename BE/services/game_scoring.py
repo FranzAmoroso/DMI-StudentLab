@@ -191,6 +191,8 @@ def award_practice(db, attempt: QuizAttempt) -> dict | None:
     add_points(db, attempt.user_id, row.total, 'practice', attempt.subject, day)
     db.flush()
     after_quiz_badges(db, attempt, len(new_keys), weight, bonus, base, correct_all=len(keys))
+    from services.game_classes import check_class_up
+    check_class_up(db, attempt.user_id)
     db.commit()
     log.info('Punteggio: utente %s +%s (quiz %s, peso %s)', attempt.user_id, row.total, attempt.id, weight)
     return score_data(row)
@@ -293,10 +295,27 @@ def badges_for(db, user_id: int) -> list[dict]:
     return result
 
 
+def _class_summary(db, user_id: int) -> dict | None:
+    from services.game_classes import class_summary
+    try:
+        return class_summary(db, user_id)
+    except Exception:
+        log.warning('Classi: riepilogo di %s non disponibile', user_id, exc_info=True)
+        return None
+
+
 def player_summary(db, user_id: int) -> dict:
     row = db.get(UserEngagement, user_id)
     points = (row.points if row else 0) or 0
-    better = db.query(func.count(UserEngagement.user_id)).filter(UserEngagement.points > points).scalar() or 0
+    # Posizione nella classifica della propria classe (si vede solo quella).
+    from models.game import GamePlayerSettings
+    mine = db.query(GamePlayerSettings.rank_level).filter(GamePlayerSettings.user_id == user_id).scalar() or 0
+    higher = db.query(GamePlayerSettings.user_id).filter(GamePlayerSettings.rank_level > 0)
+    same = db.query(GamePlayerSettings.user_id).filter(GamePlayerSettings.rank_level == mine)
+    better = (db.query(func.count(UserEngagement.user_id))
+              .filter(UserEngagement.points > points,
+                      ~UserEngagement.user_id.in_(higher) if mine == 0 else UserEngagement.user_id.in_(same))
+              .scalar() or 0)
     since = today_rome() - timedelta(days=7)
     week = (db.query(func.coalesce(func.sum(UserPointEvent.points), 0))
             .filter(UserPointEvent.user_id == user_id, UserPointEvent.day > since).scalar() or 0)
@@ -304,6 +323,7 @@ def player_summary(db, user_id: int) -> dict:
         'points': points, 'rank': better + 1, 'week_points': int(week),
         'streak': (row.current_streak if row else 0) or 0,
         'badges': [b for b in badges_for(db, user_id) if b['level'] > 0],
+        'class': _class_summary(db, user_id),
         'challenges_enabled': CHALLENGES_ENABLED,
         'live_challenges_enabled': LIVE_CHALLENGES_ENABLED,
     }

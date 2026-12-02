@@ -18,6 +18,7 @@ class BadgesLeaderboardPage extends StatefulWidget {
 class _BadgesLeaderboardPageState extends State<BadgesLeaderboardPage> {
   final ApiService _api = ApiService();
   List<Map<String, dynamic>>? _board;
+  Map<String, dynamic>? _cls;
   String _scope = 'all';
   String? _error;
 
@@ -25,6 +26,9 @@ class _BadgesLeaderboardPageState extends State<BadgesLeaderboardPage> {
   void initState() {
     super.initState();
     _loadBoard();
+    _api.getGameSummary().then((Map<String, dynamic> data) {
+      if (mounted && data['class'] is Map) setState(() => _cls = Map<String, dynamic>.from(data['class'] as Map));
+    }).catchError((Object _) {});
   }
 
   Future<void> _loadBoard() async {
@@ -77,9 +81,17 @@ class _BadgesLeaderboardPageState extends State<BadgesLeaderboardPage> {
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
         Row(children: <Widget>[
-          Icon(icon, color: AppColors.skyBlue, size: 19),
+          if (_cls != null)
+            ClassEmblem(code: _cls!['code']?.toString() ?? '', material: _cls!['material']?.toString() ?? '', size: 26)
+          else
+            Icon(icon, color: AppColors.skyBlue, size: 19),
           const SizedBox(width: 8),
-          Text(title, style: TextStyle(color: AppColors.pureWhite, fontSize: 14, fontWeight: FontWeight.w600)),
+          Expanded(
+            child: Text(_cls != null ? '$title · ${_cls!['name']}' : title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(color: AppColors.pureWhite, fontSize: 14, fontWeight: FontWeight.w600)),
+          ),
         ]),
         const SizedBox(height: 14),
         child,
@@ -167,7 +179,7 @@ class _BoardRow extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(color: AppColors.pureWhite, fontWeight: me ? FontWeight.w800 : FontWeight.w600, fontSize: 13)),
         ),
-        Text('${row['points'] ?? 0}',
+        Text(formatPoints(row['points'] as num? ?? 0),
             style: TextStyle(color: AppColors.amber, fontWeight: FontWeight.w800, fontSize: 14)),
       ]),
     );

@@ -25,6 +25,9 @@ log = logging.getLogger(__name__)
 @router.get('/me')
 def me(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     try:
+        from services.game_classes import check_class_up
+        check_class_up(db, user.id)
+        db.commit()
         return player_summary(db, user.id)
     except Exception:
         db.rollback()
@@ -55,9 +58,27 @@ def leaderboard(limit: int = Query(default=50, ge=1, le=100), scope: str = Query
             others = others.filter(or_(*[and_(func.lower(UserAcademicPath.department_code) == d,
                                               func.lower(UserAcademicPath.course_code) == c) for d, c in keys]))
         query = query.filter(User.id.in_(others))
+    # Si vede solo la classifica della propria classe (Matricola con le Matricole, Dottore con i Dottori…).
+    from models.game import GamePlayerSettings
+    from services.game_classes import check_class_up
+    mine = check_class_up(db, user.id)
+    db.commit()
+    if mine == 0:
+        query = query.filter(~User.id.in_(db.query(GamePlayerSettings.user_id)
+                                          .filter(GamePlayerSettings.rank_level > 0)))
+    else:
+        query = query.filter(User.id.in_(db.query(GamePlayerSettings.user_id)
+                                         .filter(GamePlayerSettings.rank_level == mine)))
     rows = query.order_by(UserEngagement.points.desc(), User.id.asc()).limit(limit).all()
     return [{'position': i + 1, 'user_id': r[0], 'name': f'{r[1] or ""} {(r[2] or "")[:1]}.'.strip(),
              'points': r[3], 'me': r[0] == user.id} for i, r in enumerate(rows)]
+
+
+@router.get('/classes')
+def classes(user: User = Depends(get_current_user)):
+    """Tutte le classi, da Matricola a Dottore di ricerca, con punti, vittorie e badge richiesti."""
+    from services.game_classes import ladder
+    return {'classes': ladder()}
 
 
 # ---------------------------------------------------------------- admin: peso delle materie (CFU)

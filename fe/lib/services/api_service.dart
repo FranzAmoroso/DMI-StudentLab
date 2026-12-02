@@ -2723,6 +2723,23 @@ class ApiService {
         await http.post(_apiUri('/contact/threads/$threadId/close'), headers: _jsonHeaders), 'Richiesta non chiusa');
   }
 
+  // ------------------------------------------------ classi (BE/services/game_classes.py)
+
+  Future<List<Map<String, dynamic>>> getGameClasses() async {
+    final Map<String, dynamic> data =
+        _decodeMapResponse(await http.get(_apiUri('/game/classes'), headers: _jsonHeaders), 'Classi non disponibili');
+    return (data['classes'] as List? ?? const <dynamic>[])
+        .whereType<Map>()
+        .map((Map item) => Map<String, dynamic>.from(item))
+        .toList();
+  }
+
+  /// Badge e classe di un profilo: {badges: [...], class: {...}}.
+  Future<Map<String, dynamic>> getGameBadgeProfile(int userId) async {
+    return _decodeMapResponse(
+        await http.get(_apiUri('/game/badges/$userId'), headers: _jsonHeaders), 'Badge non disponibili');
+  }
+
   Future<Map<String, dynamic>> blockUser(int userId, {String? reason}) async {
     if (userId <= 0) {
       throw ArgumentError('Identificativo utente non valido.');

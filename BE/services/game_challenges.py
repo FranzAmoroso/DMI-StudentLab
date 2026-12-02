@@ -18,6 +18,7 @@ from models.game import GameChallenge, GamePlayerSettings, GameScore
 from models.quiz_attempt import QuizAttempt, QuizAttemptAnswer
 from models.user import User, UserAcademicPath
 from services import game_scoring as gs
+from services.game_classes import check_class_up
 from services.notification import create_notification
 from services.quiz_attempt_service import _create_quiz_attempt
 from services.quiz_service import shuffle_filter
@@ -289,6 +290,8 @@ def _finish(db, challenge: GameChallenge, fair_play: bool) -> None:
     for user_id, actor in ((challenge.challenger_id, challenge.opponent_id),
                            (challenge.opponent_id, challenge.challenger_id)):
         _notify(db, user_id, 'Sfida conclusa', f'{text} ({points_a} – {points_b}).', actor)
+    check_class_up(db, challenge.challenger_id)
+    check_class_up(db, challenge.opponent_id)
     db.commit()
 
 
@@ -310,6 +313,8 @@ def _expire(db, challenge: GameChallenge) -> None:
     _notify(db, challenge.opponent_id, 'Sfida scaduta',
             f'Non hai giocato in tempo: −{penalty} punti.', challenge.challenger_id)
     _notify(db, challenge.challenger_id, 'Sfida vinta', 'L\'avversario non ha giocato in tempo.', challenge.opponent_id)
+    check_class_up(db, challenge.challenger_id)
+    check_class_up(db, challenge.opponent_id)
 
 
 def process_due(db, limit: int = 50) -> None:

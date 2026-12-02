@@ -85,4 +85,5 @@ class GamePlayerSettings(Base):
 
     user_id = Column(Integer, ForeignKey('users.id', ondelete='CASCADE'), primary_key=True)
     accept_challenges = Column(Boolean, nullable=False, default=True)
+    rank_level = Column(Integer, nullable=False, default=0)      # classe raggiunta (services/game_classes.py)
     updated_at = Column(DateTime(timezone=True), nullable=False, default=utc_now)

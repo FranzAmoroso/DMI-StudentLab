@@ -22,6 +22,7 @@ import 'admin/admin_panel_page.dart';
 import 'teacher/teacher_area_page.dart';
 
 import 'news/requests_page.dart';
+import '../quiz/game/nav_class_emblem.dart';
 import 'news/institutional_news_page.dart';
 
 import 'groups/models/study_group.dart';
@@ -429,6 +430,8 @@ class _SocialPageState extends State<SocialPage> {
               onGuest: _showGuestMenu,
             ),
           ),
+          if (!_session.isGuest)
+            const Padding(padding: EdgeInsets.only(right: 10), child: NavClassEmblem()),
         ],
       ),
 

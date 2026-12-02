@@ -2,6 +2,7 @@
 // apertura del quiz di una sfida con la schermata dei quiz che c'è già).
 import 'package:flutter/material.dart';
 
+import '../../services/api_service.dart';
 import '../../social/admin/academic_catalog_tools.dart' show catalogErrorText;
 import '../../theme/nightTheme.dart';
 import '../../widgets/studentlab_coming_soon_badge.dart';
@@ -111,24 +112,44 @@ Color badgeColor(String code) {
   }
 }
 
-/// Anello e pastiglia del livello (bronzo, argento, oro, platino) con i colori del tema.
-Color badgeLevelColor(int level) {
-  switch (level) {
-    case 1:
-      return AppColors.orangeAccent;
-    case 2:
-      return AppColors.white70;
-    case 3:
-      return AppColors.amber;
-    case 4:
-      return AppColors.cyanAccent;
-    default:
-      return AppColors.slateGrey;
-  }
-}
+/// Materiali, dal più fragile al più duro. Colori fissi (uguali in ogni tema), così il diamante
+/// sembra sempre un diamante: [chiaro, medio, scuro].
+const Map<String, List<Color>> kMaterials = <String, List<Color>>{
+  'Argilla': <Color>[Color(0xFFE3A87C), Color(0xFFB5651D), Color(0xFF6B3410)],
+  'Legno': <Color>[Color(0xFFC49A6C), Color(0xFF8D6E63), Color(0xFF4E342E)],
+  'Rame': <Color>[Color(0xFFF6B08A), Color(0xFFC8693E), Color(0xFF7A3519)],
+  'Bronzo': <Color>[Color(0xFFF2C98A), Color(0xFFCD7F32), Color(0xFF6E3F12)],
+  'Ferro': <Color>[Color(0xFFC9CED3), Color(0xFF7D858D), Color(0xFF3B4147)],
+  'Acciaio': <Color>[Color(0xFFEEF3F7), Color(0xFF9FB2C2), Color(0xFF4D6274)],
+  'Titanio': <Color>[Color(0xFFF1EEF7), Color(0xFFA9A2BE), Color(0xFF4F4866)],
+  'Zaffiro': <Color>[Color(0xFF8FB7FF), Color(0xFF2F6BFF), Color(0xFF0B2A8A)],
+  'Diamante': <Color>[Color(0xFFFFFFFF), Color(0xFFC9F6FF), Color(0xFF6FD3F7)],
+};
 
-String badgeLevelName(int level) =>
-    const <String>['Da sbloccare', 'Bronzo', 'Argento', 'Oro', 'Platino'][level.clamp(0, 4)];
+/// Materiali chiari: sopra ci va un'icona scura.
+bool materialIsLight(String material) =>
+    material == 'Acciaio' || material == 'Titanio' || material == 'Diamante';
+
+List<Color> materialColors(String material) =>
+    kMaterials[material] ?? <Color>[AppColors.slateGrey, AppColors.slateGrey, AppColors.eleganceDeepNavy];
+
+/// Livelli dei badge: dal materiale meno duro al più duro.
+const List<String> kBadgeLevelMaterials = <String>['', 'Bronzo', 'Acciaio', 'Zaffiro', 'Diamante'];
+
+/// Colore principale del livello (testi e bordi).
+Color badgeLevelColor(int level) =>
+    level <= 0 ? AppColors.slateGrey : materialColors(kBadgeLevelMaterials[level.clamp(1, 4)])[1];
+
+LinearGradient badgeLevelGradient(int level) => LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: level <= 0
+          ? <Color>[AppColors.slateGrey, AppColors.slateGrey]
+          : materialColors(kBadgeLevelMaterials[level.clamp(1, 4)]),
+    );
+
+/// Nell'app i materiali non si nominano: il livello si legge come ×1 … ×4 e dal colore.
+String badgeLevelName(int level) => level <= 0 ? 'Da sbloccare' : '×${level.clamp(1, 4)}';
 
 String badgeDescription(String code) {
   switch (code) {
@@ -173,7 +194,6 @@ class GameBadgeMedal extends StatelessWidget {
     final String code = badge['code']?.toString() ?? '';
     final int level = (badge['level'] as num? ?? 0).toInt();
     final Color color = badgeColor(code);
-    final Color ring = badgeLevelColor(level);
     final Color deep = AppColors.eleganceDeepNavy;
     Widget disc = Container(
       width: size,
@@ -181,7 +201,7 @@ class GameBadgeMedal extends StatelessWidget {
       padding: EdgeInsets.all(size * 0.065),
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: ring,
+        gradient: badgeLevelGradient(level),
         boxShadow: <BoxShadow>[
           BoxShadow(color: Colors.black.withValues(alpha: 0.35), blurRadius: size * 0.1, offset: Offset(0, size * 0.05)),
         ],
@@ -219,13 +239,15 @@ class GameBadgeMedal extends StatelessWidget {
                 child: Container(
                   padding: EdgeInsets.symmetric(horizontal: size * 0.09, vertical: size * 0.015),
                   decoration: BoxDecoration(
-                    color: ring,
+                    gradient: badgeLevelGradient(level),
                     borderRadius: BorderRadius.circular(999),
                     border: Border.all(color: AppColors.darkElegance, width: 2),
                   ),
                   child: Text('×$level',
                       style: TextStyle(
-                          color: AppColors.eleganceObsidian, fontSize: size * 0.19, fontWeight: FontWeight.w800)),
+                          color: level == 3 ? Colors.white : const Color(0xFF0B1530),
+                          fontSize: size * 0.19,
+                          fontWeight: FontWeight.w800)),
                 ),
               ),
           ]),
@@ -328,6 +350,241 @@ Future<void> showGameBadgeDetail(BuildContext context, Map<String, dynamic> badg
       ),
     ),
   );
+}
+
+// ---------------------------------------------------------------- classi (da Matricola a Dottore di ricerca)
+
+IconData classIcon(String code) {
+  switch (code) {
+    case 'primo_anno':
+      return Icons.menu_book_rounded;
+    case 'secondo_anno':
+      return Icons.auto_stories_rounded;
+    case 'laureando':
+      return Icons.history_edu_rounded;
+    case 'dottore':
+      return Icons.school_rounded;
+    case 'magistrale':
+      return Icons.local_library_rounded;
+    case 'dottore_magistrale':
+      return Icons.workspace_premium_rounded;
+    case 'dottorando':
+      return Icons.science_rounded;
+    case 'dottore_ricerca':
+      return Icons.emoji_objects_rounded;
+    default:
+      return Icons.backpack_rounded;
+  }
+}
+
+class _HexClipper extends CustomClipper<Path> {
+  const _HexClipper();
+
+  @override
+  Path getClip(Size size) {
+    final double w = size.width, h = size.height;
+    return Path()
+      ..moveTo(w * 0.5, 0)
+      ..lineTo(w * 0.94, h * 0.25)
+      ..lineTo(w * 0.94, h * 0.75)
+      ..lineTo(w * 0.5, h)
+      ..lineTo(w * 0.06, h * 0.75)
+      ..lineTo(w * 0.06, h * 0.25)
+      ..close();
+  }
+
+  @override
+  bool shouldReclip(covariant CustomClipper<Path> oldClipper) => false;
+}
+
+/// Stemma della classe: esagono nel materiale della classe (bordo e fondo sfumati) con il suo simbolo.
+class ClassEmblem extends StatelessWidget {
+  const ClassEmblem({super.key, required this.code, required this.material, this.size = 40, this.dimmed = false});
+
+  final String code;
+  final String material;
+  final double size;
+  final bool dimmed;
+
+  @override
+  Widget build(BuildContext context) {
+    final List<Color> c = materialColors(material);
+    final double inset = size * 0.08;
+    final Widget hex = SizedBox(
+      width: size,
+      height: size,
+      child: Stack(alignment: Alignment.center, children: <Widget>[
+        ClipPath(
+          clipper: const _HexClipper(),
+          child: Container(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                  begin: Alignment.topLeft, end: Alignment.bottomRight, colors: <Color>[c[2], c[1], c[0]]),
+            ),
+          ),
+        ),
+        Padding(
+          padding: EdgeInsets.all(inset),
+          child: ClipPath(
+            clipper: const _HexClipper(),
+            child: Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: c),
+              ),
+            ),
+          ),
+        ),
+        if (material == 'Diamante')
+          Positioned(
+            top: size * 0.14,
+            right: size * 0.2,
+            child: Icon(Icons.auto_awesome, size: size * 0.2, color: Colors.white.withValues(alpha: 0.9)),
+          ),
+        Icon(classIcon(code),
+            size: size * 0.46, color: materialIsLight(material) ? const Color(0xFF0B1530) : Colors.white),
+      ]),
+    );
+    return dimmed ? Opacity(opacity: 0.55, child: hex) : hex;
+  }
+}
+
+/// Etichetta della classe (profilo): stemma piccolo, nome e materiale. Tocca per la scala delle classi.
+class ClassPill extends StatelessWidget {
+  const ClassPill({super.key, required this.data});
+
+  final Map<String, dynamic> data;
+
+  @override
+  Widget build(BuildContext context) {
+    final String material = data['material']?.toString() ?? '';
+    final List<Color> c = materialColors(material);
+    return InkWell(
+      onTap: () => showClassLadder(context, (data['level'] as num? ?? 0).toInt()),
+      borderRadius: BorderRadius.circular(999),
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(4, 3, 12, 3),
+        decoration: BoxDecoration(
+          color: c[1].withValues(alpha: 0.16),
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(color: c[1].withValues(alpha: 0.5)),
+        ),
+        child: Row(mainAxisSize: MainAxisSize.min, children: <Widget>[
+          ClassEmblem(code: data['code']?.toString() ?? '', material: material, size: 24),
+          const SizedBox(width: 7),
+          Flexible(
+            child: Text('${data['name'] ?? ''}',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(color: c[0], fontSize: 12.5, fontWeight: FontWeight.w700)),
+          ),
+        ]),
+      ),
+    );
+  }
+}
+
+/// Requisito di una classe detto in modo concreto: «30 giorni di fila», «10 materie diverse»…
+/// Con [progress] aggiunge quanto hai già: «12/30 giorni di fila».
+String classRequirementText(Map<dynamic, dynamic> b, {bool progress = false}) {
+  final int need = (b['count'] as num? ?? 0).toInt();
+  final int have = (b['have_count'] as num? ?? 0).toInt();
+  final String n = progress && have < need ? '${have.clamp(0, need)}/$need' : '$need';
+  switch (b['code']) {
+    case 'streak':
+      return '$n giorni di fila';
+    case 'explorer':
+      return '$n materie diverse';
+    case 'perfect':
+      return '$n quiz perfetti';
+    case 'wins':
+      return '$n sfide vinte';
+    case 'correct':
+      return '$n risposte giuste';
+    default:
+      return '${b['name']} $n';
+  }
+}
+
+String formatPoints(num value) {
+  final String digits = value.round().abs().toString();
+  final StringBuffer out = StringBuffer(value < 0 ? '-' : '');
+  for (int i = 0; i < digits.length; i++) {
+    if (i > 0 && (digits.length - i) % 3 == 0) out.write('.');
+    out.write(digits[i]);
+  }
+  return out.toString();
+}
+
+/// Scala di tutte le classi, dalla più alta: punti, sfide vinte e badge richiesti; la tua evidenziata.
+Future<void> showClassLadder(BuildContext context, int current) async {
+  List<Map<String, dynamic>> classes = <Map<String, dynamic>>[];
+  try {
+    classes = await ApiService().getGameClasses();
+  } catch (_) {
+    return;
+  }
+  if (!context.mounted || classes.isEmpty) return;
+  await showDialog<void>(
+    context: context,
+    builder: (BuildContext dialogContext) => Dialog(
+      backgroundColor: AppColors.eleganceMidnight,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 520, maxHeight: 640),
+        child: ListView(padding: const EdgeInsets.all(16), shrinkWrap: true, children: <Widget>[
+          for (final Map<String, dynamic> c in classes.reversed) _LadderStep(data: c, current: current),
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('Chiudi')),
+          ),
+        ]),
+      ),
+    ),
+  );
+}
+
+class _LadderStep extends StatelessWidget {
+  const _LadderStep({required this.data, required this.current});
+
+  final Map<String, dynamic> data;
+  final int current;
+
+  @override
+  Widget build(BuildContext context) {
+    final int level = (data['level'] as num? ?? 0).toInt();
+    final bool mine = level == current;
+    final String material = data['material']?.toString() ?? '';
+    final List<String> needs = <String>[
+      if ((data['wins'] as num? ?? 0) > 0) '${data['wins']} sfide vinte',
+      for (final dynamic b in (data['badges'] as List? ?? const <dynamic>[]))
+        if (b is Map) classRequirementText(b),
+    ];
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: mine ? materialColors(material)[1].withValues(alpha: 0.12) : AppColors.brandNightBlue,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(
+            color: mine ? materialColors(material)[1].withValues(alpha: 0.6) : AppColors.skyBlue.withValues(alpha: 0.08)),
+      ),
+      child: Row(children: <Widget>[
+        ClassEmblem(code: data['code']?.toString() ?? '', material: material, size: 40, dimmed: level > current),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
+            Text(data['name']?.toString() ?? '',
+                style: TextStyle(color: AppColors.pureWhite, fontWeight: FontWeight.w700, fontSize: 14)),
+            if (needs.isNotEmpty)
+              Text(needs.join(' · '),
+                  style: TextStyle(color: AppColors.pureWhite.withValues(alpha: 0.55), fontSize: 11.5)),
+          ]),
+        ),
+        Text(formatPoints(data['points'] as num? ?? 0),
+            style: TextStyle(color: AppColors.pureWhite.withValues(alpha: 0.8), fontWeight: FontWeight.w800)),
+      ]),
+    );
+  }
 }
 
 /// Apre il quiz di una sfida con la schermata dei quiz che c'è già (timer e correzione alla consegna).

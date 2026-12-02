@@ -40,6 +40,7 @@ import 'package:fe/social/teacher/teacher_area_page.dart';
 
 
 import 'package:fe/widgets/studentlab_ui/studentlab_nav.dart';
+import 'package:fe/quiz/game/nav_class_emblem.dart';
 import 'package:fe/widgets/studentlab_ui/account_menu.dart';
 
 import 'package:fe/social/widgets/social_user_profile_page.dart';
@@ -82,6 +83,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
 
   bool _teacherAccess = false;
 
+  // ignore: unused_field
   int _unreadNotificationCount = 0;
 
   bool _navbarVisible = true;
@@ -1011,6 +1013,8 @@ super.dispose();
                     compact: compactAccount,
                     onPressed: _showUserMenu,
                   ),
+                  const SizedBox(width: 6),
+                  const NavClassEmblem(),
                 ],
               ] else ...[
                 SlGuestAccountButton(onPressed: _showGuestMenu, compact: compactAccount),
