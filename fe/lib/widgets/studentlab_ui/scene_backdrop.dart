@@ -8,48 +8,99 @@
 // Si adatta come preserveAspectRatio="xMidYMax slice": copre tutto lo schermo,
 // appoggiata in basso. Sul telefono si vede la parte centrale (l'Etna resta dietro
 // l'università e il mare non c'è), su tablet e PC la scena intera.
-// Opacità fissa, non modificabile: 30% nei temi chiari (fusione «moltiplica»: i testi scuri
-// restano scuri), 6% nei temi scuri. Non riceve tocchi, non si anima e viene ridisegnata
-// solo quando cambiano la dimensione della finestra o il tema.
+// Opacità: la decide l'amministratore (Admin → Sfondo dell'app), uguale per tutti; gli utenti
+// non possono cambiarla. Nei temi chiari si fonde con «moltiplica» (i testi scuri restano scuri).
+// Finché non arriva il valore dal server valgono 15% (chiari) e 3% (scuri).
+// Non riceve tocchi, non si anima e viene ridisegnata solo quando cambiano finestra, tema o opacità.
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../services/api_service.dart';
 import '../../theme/app_palette.dart';
 import '../../theme/nightTheme.dart';
 import '../../theme/studentlab_brand.dart';
 
-class StudentLabSceneBackdrop extends StatelessWidget {
-  const StudentLabSceneBackdrop({super.key});
+/// Opacità della scena (percentuali), letta da GET /app/scene una volta all'avvio.
+class StudentLabSceneSettings {
+  StudentLabSceneSettings._();
+
+  static const int defaultLight = 15;
+  static const int defaultDark = 3;
+
+  /// [chiari, scuri] in percentuale.
+  static final ValueNotifier<List<int>> opacity = ValueNotifier<List<int>>(<int>[defaultLight, defaultDark]);
+  static bool _loading = false;
+
+  static Future<void> load() async {
+    if (_loading) return;
+    _loading = true;
+    try {
+      final Map<String, dynamic> data = await ApiService().getSceneSettings();
+      apply(data);
+    } catch (_) {
+      _loading = false;   // riprova al prossimo avvio della scena
+    }
+  }
+
+  static void apply(Map<String, dynamic> data) {
+    int read(Object? v, int fallback) => (v is num ? v.round() : int.tryParse('$v') ?? fallback).clamp(0, 60).toInt();
+    opacity.value = <int>[read(data['light'], defaultLight), read(data['dark'], defaultDark)];
+  }
+}
+
+class StudentLabSceneBackdrop extends StatefulWidget {
+  const StudentLabSceneBackdrop({super.key, this.previewPercent});
+
+  /// Solo per l'anteprima nell'admin: opacità da usare al posto di quella salvata.
+  final int? previewPercent;
+
+  @override
+  State<StudentLabSceneBackdrop> createState() => _StudentLabSceneBackdropState();
+}
+
+class _StudentLabSceneBackdropState extends State<StudentLabSceneBackdrop> {
+  @override
+  void initState() {
+    super.initState();
+    if (widget.previewPercent == null) StudentLabSceneSettings.load();
+  }
 
   @override
   Widget build(BuildContext context) {
     final bool light = AppPalette.currentIsLight;
     return IgnorePointer(
-      child: RepaintBoundary(
-        child: CustomPaint(
-          size: Size.infinite,
-          painter: _ScenePainter(
-            light: light,
-            bg: AppColors.darkElegance,
-            lab: List<Color>.of(StudentLabBrand.labGradient),
-            glow: List<Color>.of(StudentLabBrand.glow),
-          ),
-        ),
+      child: ValueListenableBuilder<List<int>>(
+        valueListenable: StudentLabSceneSettings.opacity,
+        builder: (BuildContext context, List<int> saved, Widget? child) {
+          final int percent = widget.previewPercent ?? (light ? saved[0] : saved[1]);
+          if (percent <= 0) return const SizedBox.expand();
+          return RepaintBoundary(
+            child: CustomPaint(
+              size: Size.infinite,
+              painter: _ScenePainter(
+                light: light,
+                opacity: percent / 100,
+                bg: AppColors.darkElegance,
+                lab: List<Color>.of(StudentLabBrand.labGradient),
+                glow: List<Color>.of(StudentLabBrand.glow),
+              ),
+            ),
+          );
+        },
       ),
     );
   }
 }
 
-const double _lightOpacity = 0.30;
-const double _darkOpacity = 0.06;
 const Color _navy = Color(0xFF0B1124);
 const Color _white = Color(0xFFFFFFFF);
 
 class _ScenePainter extends CustomPainter {
-  _ScenePainter({required this.light, required this.bg, required this.lab, required this.glow});
+  _ScenePainter({required this.light, required this.opacity, required this.bg, required this.lab, required this.glow});
 
   final bool light;
+  final double opacity;
   final Color bg;
   final List<Color> lab;
   final List<Color> glow;
@@ -80,7 +131,7 @@ class _ScenePainter extends CustomPainter {
     canvas.saveLayer(
       Offset.zero & size,
       Paint()
-        ..color = Color.fromRGBO(0, 0, 0, light ? _lightOpacity : _darkOpacity)
+        ..color = Color.fromRGBO(0, 0, 0, opacity)
         ..blendMode = light ? BlendMode.multiply : BlendMode.srcOver,
     );
     canvas.translate(size.width / 2 - 800 * k, size.height - 900 * k);
@@ -401,7 +452,7 @@ class _ScenePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_ScenePainter old) =>
-      old.light != light || old.bg != bg || !_same(old.lab, lab) || !_same(old.glow, glow);
+      old.light != light || old.opacity != opacity || old.bg != bg || !_same(old.lab, lab) || !_same(old.glow, glow);
 
   static bool _same(List<Color> a, List<Color> b) {
     if (a.length != b.length) return false;

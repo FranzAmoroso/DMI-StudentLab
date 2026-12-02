@@ -17,6 +17,7 @@ import '../../theme/nightTheme.dart';
 
 import 'admin_hub_page.dart';
 import 'admin_app_updates_page.dart';
+import 'admin_scene_page.dart';
 import 'admin_engagement_page.dart';
 import '../../services/teacher_promotion_api_service.dart';
 
@@ -754,6 +755,12 @@ class _AdminPanelPageState extends State<AdminPanelPage> {
           title: 'Aggiornamenti dell’app',
           description: 'Versione più recente e minima, avvisi di aggiornamento e link per Android, computer e APK.',
           onTap: () => _openProtectedPage(const AdminAppUpdatesPage()),
+        ),
+        _AdminModuleCard(
+          icon: Icons.landscape_outlined,
+          title: 'Sfondo dell\u2019app',
+          description: 'Quanto si vede la scena (Etna, università, Liotru, mare) nei temi chiari e scuri.',
+          onTap: () => _openProtectedPage(const AdminScenePage()),
         ),
         _AdminModuleCard(
           icon: Icons.shield_outlined,

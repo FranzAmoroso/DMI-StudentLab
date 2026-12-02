@@ -2753,6 +2753,23 @@ class ApiService {
         await http.get(_apiUri('/game/medals/me/progress'), headers: _jsonHeaders), 'Medaglie non disponibili');
   }
 
+  /// Opacità della scena sullo sfondo (pubblica): {light, dark, max} in percentuale.
+  Future<Map<String, dynamic>> getSceneSettings() async {
+    return _decodeMapResponse(await http.get(_apiUri('/app/scene'), headers: _jsonHeaders), 'Sfondo non disponibile');
+  }
+
+  Future<Map<String, dynamic>> getAdminSceneSettings() async {
+    return _decodeMapResponse(
+        await http.get(_apiUri('/admin/scene'), headers: _jsonHeaders), 'Impostazioni non disponibili');
+  }
+
+  Future<Map<String, dynamic>> saveAdminSceneSettings({required int light, required int dark}) async {
+    return _decodeMapResponse(
+        await http.put(_apiUri('/admin/scene'),
+            headers: _jsonHeaders, body: jsonEncode(<String, int>{'light': light, 'dark': dark})),
+        'Non salvato');
+  }
+
   Future<Map<String, dynamic>> getAdminMedals() async {
     return _decodeMapResponse(
         await http.get(_apiUri('/game/admin/medals'), headers: _jsonHeaders), 'Medaglie non disponibili');

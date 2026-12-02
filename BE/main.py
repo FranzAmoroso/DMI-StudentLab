@@ -5043,6 +5043,8 @@ app.include_router(user_engagement_router)
 # Aggiornamenti dell'app (Admin Panel → Aggiornamenti dell'app).
 from routes.admin_app_config import router as admin_app_config_router  # noqa: E402
 app.include_router(admin_app_config_router)
+from routes.app_scene import router as app_scene_router  # noqa: E402
+app.include_router(app_scene_router)
 
 # Moduli «Contattaci» e «Segnala un contenuto» del sito: arrivano per email a StudentLab.
 from routes.site_contact import router as site_contact_router  # noqa: E402
