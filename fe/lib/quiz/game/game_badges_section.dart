@@ -1,6 +1,7 @@
 // Profilo: badge delle Esercitazioni e delle sfide (stile GitHub). Sul tuo profilo anche quelli da
-// sbloccare; sul profilo di un altro solo quelli ottenuti e il pulsante «Sfida».
-// Server: GET /game/badges/{user_id} (BE/routes/game_challenges.py).
+// sbloccare (versione precedente). Ora solo i badge ottenuti, in fila sotto l'intestazione, senza titolo né linee.
+// Tocca un badge per il dettaglio. Server: GET /game/badges/{user_id} (BE/routes/game_challenges.py).
+// Qui c'è anche il pulsante «Sfida» che sta accanto a «Contatta» sul profilo degli altri.
 import 'package:flutter/material.dart';
 
 import '../../services/api_service.dart';
@@ -9,24 +10,28 @@ import 'game_widgets.dart';
 import 'launch_challenge_page.dart';
 
 class GameBadgesSection extends StatefulWidget {
-  const GameBadgesSection({super.key, required this.userId, required this.userName, required this.isOwnProfile});
+  const GameBadgesSection({super.key, required this.userId});
 
   final int userId;
-  final String userName;
-  final bool isOwnProfile;
 
   @override
   State<GameBadgesSection> createState() => _GameBadgesSectionState();
 }
 
 class _GameBadgesSectionState extends State<GameBadgesSection> {
-  List<Map<String, dynamic>>? _badges;
+  List<Map<String, dynamic>> _badges = <Map<String, dynamic>>[];
 
   @override
   void initState() {
     super.initState();
     ApiService().getGameBadges(widget.userId).then((List<Map<String, dynamic>> rows) {
-      if (mounted) setState(() => _badges = rows);
+      final List<Map<String, dynamic>> earned =
+          rows.where((Map<String, dynamic> b) => (b['level'] as num? ?? 0) > 0).toList()
+            ..sort((Map<String, dynamic> a, Map<String, dynamic> b) {
+              final int byLevel = (b['level'] as num).compareTo(a['level'] as num);
+              return byLevel != 0 ? byLevel : (b['count'] as num? ?? 0).compareTo(a['count'] as num? ?? 0);
+            });
+      if (mounted) setState(() => _badges = earned);
     }).catchError((Object _) {
       // Senza badge il profilo funziona lo stesso.
     });
@@ -34,48 +39,36 @@ class _GameBadgesSectionState extends State<GameBadgesSection> {
 
   @override
   Widget build(BuildContext context) {
-    final List<Map<String, dynamic>>? all = _badges;
-    if (all == null) return const SizedBox.shrink();
-    final List<Map<String, dynamic>> shown = widget.isOwnProfile
-        ? all
-        : all.where((Map<String, dynamic> b) => (b['level'] as num? ?? 0) > 0).toList();
-    if (shown.isEmpty && widget.isOwnProfile) return const SizedBox.shrink();
+    if (_badges.isEmpty) return const SizedBox.shrink();
     return Padding(
-      padding: const EdgeInsets.only(bottom: 16),
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.all(17),
-        decoration: BoxDecoration(
-          color: AppColors.eleganceMidnight,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: AppColors.skyBlue.withValues(alpha: 0.10)),
-        ),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
-          Row(children: <Widget>[
-            Icon(Icons.military_tech_outlined, color: AppColors.skyBlue, size: 19),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text('Badge',
-                  style: TextStyle(color: AppColors.pureWhite, fontSize: 14, fontWeight: FontWeight.w600)),
-            ),
-            if (!widget.isOwnProfile)
-              TextButton.icon(
-                onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
-                  builder: (_) => LaunchChallengePage(opponentId: widget.userId, opponentName: widget.userName),
-                )),
-                icon: const Icon(Icons.sports_kabaddi_outlined, size: 15),
-                label: const Text('Sfida'),
-                style: TextButton.styleFrom(
-                  foregroundColor: AppColors.materialSky,
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                ),
-              ),
-          ]),
-          if (shown.isNotEmpty) ...<Widget>[
-            const SizedBox(height: 14),
-            GameBadgeGrid(badges: shown, compact: true),
-          ],
-        ]),
+      padding: const EdgeInsets.only(top: 16),
+      child: Wrap(spacing: 8, runSpacing: 8, children: <Widget>[
+        for (final Map<String, dynamic> badge in _badges) GameBadgeMedal(badge: badge, size: 52),
+      ]),
+    );
+  }
+}
+
+/// «Sfida» accanto a «Contatta»: stessa forma, contorno invece del pieno.
+class ChallengeUserButton extends StatelessWidget {
+  const ChallengeUserButton({super.key, required this.userId, required this.userName});
+
+  final int userId;
+  final String userName;
+
+  @override
+  Widget build(BuildContext context) {
+    return OutlinedButton.icon(
+      onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
+        builder: (_) => LaunchChallengePage(opponentId: userId, opponentName: userName),
+      )),
+      icon: const Icon(Icons.sports_kabaddi_outlined),
+      label: const Text('Sfida'),
+      style: OutlinedButton.styleFrom(
+        foregroundColor: AppColors.pureWhite,
+        side: BorderSide(color: AppColors.socialBlue),
+        padding: const EdgeInsets.symmetric(vertical: 13),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13)),
       ),
     );
   }

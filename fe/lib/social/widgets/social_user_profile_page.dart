@@ -180,6 +180,8 @@ class _SocialUserProfilePageState extends State<SocialUserProfilePage> {
 
                     children: [
                       _buildProfileHeader(),
+                      if (_isAuthenticated)
+                        GameBadgesSection(key: ValueKey<int>(_user.id), userId: _user.id),
                       if (_isOwnProfile && _user.role == 'student') ...[
                         const SizedBox(height: 16),
                         _buildStudentVerificationActions(),
@@ -187,7 +189,14 @@ class _SocialUserProfilePageState extends State<SocialUserProfilePage> {
 
                       const SizedBox(height: 16),
 
-                      if (!_isOwnProfile) _buildActions(),
+                      if (!_isOwnProfile)
+                        _isAuthenticated
+                            ? Row(children: [
+                                Expanded(child: _buildActions()),
+                                const SizedBox(width: 10),
+                                Expanded(child: ChallengeUserButton(userId: _user.id, userName: _user.name)),
+                              ])
+                            : _buildActions(),
 
                       if (!_isOwnProfile) const SizedBox(height: 18),
 
@@ -195,13 +204,6 @@ class _SocialUserProfilePageState extends State<SocialUserProfilePage> {
 
                       const SizedBox(height: 16),
 
-                      if (_isAuthenticated)
-                        GameBadgesSection(
-                          key: ValueKey<int>(_user.id),
-                          userId: _user.id,
-                          userName: _user.name,
-                          isOwnProfile: _isOwnProfile,
-                        ),
 
                       _buildAcademicTitles(),
 

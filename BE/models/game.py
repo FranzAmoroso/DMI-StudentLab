@@ -75,6 +75,7 @@ class GameBadge(Base):
     partner_user_id = Column(Integer, ForeignKey('users.id', ondelete='CASCADE'))
     count = Column(Integer, nullable=False, default=0)
     level = Column(Integer, nullable=False, default=0)
+    level_dates = Column(JSON)                                  # data ISO di ogni livello sbloccato
     first_at = Column(DateTime(timezone=True), nullable=False, default=utc_now)
     updated_at = Column(DateTime(timezone=True), nullable=False, default=utc_now)
 

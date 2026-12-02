@@ -1227,9 +1227,9 @@ class _SubjectSelectionState extends State<SubjectSelection> {
                       ),
                     if (_isAuthenticated)
                       _HubCard(
-                        icon: Icons.military_tech_outlined,
-                        title: 'Badge e classifica',
-                        description: 'I tuoi badge e la classifica del corso.',
+                        icon: Icons.leaderboard_outlined,
+                        title: 'Classifica',
+                        description: 'Generale, del dipartimento e del corso.',
                         onTap: _openBadges,
                       ),
                   ],

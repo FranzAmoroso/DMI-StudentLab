@@ -12,7 +12,7 @@ from core.security import get_current_user
 from models.game import GameChallenge, GamePlayerSettings
 from models.user import User
 from services import game_challenges as gc
-from services.game_scoring import CHALLENGES_ENABLED, badges_for, penalty_for
+from services.game_scoring import CHALLENGES_ENABLED, badges_for, penalty_for, sync_streak_badge
 from services.user_block import is_block_relationship_present
 
 router = APIRouter(prefix='/game', tags=['game-challenges'])
@@ -172,6 +172,8 @@ def badges(user_id: int, db: Session = Depends(get_db), user: User = Depends(get
         target = db.query(User).filter(User.id == user_id, User.is_active.is_(True)).first()
         if target is None or (user_id != user.id and is_block_relationship_present(db, user.id, user_id)):
             raise HTTPException(404, 'Profilo non disponibile.')
+        sync_streak_badge(db, user_id)
+        db.commit()
         items = badges_for(db, user_id)
         partner_ids = [b['partner_user_id'] for b in items if b.get('partner_user_id')]
         names = {u.id: gc._name(u) for u in db.query(User).filter(User.id.in_(partner_ids)).all()} if partner_ids else {}

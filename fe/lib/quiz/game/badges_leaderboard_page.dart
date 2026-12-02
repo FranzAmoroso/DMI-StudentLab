@@ -1,10 +1,8 @@
 // Badge e classifica: i tuoi 9 badge e la classifica generale, del dipartimento o del corso.
-// Su PC e tablet larghi badge e classifica stanno affiancati.
-// Server: GET /game/badges/{id}, GET /game/leaderboard?scope=all|department|course.
+// Ora solo la classifica, con il tuo punteggio: i badge si vedono nel profilo. Server: GET /game/leaderboard?scope=all|department|course.
 import 'package:flutter/material.dart';
 
 import '../../services/api_service.dart';
-import '../../services/auth_session.dart';
 import '../../social/news/widgets/private_news_widgets.dart' show PrivateNewsStateView, initialsFrom;
 import '../../theme/nightTheme.dart';
 import 'game_score_card.dart';
@@ -19,7 +17,6 @@ class BadgesLeaderboardPage extends StatefulWidget {
 
 class _BadgesLeaderboardPageState extends State<BadgesLeaderboardPage> {
   final ApiService _api = ApiService();
-  List<Map<String, dynamic>>? _badges;
   List<Map<String, dynamic>>? _board;
   String _scope = 'all';
   String? _error;
@@ -27,19 +24,7 @@ class _BadgesLeaderboardPageState extends State<BadgesLeaderboardPage> {
   @override
   void initState() {
     super.initState();
-    _loadBadges();
     _loadBoard();
-  }
-
-  Future<void> _loadBadges() async {
-    final int? me = AuthSession.instance.currentUserId;
-    if (me == null) return;
-    try {
-      final List<Map<String, dynamic>> rows = await _api.getGameBadges(me);
-      if (mounted) setState(() => _badges = rows);
-    } catch (error) {
-      if (mounted) setState(() => _badges = <Map<String, dynamic>>[]);
-    }
   }
 
   Future<void> _loadBoard() async {
@@ -63,43 +48,20 @@ class _BadgesLeaderboardPageState extends State<BadgesLeaderboardPage> {
         backgroundColor: AppColors.brandNightBlue,
         foregroundColor: AppColors.pureWhite,
         elevation: 0,
-        title: const Text('Badge e classifica'),
+        title: const Text('Classifica'),
         actions: <Widget>[
           IconButton(
             tooltip: 'Aggiorna',
-            onPressed: () {
-              _loadBadges();
-              _loadBoard();
-            },
+            onPressed: _loadBoard,
             icon: const Icon(Icons.refresh_rounded),
           ),
         ],
       ),
       body: SafeArea(
-        child: gameBody(LayoutBuilder(builder: (BuildContext context, BoxConstraints box) {
-          final bool wide = box.maxWidth >= 820;
-          final Widget badges = _section('Badge', Icons.military_tech_outlined, _badgesBody());
-          final Widget board = _section('Classifica', Icons.leaderboard_outlined, _boardBody());
-          if (wide) {
-            return SingleChildScrollView(
-              padding: const EdgeInsets.all(16),
-              child: Column(children: <Widget>[
-                const GameScoreCard(),
-                Row(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
-                  Expanded(child: badges),
-                  const SizedBox(width: 16),
-                  Expanded(child: board),
-                ]),
-              ]),
-            );
-          }
-          return ListView(padding: const EdgeInsets.all(16), children: <Widget>[
-            const GameScoreCard(),
-            badges,
-            const SizedBox(height: 16),
-            board,
-          ]);
-        }), maxWidth: 1100),
+        child: gameBody(ListView(padding: const EdgeInsets.all(16), children: <Widget>[
+          const GameScoreCard(),
+          _section('Classifica', Icons.leaderboard_outlined, _boardBody()),
+        ]), maxWidth: 760),
       ),
     );
   }
@@ -123,14 +85,6 @@ class _BadgesLeaderboardPageState extends State<BadgesLeaderboardPage> {
         child,
       ]),
     );
-  }
-
-  Widget _badgesBody() {
-    final List<Map<String, dynamic>>? badges = _badges;
-    if (badges == null) {
-      return const Padding(padding: EdgeInsets.all(20), child: Center(child: CircularProgressIndicator()));
-    }
-    return GameBadgeGrid(badges: badges);
   }
 
   Widget _boardBody() {

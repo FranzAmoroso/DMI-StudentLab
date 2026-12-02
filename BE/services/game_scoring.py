@@ -196,6 +196,15 @@ def award_practice(db, attempt: QuizAttempt) -> dict | None:
     return score_data(row)
 
 
+def _record_levels(badge: GameBadge, new_level: int) -> None:
+    """Segna la data di ogni livello appena sbloccato (per il dettaglio del badge)."""
+    dates = list(badge.level_dates or [])
+    now = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    while len(dates) < new_level:
+        dates.append(now)
+    badge.level_dates = dates
+
+
 def bump_badge(db, user_id: int, code: str, amount: int = 1, partner_id: int | None = None) -> None:
     if amount <= 0 or code not in BADGES:
         return
@@ -207,7 +216,10 @@ def bump_badge(db, user_id: int, code: str, amount: int = 1, partner_id: int | N
         badge = GameBadge(user_id=user_id, code=code, partner_user_id=partner_id, count=0, level=0)
         db.add(badge)
     badge.count = (badge.count or 0) + amount
-    badge.level = level_for(badge.count, levels)
+    new_level = level_for(badge.count, levels)
+    if new_level > (badge.level or 0):
+        _record_levels(badge, new_level)
+    badge.level = new_level
     badge.updated_at = func.now()
 
 
@@ -222,7 +234,10 @@ def set_badge(db, user_id: int, code: str, count: int) -> None:
         db.add(badge)
     if count > (badge.count or 0):
         badge.count = count
-        badge.level = level_for(count, BADGES[code][1])
+        new_level = level_for(count, BADGES[code][1])
+        if new_level > (badge.level or 0):
+            _record_levels(badge, new_level)
+        badge.level = max(new_level, badge.level or 0)
         badge.updated_at = func.now()
 
 
@@ -247,8 +262,16 @@ def after_quiz_badges(db, attempt: QuizAttempt, scored: int, weight: float, spee
     set_badge(db, user_id, 'explorer', int(subjects))
 
 
+def sync_streak_badge(db, user_id: int) -> None:
+    """Costanza: salva il record di giorni di fila, così ogni livello ha la sua data."""
+    engagement = db.get(UserEngagement, user_id)
+    if engagement is not None:
+        set_badge(db, user_id, 'streak', max(engagement.longest_streak or 0, engagement.current_streak or 0))
+
+
 def badges_for(db, user_id: int) -> list[dict]:
-    """Tutti e 9 i badge con livello (0 = da sbloccare) e prossima soglia. Amicizia = amico più sfidato."""
+    """Tutti e 9 i badge con livello (0 = da sbloccare), prossima soglia e date dei livelli.
+    Amicizia = amico più sfidato."""
     rows = db.query(GameBadge).filter(GameBadge.user_id == user_id).all()
     by_code: dict[str, GameBadge] = {}
     for row in rows:
@@ -262,8 +285,10 @@ def badges_for(db, user_id: int) -> list[dict]:
         row = by_code.get(code)
         count = streak if code == 'streak' else (row.count if row else 0) or 0
         level = level_for(count, levels)
-        result.append({'code': code, 'name': name, 'level': level, 'count': count,
+        dates = [str(d) for d in (row.level_dates or [])][:level] if row is not None else []
+        result.append({'code': code, 'name': name, 'level': level, 'count': count, 'levels': list(levels),
                        'next': levels[level] if level < len(levels) else None,
+                       'level_dates': dates, 'last_unlocked_at': dates[-1] if dates else None,
                        'partner_user_id': row.partner_user_id if row and code == 'friendship' else None})
     return result
 
