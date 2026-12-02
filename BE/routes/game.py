@@ -25,6 +25,8 @@ log = logging.getLogger(__name__)
 @router.get('/me')
 def me(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     try:
+        from services.game_pending import process_pending
+        process_pending(db, user.id)
         from services.game_classes import check_class_up
         check_class_up(db, user.id)
         db.commit()
@@ -61,6 +63,8 @@ def leaderboard(limit: int = Query(default=50, ge=1, le=100), scope: str = Query
     # Si vede solo la classifica della propria classe (Matricola con le Matricole, Dottore con i Dottori…).
     from models.game import GamePlayerSettings
     from services.game_classes import check_class_up
+    from services.game_pending import process_pending
+    process_pending(db, user.id)
     mine = check_class_up(db, user.id)
     db.commit()
     if mine == 0:

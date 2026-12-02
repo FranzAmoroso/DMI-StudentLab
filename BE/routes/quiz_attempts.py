@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException, Query
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from core.database import get_db
@@ -107,24 +108,89 @@ def api_complete_quiz_attempt(
     db: Session = Depends(get_db),
 ):
     try:
+        _use_locked_answers(db, current_user, attempt_id, data)
         attempt = complete_quiz_attempt(db, current_user, attempt_id, data)
     except (ValueError, PermissionError) as exc:
         _raise(exc)
     except Exception:
         _raise_internal(db, "Non è stato possibile completare il quiz.")
-    # Punteggio: se non riesce, il quiz resta consegnato (dettaglio nei log).
+    # Sfide: lo stato della sfida e l'avviso all'avversario non possono aspettare.
     try:
         from services.game_challenges import challenge_for_attempt, on_attempt_completed
-        from services.game_scoring import award_practice
         if challenge_for_attempt(db, attempt.id) is not None:
             attempt.points = on_attempt_completed(db, attempt)
-        else:
-            attempt.points = award_practice(db, attempt)
     except Exception:
         db.rollback()
         import logging
-        logging.getLogger(__name__).exception("Punteggio non assegnato al quiz %s", attempt_id)
+        logging.getLogger(__name__).exception("Sfida non aggiornata per il quiz %s", attempt_id)
+    # Punti, badge, medaglie e classe dei quiz normali si calcolano dopo (services/game_pending.py),
+    # così la consegna risponde subito con la correzione.
     return attempt
+
+
+def _use_locked_answers(db: Session, user: User, attempt_id: int, data: QuizAttemptSubmit) -> None:
+    """Nei «Quiz» la risposta vale quella data la prima volta (bloccata sul server), non quella rimandata."""
+    from models.quiz_attempt import QuizAttempt
+    from schemas.quiz_attempt import QuizAnswerSubmit
+    from services.answer_guard import OLD_APPS_ALLOWED, attempt_locks
+    attempt = db.get(QuizAttempt, attempt_id)
+    if attempt is None or attempt.user_id != user.id or attempt.execution_mode != "practice":
+        return
+    locks = attempt_locks(db, attempt_id)
+    if not locks and OLD_APPS_ALLOWED:      # app vecchia: non blocca le risposte
+        return
+    sent = {str(a.question_id): a for a in data.answers}
+    answers = []
+    for qid in [str(q) for q in (attempt.question_ids or [])]:
+        lock = locks.get(qid)
+        payload = sent[qid].answer_payload if qid in sent else None     # esercizi (ordine, codice…): come prima
+        answers.append(QuizAnswerSubmit(question_id=qid,
+                                        selected_option_id=lock.selected_option_id if lock else None,
+                                        response_time_seconds=(lock.response_time_seconds if lock else
+                                                               sent[qid].response_time_seconds if qid in sent
+                                                               else None),
+                                        answer_payload=payload))
+    data.answers = answers
+
+
+class _AnswerIn(BaseModel):
+    question_id: str = Field(min_length=1, max_length=100)
+    selected_option_id: str = Field(min_length=1, max_length=100)
+    response_time_seconds: int | None = Field(default=None, ge=0)
+
+
+@router.post("/{attempt_id}/answer")
+def api_answer_question(
+    attempt_id: int,
+    data: _AnswerIn,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """«Quiz»: verifica una risposta del tentativo. Vale la prima: le volte dopo torna sempre quella."""
+    from models.quiz_attempt import QuizAttempt
+    from services.answer_guard import lock_answer
+    from services.quiz_service import validate_answer
+    attempt = db.get(QuizAttempt, attempt_id)
+    if attempt is None or attempt.user_id != current_user.id or attempt.is_deleted:
+        raise HTTPException(status_code=404, detail="Tentativo non trovato.")
+    if attempt.status != "in_progress":
+        raise HTTPException(status_code=409, detail="Il quiz è già stato consegnato.")
+    if attempt.execution_mode != "practice":
+        raise HTTPException(status_code=403, detail="In questa modalità le risposte si vedono alla consegna.")
+    if data.question_id not in {str(q) for q in (attempt.question_ids or [])}:
+        raise HTTPException(status_code=404, detail="La domanda non fa parte del quiz.")
+    def check(choice: str):
+        return validate_answer(id_question=data.question_id, id_choice=choice, department=attempt.department,
+                               course=attempt.course, subject=attempt.subject)
+
+    result = check(data.selected_option_id)
+    if result is None:
+        raise HTTPException(status_code=404, detail="Domanda o risposta non valida.")
+    choice = lock_answer(db, f"a:{attempt_id}", data.question_id, data.selected_option_id,
+                         data.response_time_seconds) or data.selected_option_id
+    if choice != data.selected_option_id:
+        result = check(choice) or result
+    return {**result, "selected_option_id": choice}
 
 
 @router.get("/me", response_model=QuizAttemptHistoryResponse)

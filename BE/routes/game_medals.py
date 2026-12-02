@@ -48,6 +48,8 @@ def user_medals(user_id: int, db: Session = Depends(get_db), user: User = Depend
         if target is None or (user_id != user.id and is_block_relationship_present(db, user.id, user_id)):
             raise HTTPException(404, 'Profilo non disponibile.')
         if user_id == user.id:
+            from services.game_pending import process_pending
+            process_pending(db, user_id)
             if gm.check_medals(db, user_id):
                 db.commit()
         from services.game_classes import check_class_up, class_info

@@ -15,6 +15,7 @@ from fastapi import (
     Depends,
     FastAPI,
     HTTPException,
+    Request,
 )
 
 from fastapi.middleware.cors import (
@@ -738,21 +739,29 @@ async def root():
 )
 def api_shuffle_filter(
     request: QuizFilterRequest,
+    current_user: User | None = Depends(get_optional_current_user),
 ):
+    # Domande scelte una per una (Ripasso) solo per chi ha l'accesso: un ospite riceve domande a caso.
+    question_ids = request.question_ids if current_user is not None else None
     selected_arguments = (
         []
-        if request.all_arguments or request.question_ids
+        if request.all_arguments or question_ids
         else request.arguments
     )
 
-    return shuffle_filter(
+    questions = shuffle_filter(
         department=request.department,
         course=request.course,
         subject=request.subject,
         selected_arguments=selected_arguments,
         number_of_questions=request.number_of_questions,
-        question_ids=request.question_ids,
+        question_ids=question_ids,
     )
+    # Mai le soluzioni all'app prima di rispondere: arrivano da /validate_answer, una volta per domanda.
+    from services.answer_guard import issue_session, public_question
+    token = issue_session([str(q.get("id_question")) for q in questions if isinstance(q, dict)],
+                          request.department, request.course, request.subject)
+    return [{**public_question(q), "quiz_session": token} for q in questions if isinstance(q, dict)]
 
 
 @app.post(
@@ -760,20 +769,49 @@ def api_shuffle_filter(
 )
 def api_validate_answer(
     request: AnswerRequest,
+    http_request: Request,
+    current_user: User | None = Depends(get_optional_current_user),
+    db: Session = Depends(get_db),
 ):
-    result = validate_answer(
-        id_question=request.id_question,
-        id_choice=request.id_choice,
-        department=request.department,
-        course=request.course,
-        subject=request.subject,
-    )
+    # Ogni domanda si verifica una volta sola: vale la prima risposta (services/answer_guard.py).
+    from services import answer_guard as guard
+
+    def check(choice: str):
+        return validate_answer(
+            id_question=request.id_question,
+            id_choice=choice,
+            department=request.department,
+            course=request.course,
+            subject=request.subject,
+        )
+
+    try:
+        if current_user is not None:
+            attempt = guard.find_practice_attempt(db, current_user, request.department, request.course,
+                                                  request.subject, request.id_question)
+            if attempt is None:
+                raise PermissionError("Avvia il quiz dall'app per verificare le risposte.")
+            scope = f"a:{attempt.id}"
+        else:
+            scope = guard.guest_scope(db, request.quiz_session, request.department, request.course,
+                                      request.subject, request.id_question,
+                                      http_request.client.host if http_request.client else "")
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc))
+
+    result = check(request.id_choice)
 
     if result is None:
         raise HTTPException(
             status_code=404,
             detail="Domanda o risposta non valida.",
         )
+
+    if scope is not None:
+        locked = guard.lock_answer(db, scope, request.id_question, request.id_choice,
+                                   request.response_time_seconds)
+        if locked and locked != request.id_choice:
+            result = check(locked) or result
 
     return result
 

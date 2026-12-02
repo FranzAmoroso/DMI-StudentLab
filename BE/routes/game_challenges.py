@@ -72,6 +72,8 @@ def _one(db: Session, row: GameChallenge, user: User) -> dict:
 def my_challenges(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     _enabled()
     with _guard(db, 'elenco'):
+        from services.game_pending import process_pending
+        process_pending(db, user.id)
         gc.process_due(db)
         items = gc.list_challenges(db, user)
         return {'challenges': items, 'to_play': sum(1 for i in items if i['to_play'] and i['status'] == 'pending')}

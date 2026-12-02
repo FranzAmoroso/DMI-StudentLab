@@ -262,8 +262,22 @@ class _QuizPageState extends State<QuizPage> {
         .inSeconds;
 
     try {
-      final FreeQuizAnswerValidation validation = await _freeQuizApiService
-          .validateAnswer(
+      final int? lockAttemptId = _freeAttemptId;
+      FreeQuizAnswerValidation? lockedValidation;
+      if (lockAttemptId != null) {
+        try {
+          lockedValidation = await _attemptApiService.answerQuestion(
+            attemptId: lockAttemptId,
+            questionId: idQuestion,
+            optionId: idChoice,
+            responseSeconds: responseSeconds,
+          );
+        } catch (_) {
+          lockedValidation = null;
+        }
+      }
+      final FreeQuizAnswerValidation validation = lockedValidation ??
+          await _freeQuizApiService.validateAnswer(
             questionId: idQuestion,
             optionId: idChoice,
             department: widget.department,
@@ -354,49 +368,18 @@ class _QuizPageState extends State<QuizPage> {
 
     final int? attemptId = _freeAttemptId;
 
+    // Risultati subito: le risposte sono già salvate sul server, la consegna parte in sottofondo.
     if (attemptId != null) {
-      setState(() {
-        _completing = true;
-      });
-
-      try {
-        final Map<String, dynamic> completed = await _attemptApiService
-            .completeAttempt(
-              attemptId: attemptId,
-              answers: _freeServerAnswers,
-              elapsedSeconds: DateTime.now()
-                  .difference(_quizStartedAt)
-                  .inSeconds,
-              completionReason: 'completed',
-              interruptionCount: 0,
-            );
-
-        if (!mounted) return;
-
-        final List<QuizQuestionResult> serverResults =
-            _resultsFromCompletedAttempt(completed);
-
-        if (serverResults.isNotEmpty) {
-          results = serverResults;
-        }
-      } catch (_) {
-        if (!mounted) return;
-
-        setState(() {
-          _completing = false;
-          isLocked = false;
-        });
-
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Impossibile salvare il tentativo. Riprova.'),
-          ),
-        );
-        return;
-      }
+      unawaited(
+        _completeFreeInBackground(
+          service: _attemptApiService,
+          studyPlanSync: _studyPlanSync,
+          attemptId: attemptId,
+          answers: List<Map<String, dynamic>>.of(_freeServerAnswers),
+          elapsedSeconds: DateTime.now().difference(_quizStartedAt).inSeconds,
+        ),
+      );
     }
-
-    await _refreshStudyPlanAfterQuiz();
 
     if (!mounted) return;
     _showQuizResult();
@@ -472,7 +455,7 @@ class _QuizPageState extends State<QuizPage> {
 
       results = _resultsFromCompletedAttempt(completed);
 
-      await _refreshStudyPlanAfterQuiz();
+      unawaited(_refreshStudyPlanAfterQuiz());
 
       if (!mounted) return;
       _showQuizResult();
@@ -1175,4 +1158,31 @@ class _QuizOptionView {
   final String text;
 
   const _QuizOptionView({required this.id, required this.text});
+}
+
+/// Consegna del «Quiz» dopo aver mostrato i risultati: riprova da sola se la rete non risponde.
+Future<void> _completeFreeInBackground({
+  required QuizAttemptApiService service,
+  required StudyPlanSyncService studyPlanSync,
+  required int attemptId,
+  required List<Map<String, dynamic>> answers,
+  required int elapsedSeconds,
+}) async {
+  const List<int> waits = <int>[0, 3, 10, 30];
+  for (final int wait in waits) {
+    if (wait > 0) await Future<void>.delayed(Duration(seconds: wait));
+    try {
+      await service.completeAttempt(
+        attemptId: attemptId,
+        answers: answers,
+        elapsedSeconds: elapsedSeconds,
+        completionReason: 'completed',
+        interruptionCount: 0,
+      );
+      break;
+    } catch (_) {}
+  }
+  try {
+    await studyPlanSync.refreshAfterQuizCompletion();
+  } catch (_) {}
 }
