@@ -249,6 +249,7 @@ from services.auth import (
     get_email_verification_expires_in,
     hash_password,
     resend_email_verification,
+    verify_password,
     verify_user_email,
 )
 
@@ -3327,6 +3328,49 @@ async def api_remove_group_material(
     }
 
 
+def _registration_code_response(db: Session, user) -> RegistrationResponse:
+    """Manda il codice di verifica dell'email e risponde con l'id della registrazione."""
+    try:
+        expires_in = (
+            begin_email_verification(
+                db,
+                user=user,
+                secret_key=(
+                    settings.secret_key
+                ),
+            )
+        )
+
+    except ValueError as exception:
+        raise HTTPException(
+            status_code=400,
+            detail=str(
+                exception,
+            ),
+        )
+
+    except RuntimeError:
+        raise HTTPException(
+            status_code=503,
+            detail="Non è stato possibile inviare il codice di verifica. Riprova.",
+        )
+
+    if not user.email_verification_id:
+        raise HTTPException(
+            status_code=500,
+            detail="Impossibile completare la verifica dell'email.",
+        )
+
+    return RegistrationResponse(
+        registration_id=(
+            user.email_verification_id
+        ),
+        email=user.email,
+        email_verification_required=True,
+        expires_in=expires_in,
+    )
+
+
 @app.post(
     "/register",
     response_model=RegistrationResponse,
@@ -3378,6 +3422,24 @@ def api_register(
     )
 
     if existing_user is not None:
+        if (
+            existing_user.email_verified_at is None
+            and existing_user.is_active
+            and verify_password(request.password, existing_user.password_hash)
+        ):
+            # Registrazione rimasta a metà: il primo invio è arrivato al server ma la risposta no (server lento o
+            # appena acceso, connessione caduta). Stessa email e stessa password: si riprende con un codice nuovo.
+            # Con una password diversa non si tocca niente, così nessuno può cambiare la password di un account
+            # in attesa di verifica che non è suo.
+            return _registration_code_response(db, existing_user)
+        if existing_user.email_verified_at is None:
+            raise HTTPException(
+                status_code=409,
+                detail=(
+                    "Hai già iniziato la registrazione con questa email: accedi con la password che avevi scelto "
+                    "per completare la verifica, oppure usa «Password dimenticata?»."
+                ),
+            )
         raise HTTPException(
             status_code=409,
             detail="Email già registrata.",
@@ -3646,45 +3708,7 @@ def api_register(
         db.rollback()
         raise
 
-    try:
-        expires_in = (
-            begin_email_verification(
-                db,
-                user=user,
-                secret_key=(
-                    settings.secret_key
-                ),
-            )
-        )
-
-    except ValueError as exception:
-        raise HTTPException(
-            status_code=400,
-            detail=str(
-                exception,
-            ),
-        )
-
-    except RuntimeError:
-        raise HTTPException(
-            status_code=503,
-            detail="Non è stato possibile inviare il codice di verifica. Riprova.",
-        )
-
-    if not user.email_verification_id:
-        raise HTTPException(
-            status_code=500,
-            detail="Impossibile completare la verifica dell'email.",
-        )
-
-    return RegistrationResponse(
-        registration_id=(
-            user.email_verification_id
-        ),
-        email=user.email,
-        email_verification_required=True,
-        expires_in=expires_in,
-    )
+    return _registration_code_response(db, user)
 
 
 @app.post(
