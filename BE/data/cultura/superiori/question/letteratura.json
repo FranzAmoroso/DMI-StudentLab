@@ -33,7 +33,9 @@
    }
   ],
   "id_correct": "d",
-  "formal_explanation": "Il Cantico delle creature risale a circa il 1224."
+  "formal_explanation": "Il Cantico delle creature (o di Frate Sole), composto da Francesco d'Assisi verso il 1224–1226 in volgare umbro, è considerato il più antico testo poetico della letteratura italiana di autore noto.",
+  "informal_explanation": "Francesco loda Dio per il sole, la luna, l'acqua e il fuoco, in una lingua che la gente capiva: il volgare, non il latino.",
+  "question_response_explanation": "La risposta corretta è «Il Cantico delle creature». Il Cantico delle creature risale a circa il 1224. «Il Decameron» è sbagliata: il Decameron è di Boccaccio, più di un secolo dopo. «La Vita nova» è sbagliata: la Vita nova è di Dante, fine Duecento. «Il Canzoniere» è sbagliata: il Canzoniere è di Petrarca, nel Trecento."
  },
  {
   "id_question": "402",
@@ -69,7 +71,9 @@
    }
   ],
   "id_correct": "b",
-  "formal_explanation": "Giacomo da Lentini, alla corte di Federico II."
+  "formal_explanation": "Giacomo da Lentini, notaio alla corte di Federico II e caposcuola della Scuola siciliana (prima metà del Duecento), è considerato l'inventore del sonetto.",
+  "informal_explanation": "Il sonetto, la forma poetica più famosa, nasce in Sicilia, alla corte dell'imperatore: il suo autore è il «Notaro», Giacomo da Lentini.",
+  "question_response_explanation": "La risposta corretta è «Giacomo da Lentini». Giacomo da Lentini, alla corte di Federico II. «Cielo d'Alcamo» è sbagliata: Cielo d'Alcamo è siciliano, ma è noto per il contrasto «Rosa fresca aulentissima», non per il sonetto. «Guido Cavalcanti» è sbagliata: Cavalcanti è uno stilnovista fiorentino, venuto dopo. «Guido Guinizzelli» è sbagliata: Guinizzelli è il padre del Dolce stil novo, a Bologna."
  },
  {
   "id_question": "403",
@@ -105,7 +109,9 @@
    }
   ],
   "id_correct": "c",
-  "formal_explanation": "Il Dolce stil novo di Guinizzelli, Cavalcanti e del giovane Dante."
+  "formal_explanation": "Il Dolce stil novo (fine Duecento: Guinizzelli, Cavalcanti, Dante) rappresenta la donna come creatura angelica, tramite tra l'uomo e Dio, capace di nobilitare il cuore gentile.",
+  "informal_explanation": "Per gli stilnovisti la donna amata è quasi un angelo che rende migliori: è la «donna angelo».",
+  "question_response_explanation": "La risposta corretta è «Dolce stil novo». Il Dolce stil novo di Guinizzelli, Cavalcanti e del giovane Dante. «Ermetismo» è sbagliata: l'Ermetismo è poesia del Novecento, chiusa ed essenziale. «Futurismo» è sbagliata: il Futurismo esalta macchine e velocità, non la donna angelica. «Verismo» è sbagliata: il Verismo (Ottocento) racconta la vita reale dei poveri, senza idealizzare."
  },
  {
   "id_question": "404",
@@ -141,7 +147,9 @@
    }
   ],
   "id_correct": "c",
-  "formal_explanation": "Uno di introduzione e 33 per ciascuna delle tre cantiche."
+  "formal_explanation": "La Divina Commedia ha 100 canti: uno di proemio e 33 per ciascuna cantica (Inferno, Purgatorio, Paradiso); il numero 3 e i suoi multipli strutturano tutta l'opera.",
+  "informal_explanation": "1 + 33 + 33 + 33 = 100: il numero perfetto per un poema perfetto.",
+  "question_response_explanation": "La risposta corretta è «100». Uno di introduzione e 33 per ciascuna delle tre cantiche. «99» è sbagliata: 99 sono i canti senza il primo, quello di introduzione. «120» è sbagliata: 120 non corrisponde alla struttura dell'opera. «33» è sbagliata: 33 sono i canti di una sola cantica."
  },
  {
   "id_question": "405",
@@ -177,7 +185,9 @@
    }
   ],
   "id_correct": "b",
-  "formal_explanation": "Virgilio; nel Paradiso la guida è Beatrice."
+  "formal_explanation": "Virgilio, poeta dell'Eneide, simbolo della ragione umana, guida Dante nell'Inferno e nel Purgatorio; nel Paradiso lo guida Beatrice, simbolo della grazia, e alla fine san Bernardo.",
+  "informal_explanation": "La ragione (Virgilio) basta fino in cima al Purgatorio; per salire in Paradiso serve la fede (Beatrice).",
+  "question_response_explanation": "La risposta corretta è «Virgilio». Virgilio; nel Paradiso la guida è Beatrice. «Omero» è sbagliata: Omero compare nel Limbo tra i grandi poeti, ma non fa da guida. «San Bernardo» è sbagliata: san Bernardo è l'ultima guida, negli ultimi canti del Paradiso. «Beatrice» è sbagliata: Beatrice guida Dante nel Paradiso, non nell'Inferno."
  },
  {
   "id_question": "406",
@@ -213,7 +223,9 @@
    }
   ],
   "id_correct": "d",
-  "formal_explanation": "Boccaccio la chiamò «divina» per ammirazione."
+  "formal_explanation": "Dante intitolò l'opera «Commedia»; fu Giovanni Boccaccio, nel Trattatello in laude di Dante, a definirla «divina». Il titolo Divina Commedia compare a stampa nell'edizione veneziana del 1555.",
+  "informal_explanation": "Dante la chiamò solo Commedia; il suo grande ammiratore Boccaccio aggiunse «Divina».",
+  "question_response_explanation": "La risposta corretta è «Boccaccio». Boccaccio la chiamò «divina» per ammirazione. «Dante stesso» è sbagliata: Dante la chiamò soltanto Commedia. «Petrarca» è sbagliata: Petrarca non amava particolarmente Dante e non le diede il nome. «Manzoni» è sbagliata: Manzoni è dell'Ottocento, il titolo era già in uso da secoli."
  },
  {
   "id_question": "407",
@@ -249,7 +261,9 @@
    }
   ],
   "id_correct": "b",
-  "formal_explanation": "Esiliato da Firenze nel 1302, morì a Ravenna."
+  "formal_explanation": "Dante, esiliato da Firenze nel 1302, trascorse gli ultimi anni a Ravenna presso Guido Novello da Polenta e vi morì nel 1321; lì si trova la sua tomba.",
+  "informal_explanation": "Dante non tornò mai a Firenze: morì in esilio a Ravenna, dove è ancora sepolto.",
+  "question_response_explanation": "La risposta corretta è «Ravenna». Esiliato da Firenze nel 1302, morì a Ravenna. «Firenze» è sbagliata: Firenze lo esiliò e non lo rivide più. «Verona» è sbagliata: a Verona fu ospite degli Scaligeri, ma non vi morì. «Roma» è sbagliata: a Roma non morì: era stato lì come ambasciatore prima dell'esilio."
  },
  {
   "id_question": "408",
@@ -285,7 +299,9 @@
    }
   ],
   "id_correct": "b",
-  "formal_explanation": "Il Canzoniere di Petrarca è dedicato a Laura."
+  "formal_explanation": "Il Canzoniere (Rerum vulgarium fragmenta) di Francesco Petrarca raccoglie 366 componimenti, quasi tutti dedicati all'amore per Laura, vista per la prima volta ad Avignone nel 1327.",
+  "informal_explanation": "Dante ha Beatrice, Petrarca ha Laura.",
+  "question_response_explanation": "La risposta corretta è «Laura». Il Canzoniere di Petrarca è dedicato a Laura. «Fiammetta» è sbagliata: Fiammetta è la donna cantata da Boccaccio. «Silvia» è sbagliata: Silvia è la figura della celebre poesia di Leopardi. «Beatrice» è sbagliata: Beatrice è la donna di Dante."
  },
  {
   "id_question": "409",
@@ -321,7 +337,9 @@
    }
   ],
   "id_correct": "d",
-  "formal_explanation": "Dieci giovani raccontano una novella al giorno per dieci giorni."
+  "formal_explanation": "Nel Decameron dieci giovani, fuggiti dalla peste di Firenze del 1348, raccontano dieci novelle al giorno per dieci giorni: in totale 100 novelle.",
+  "informal_explanation": "Dieci ragazzi per dieci giornate: 10 × 10 = 100.",
+  "question_response_explanation": "La risposta corretta è «100». Dieci giovani raccontano una novella al giorno per dieci giorni. «366» è sbagliata: 366 sono i componimenti del Canzoniere di Petrarca. «10» è sbagliata: 10 sono i narratori o le giornate, non le novelle. «50» è sbagliata: 50 è la metà."
  },
  {
   "id_question": "410",
@@ -357,7 +375,9 @@
    }
   ],
   "id_correct": "b",
-  "formal_explanation": "Dante, Petrarca e Boccaccio, tutti del Trecento."
+  "formal_explanation": "Dante, Petrarca e Boccaccio sono chiamati le «tre corone» del Trecento fiorentino: hanno fondato la lingua e la tradizione letteraria italiana.",
+  "informal_explanation": "I tre grandi del Trecento, tutti toscani, sono le «corone» della nostra letteratura.",
+  "question_response_explanation": "La risposta corretta è «Dante, Petrarca, Boccaccio». Dante, Petrarca e Boccaccio, tutti del Trecento. «Foscolo, Leopardi, Manzoni» è sbagliata: Foscolo, Leopardi e Manzoni sono i grandi dell'Ottocento. «Ariosto, Tasso, Machiavelli» è sbagliata: Ariosto, Tasso e Machiavelli appartengono al Cinquecento. «Verga, Pascoli, D'Annunzio» è sbagliata: Verga, Pascoli e D'Annunzio sono tra Otto e Novecento."
  },
  {
   "id_question": "411",
@@ -393,7 +413,9 @@
    }
   ],
   "id_correct": "d",
-  "formal_explanation": "Machiavelli spiega come si conquista e si mantiene il potere."
+  "formal_explanation": "Niccolò Machiavelli scrisse Il Principe nel 1513: un trattato su come si conquista e si mantiene lo Stato, che separa la politica dalla morale.",
+  "informal_explanation": "Il Principe è il manuale del potere: per Machiavelli il governante deve guardare a ciò che funziona.",
+  "question_response_explanation": "La risposta corretta è «Niccolò Machiavelli». Machiavelli spiega come si conquista e si mantiene il potere. «Ludovico Ariosto» è sbagliata: Ariosto è l'autore dell'Orlando furioso. «Torquato Tasso» è sbagliata: Tasso è l'autore della Gerusalemme liberata. «Pietro Bembo» è sbagliata: Bembo è il teorico della lingua letteraria (Prose della volgar lingua)."
  },
  {
   "id_question": "412",
@@ -429,7 +451,9 @@
    }
   ],
   "id_correct": "c",
-  "formal_explanation": "L'ottava è il metro dei poemi cavallereschi."
+  "formal_explanation": "L'Orlando furioso di Ludovico Ariosto è scritto in ottave (strofe di otto endecasillabi con rima ABABABCC), il metro tipico dei poemi cavallereschi.",
+  "informal_explanation": "Ottava: strofa da otto versi, il ritmo dei poemi di cavalieri.",
+  "question_response_explanation": "La risposta corretta è «Ottave». L'ottava è il metro dei poemi cavallereschi. «Versi liberi» è sbagliata: il verso libero è moderno, del Novecento. «Terzine» è sbagliata: le terzine sono il metro della Divina Commedia. «Sonetti» è sbagliata: il sonetto è una poesia breve di 14 versi, non un poema."
  },
  {
   "id_question": "413",
@@ -465,7 +489,9 @@
    }
   ],
   "id_correct": "d",
-  "formal_explanation": "Il poema racconta la conquista di Gerusalemme nella prima crociata."
+  "formal_explanation": "La Gerusalemme liberata (1581) di Torquato Tasso narra la prima crociata e la conquista di Gerusalemme guidata da Goffredo di Buglione nel 1099.",
+  "informal_explanation": "Il titolo lo dice: Gerusalemme viene liberata dai crociati.",
+  "question_response_explanation": "La risposta corretta è «La prima crociata». Il poema racconta la conquista di Gerusalemme nella prima crociata. «La peste del 1348» è sbagliata: la peste del 1348 fa da cornice al Decameron. «La scoperta dell'America» è sbagliata: la scoperta dell'America non è il tema. «La guerra di Troia» è sbagliata: la guerra di Troia è il tema dell'Iliade."
  },
  {
   "id_question": "414",
@@ -501,7 +527,9 @@
    }
   ],
   "id_correct": "a",
-  "formal_explanation": "Goldoni, autore della Locandiera."
+  "formal_explanation": "Carlo Goldoni, nel Settecento, sostituì l'improvvisazione su canovaccio e le maschere fisse della commedia dell'arte con testi scritti e personaggi tratti dalla realtà.",
+  "informal_explanation": "Goldoni porta in scena persone vere al posto delle solite maschere.",
+  "question_response_explanation": "La risposta corretta è «Carlo Goldoni». Goldoni, autore della Locandiera. «Luigi Pirandello» è sbagliata: Pirandello rivoluzionò il teatro nel Novecento, molto dopo. «Vittorio Alfieri» è sbagliata: Alfieri scrisse tragedie, non riformò la commedia. «Giuseppe Parini» è sbagliata: Parini è il poeta satirico del Giorno."
  },
  {
   "id_question": "415",
@@ -537,7 +565,9 @@
    }
   ],
   "id_correct": "d",
-  "formal_explanation": "Foscolo, autore anche delle Ultime lettere di Jacopo Ortis."
+  "formal_explanation": "Dei Sepolcri, carme in endecasillabi sciolti di Ugo Foscolo (1807), nato in reazione all'editto di Saint-Cloud sulle sepolture, celebra il valore delle tombe come memoria e legame tra vivi e morti.",
+  "informal_explanation": "Foscolo spiega perché le tombe contano: tengono viva la memoria dei grandi.",
+  "question_response_explanation": "La risposta corretta è «Ugo Foscolo». Foscolo, autore anche delle Ultime lettere di Jacopo Ortis. «Alessandro Manzoni» è sbagliata: Manzoni è l'autore dei Promessi sposi. «Vincenzo Monti» è sbagliata: Monti è un poeta neoclassico, traduttore dell'Iliade. «Giacomo Leopardi» è sbagliata: Leopardi scrisse i Canti, non i Sepolcri."
  },
  {
   "id_question": "416",
@@ -573,7 +603,9 @@
    }
   ],
   "id_correct": "d",
-  "formal_explanation": "Nacque a Recanati nel 1798 e morì a Napoli nel 1837."
+  "formal_explanation": "Giacomo Leopardi nacque a Recanati, nelle Marche, nel 1798; il paese natale compare in molte sue poesie, come L'infinito e Il sabato del villaggio.",
+  "informal_explanation": "Il «colle» dell'Infinito è a Recanati, la città di Leopardi.",
+  "question_response_explanation": "La risposta corretta è «Recanati». Nacque a Recanati nel 1798 e morì a Napoli nel 1837. «Firenze» è sbagliata: a Firenze visse alcuni anni, ma non vi nacque. «Napoli» è sbagliata: a Napoli Leopardi morì, nel 1837. «Bologna» è sbagliata: a Bologna soggiornò, ma non vi nacque."
  },
  {
   "id_question": "417",
@@ -609,7 +641,9 @@
    }
   ],
   "id_correct": "a",
-  "formal_explanation": "Renzo e Lucia, nella Lombardia del 1628–1630."
+  "formal_explanation": "I promessi sposi di Alessandro Manzoni raccontano Renzo Tramaglino e Lucia Mondella, ostacolati da don Rodrigo, nella Lombardia del 1628–1630.",
+  "informal_explanation": "Due giovani che vogliono sposarsi e un prepotente che non vuole: Renzo e Lucia.",
+  "question_response_explanation": "La risposta corretta è «Renzo e Lucia». Renzo e Lucia, nella Lombardia del 1628–1630. «Romeo e Giulietta» è sbagliata: Romeo e Giulietta sono di Shakespeare. «Paolo e Francesca» è sbagliata: Paolo e Francesca sono gli amanti del V canto dell'Inferno. «Jacopo e Teresa» è sbagliata: Jacopo e Teresa sono i personaggi delle Ultime lettere di Jacopo Ortis di Foscolo."
  },
  {
   "id_question": "418",
@@ -645,7 +679,9 @@
    }
   ],
   "id_correct": "a",
-  "formal_explanation": "Per l'edizione del 1840–1842 rivide la lingua sul fiorentino parlato."
+  "formal_explanation": "Con «risciacquare i panni in Arno» Manzoni indicava la revisione linguistica del romanzo sul fiorentino colto parlato, che portò all'edizione definitiva del 1840–1842.",
+  "informal_explanation": "Manzoni «lava» la lingua del romanzo nell'Arno, il fiume di Firenze: la rende fiorentina.",
+  "question_response_explanation": "La risposta corretta è «Adeguare la lingua del romanzo al fiorentino». Per l'edizione del 1840–1842 rivide la lingua sul fiorentino parlato. «Correggere gli errori di stampa» è sbagliata: non riguarda i refusi, ma la scelta della lingua. «Lavare i manoscritti» è sbagliata: è un modo di dire: non lavò nessun manoscritto. «Trasferirsi a Firenze per sempre» è sbagliata: a Firenze soggiornò per studiare la lingua, non per trasferirsi."
  },
  {
   "id_question": "419",
@@ -681,7 +717,9 @@
    }
   ],
   "id_correct": "b",
-  "formal_explanation": "Una famiglia di pescatori di Aci Trezza."
+  "formal_explanation": "I Malavoglia (1881) di Giovanni Verga raccontano la famiglia di pescatori Toscano, detti Malavoglia, ad Aci Trezza, vicino a Catania.",
+  "informal_explanation": "La barca Provvidenza, il mare, il paese: siamo ad Aci Trezza, in Sicilia.",
+  "question_response_explanation": "La risposta corretta è «Aci Trezza». Una famiglia di pescatori di Aci Trezza. «Recanati» è sbagliata: Recanati è il paese di Leopardi. «Milano» è sbagliata: Milano è l'ambientazione di altri autori, come Manzoni. «Napoli» è sbagliata: Napoli non è l'ambientazione del romanzo."
  },
  {
   "id_question": "420",
@@ -717,7 +755,9 @@
    }
   ],
   "id_correct": "a",
-  "formal_explanation": "Pascoli, autore di Myricae."
+  "formal_explanation": "Nel saggio Il fanciullino (1897) Giovanni Pascoli sostiene che in ogni uomo vive un bambino capace di stupirsi e di vedere le cose per la prima volta: il poeta è chi sa ascoltarlo.",
+  "informal_explanation": "Il poeta, per Pascoli, guarda il mondo con gli occhi meravigliati di un bambino.",
+  "question_response_explanation": "La risposta corretta è «Giovanni Pascoli». Pascoli, autore di Myricae. «Gabriele D'Annunzio» è sbagliata: D'Annunzio propone il poeta-vate e il superuomo, l'opposto del fanciullino. «Giosuè Carducci» è sbagliata: Carducci fu maestro di Pascoli, con una poesia classica e civile. «Eugenio Montale» è sbagliata: Montale è poeta del Novecento, con un'altra poetica."
  },
  {
   "id_question": "421",
@@ -753,7 +793,9 @@
    }
   ],
   "id_correct": "a",
-  "formal_explanation": "Carducci, nel 1906."
+  "formal_explanation": "Giosuè Carducci ricevette il Nobel per la letteratura nel 1906, primo italiano; seguirono Grazia Deledda (1926), Pirandello (1934), Quasimodo, Montale, Fo.",
+  "informal_explanation": "Il primo Nobel italiano per la letteratura è di Carducci, nel 1906.",
+  "question_response_explanation": "La risposta corretta è «Giosuè Carducci». Carducci, nel 1906. «Eugenio Montale» è sbagliata: Montale nel 1975. «Luigi Pirandello» è sbagliata: Pirandello lo vinse nel 1934. «Grazia Deledda» è sbagliata: Grazia Deledda nel 1926, prima donna italiana."
  },
  {
   "id_question": "422",
@@ -789,7 +831,9 @@
    }
   ],
   "id_correct": "b",
-  "formal_explanation": "Il fu Mattia Pascal, 1904."
+  "formal_explanation": "Nel Fu Mattia Pascal (1904) di Luigi Pirandello il protagonista, creduto morto, si costruisce una nuova identità come Adriano Meis, ma scopre di non poter vivere fuori dalle convenzioni sociali.",
+  "informal_explanation": "Mattia approfitta di essere dato per morto per ricominciare: ma senza un'identità ufficiale non si vive.",
+  "question_response_explanation": "La risposta corretta è «Il fu Mattia Pascal». Il fu Mattia Pascal, 1904. «La coscienza di Zeno» è sbagliata: La coscienza di Zeno è di Svevo. «Il barone rampante» è sbagliata: Il barone rampante è di Calvino. «Il Gattopardo» è sbagliata: Il Gattopardo è di Tomasi di Lampedusa."
  },
  {
   "id_question": "423",
@@ -825,7 +869,9 @@
    }
   ],
   "id_correct": "b",
-  "formal_explanation": "Italo Svevo, 1923."
+  "formal_explanation": "La coscienza di Zeno (1923) di Italo Svevo è il diario di Zeno Cosini scritto su invito dello psicanalista: un romanzo dell'inettitudine e della psicoanalisi.",
+  "informal_explanation": "Zeno racconta la sua vita e le sue «ultime sigarette» per il suo psicanalista.",
+  "question_response_explanation": "La risposta corretta è «Italo Svevo». Italo Svevo, 1923. «Alberto Moravia» è sbagliata: Moravia è autore degli Indifferenti. «Italo Calvino» è sbagliata: Calvino è autore del Barone rampante e delle Città invisibili. «Primo Levi» è sbagliata: Primo Levi è autore di Se questo è un uomo."
  },
  {
   "id_question": "424",
@@ -861,7 +907,9 @@
    }
   ],
   "id_correct": "d",
-  "formal_explanation": "Se questo è un uomo, 1947."
+  "formal_explanation": "Se questo è un uomo (1947) è la testimonianza di Primo Levi, chimico torinese deportato ad Auschwitz nel 1944.",
+  "informal_explanation": "Levi racconta il lager da sopravvissuto, con la precisione di uno scienziato.",
+  "question_response_explanation": "La risposta corretta è «Se questo è un uomo». Se questo è un uomo, 1947. «Le città invisibili» è sbagliata: Le città invisibili è di Italo Calvino. «La Storia» è sbagliata: La Storia è un romanzo di Elsa Morante. «Il nome della rosa» è sbagliata: Il nome della rosa è un romanzo di Umberto Eco ambientato in un'abbazia medievale."
  },
  {
   "id_question": "425",
@@ -897,7 +945,9 @@
    }
   ],
   "id_correct": "d",
-  "formal_explanation": "Due quartine e due terzine: 14 versi."
+  "formal_explanation": "Il sonetto italiano è formato da 14 endecasillabi: due quartine e due terzine.",
+  "informal_explanation": "Due strofe da quattro e due da tre: 4 + 4 + 3 + 3 = 14 versi.",
+  "question_response_explanation": "La risposta corretta è «14». Due quartine e due terzine: 14 versi. «8» è sbagliata: 8 sono i versi di un'ottava. «11» è sbagliata: 11 sono le sillabe dell'endecasillabo, non i versi. «16» è sbagliata: 16 non corrisponde a nessuna forma del sonetto."
  },
  {
   "id_question": "426",
@@ -933,7 +983,9 @@
    }
   ],
   "id_correct": "c",
-  "formal_explanation": "Per esempio «ghiaccio bollente»."
+  "formal_explanation": "L'ossimoro accosta due termini di significato opposto in una stessa espressione («silenzio assordante», «ghiaccio bollente»): è la figura retorica del paradosso.",
+  "informal_explanation": "Due parole che «litigano» messe insieme: è un ossimoro.",
+  "question_response_explanation": "La risposta corretta è «Ossimoro». Per esempio «ghiaccio bollente». «Similitudine» è sbagliata: la similitudine paragona con «come». «Anafora» è sbagliata: l'anafora ripete la stessa parola all'inizio di più versi. «Metafora» è sbagliata: la metafora sostituisce una parola con un'altra per somiglianza."
  },
  {
   "id_question": "427",
@@ -969,7 +1021,9 @@
    }
   ],
   "id_correct": "b",
-  "formal_explanation": "Joseph Heller, 1961."
+  "formal_explanation": "Comma 22 (Catch-22, 1961) è il romanzo satirico di Joseph Heller ambientato tra i piloti americani nella Seconda guerra mondiale.",
+  "informal_explanation": "Heller ha inventato una regola assurda così famosa che è diventata un modo di dire.",
+  "question_response_explanation": "La risposta corretta è «Joseph Heller». Joseph Heller, 1961. «Kurt Vonnegut» è sbagliata: Vonnegut scrisse Mattatoio n. 5, altro romanzo sulla guerra. «George Orwell» è sbagliata: Orwell scrisse 1984 e La fattoria degli animali. «Ernest Hemingway» è sbagliata: Hemingway scrisse Addio alle armi e Il vecchio e il mare."
  },
  {
   "id_question": "428",
@@ -1005,7 +1059,9 @@
    }
   ],
   "id_correct": "a",
-  "formal_explanation": "Dal romanzo di Heller."
+  "formal_explanation": "Nel romanzo, chi chiede di essere esonerato perché pazzo dimostra di essere sano, e quindi deve volare: «comma 22» indica una regola autocontraddittoria che non lascia via d'uscita.",
+  "informal_explanation": "Una trappola fatta di regole: qualunque cosa fai, la regola ti blocca.",
+  "question_response_explanation": "La risposta corretta è «Una regola che si contraddice e da cui non si esce». Dal romanzo di Heller. «Un verso di Dante» è sbagliata: non è un verso di Dante. «Un tipo di rima» è sbagliata: non è un termine di metrica. «Un articolo di legge sulle tasse» è sbagliata: non è un vero articolo di legge."
  },
  {
   "id_question": "429",
@@ -1041,6 +1097,8 @@
    }
   ],
   "id_correct": "c",
-  "formal_explanation": "Borges, La biblioteca di Babele (1941)."
+  "formal_explanation": "La biblioteca di Babele (1941) di Jorge Luis Borges descrive un universo-biblioteca con tutti i libri possibili: contiene ogni verità, ma è impossibile trovarla tra infiniti volumi senza senso.",
+  "informal_explanation": "Una biblioteca dove c'è tutto, ma proprio per questo non trovi niente: è di Borges.",
+  "question_response_explanation": "La risposta corretta è «Jorge Luis Borges». Borges, La biblioteca di Babele (1941). «Italo Calvino» è sbagliata: Calvino scrisse Le città invisibili, altra opera fantastica. «Umberto Eco» è sbagliata: Eco mise una biblioteca labirinto nel Nome della rosa, omaggiando proprio Borges. «Franz Kafka» è sbagliata: Kafka scrisse Il processo e La metamorfosi."
  }
 ]

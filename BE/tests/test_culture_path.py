@@ -77,3 +77,15 @@ def test_paradoxes_are_extra_sections():
         sources = [q['metadata'].get('source', '') for q in data]
         sections = {s.rsplit('.', 1)[-1] for s in sources if s.startswith('Libro')}
         assert '11' in sections, name
+
+
+def test_book_questions_have_three_explanations():
+    """Come le domande universitarie: formale, informale e perché ogni risposta è giusta o sbagliata."""
+    for name, data in _files().items():
+        for q in data:
+            if not q['metadata'].get('source', '').startswith('Libro'):
+                continue  # domande aggiunte dall'admin
+            assert q.get('formal_explanation') and q.get('informal_explanation'), q['id_question']
+            response = q.get('question_response_explanation', '')
+            for option in q['option']:
+                assert f"«{option['text']}»" in response, (name, q['id_question'], option['id'])
