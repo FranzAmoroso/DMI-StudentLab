@@ -898,5 +898,149 @@
   ],
   "id_correct": "c",
   "formal_explanation": "Il loggione."
+ },
+ {
+  "id_question": "826",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teatro",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi e dilemmi del teatro",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 8.11"
+  },
+  "text": "Quale scelta deve fare Antigone?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Tra la ricchezza e la fama"
+   },
+   {
+    "id": "b",
+    "text": "Tra due pretendenti"
+   },
+   {
+    "id": "c",
+    "text": "Tra la legge del re e la legge degli dei"
+   },
+   {
+    "id": "d",
+    "text": "Tra Atene e Sparta"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Seppellire il fratello contro il divieto di Creonte."
+ },
+ {
+  "id_question": "827",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teatro",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi e dilemmi del teatro",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 8.11"
+  },
+  "text": "Chi scrisse Il paradosso dell'attore?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Molière"
+   },
+   {
+    "id": "b",
+    "text": "Carlo Goldoni"
+   },
+   {
+    "id": "c",
+    "text": "Voltaire"
+   },
+   {
+    "id": "d",
+    "text": "Denis Diderot"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Diderot; fu pubblicato nel 1830."
+ },
+ {
+  "id_question": "828",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teatro",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi e dilemmi del teatro",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 8.11"
+  },
+  "text": "Secondo il paradosso dell'attore, il grande attore…",
+  "option": [
+   {
+    "id": "a",
+    "text": "Deve immedesimarsi del tutto nel personaggio"
+   },
+   {
+    "id": "b",
+    "text": "Deve improvvisare sempre"
+   },
+   {
+    "id": "c",
+    "text": "Deve recitare con la maschera"
+   },
+   {
+    "id": "d",
+    "text": "Non deve provare davvero le emozioni che recita"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Deve restare lucido per riprodurle ogni sera."
+ },
+ {
+  "id_question": "829",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teatro",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi e dilemmi del teatro",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 8.11"
+  },
+  "text": "Quale personaggio di Shakespeare è il simbolo del dubbio e dell'esitazione?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Amleto"
+   },
+   {
+    "id": "b",
+    "text": "Macbeth"
+   },
+   {
+    "id": "c",
+    "text": "Romeo"
+   },
+   {
+    "id": "d",
+    "text": "Otello"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Il principe di Danimarca."
  }
 ]

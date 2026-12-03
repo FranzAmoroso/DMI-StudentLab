@@ -898,5 +898,149 @@
   ],
   "id_correct": "c",
   "formal_explanation": "La magnitudo misura l'energia; la Mercalli gli effetti osservati."
+ },
+ {
+  "id_question": "326",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Scienze",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi delle scienze",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 3.11"
+  },
+  "text": "Quale domanda riassume il paradosso di Fermi?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Quanto pesa la Terra?"
+   },
+   {
+    "id": "b",
+    "text": "Dove sono tutti?"
+   },
+   {
+    "id": "c",
+    "text": "Perché il cielo è blu?"
+   },
+   {
+    "id": "d",
+    "text": "Che cos'è il tempo?"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Se la vita intelligente è comune, perché non ne vediamo traccia?"
+ },
+ {
+  "id_question": "327",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Scienze",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi delle scienze",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 3.11"
+  },
+  "text": "Secondo la biologia evolutiva, è nato prima l'uovo o la gallina?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Non si può dire"
+   },
+   {
+    "id": "b",
+    "text": "L'uovo"
+   },
+   {
+    "id": "c",
+    "text": "Insieme"
+   },
+   {
+    "id": "d",
+    "text": "La gallina"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Le uova esistevano molto prima delle galline."
+ },
+ {
+  "id_question": "328",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Scienze",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi delle scienze",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 3.11"
+  },
+  "text": "Che cosa osserva il paradosso di Peto?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Le balene non dormono"
+   },
+   {
+    "id": "b",
+    "text": "I grandi animali non si ammalano di tumore più spesso dei piccoli"
+   },
+   {
+    "id": "c",
+    "text": "Gli animali piccoli vivono di più"
+   },
+   {
+    "id": "d",
+    "text": "I topi non invecchiano"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Nonostante abbiano molte più cellule."
+ },
+ {
+  "id_question": "329",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Scienze",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi delle scienze",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 3.11"
+  },
+  "text": "Quale scienziato italiano diede il nome al paradosso sulla vita extraterrestre?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Galileo Galilei"
+   },
+   {
+    "id": "b",
+    "text": "Enrico Fermi"
+   },
+   {
+    "id": "c",
+    "text": "Giovanni Schiaparelli"
+   },
+   {
+    "id": "d",
+    "text": "Margherita Hack"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Enrico Fermi, nel 1950."
  }
 ]

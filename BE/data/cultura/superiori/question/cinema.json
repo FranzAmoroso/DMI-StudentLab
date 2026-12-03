@@ -898,5 +898,149 @@
   ],
   "id_correct": "c",
   "formal_explanation": "Un'unica inquadratura lunga, senza montaggio interno."
+ },
+ {
+  "id_question": "726",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Cinema",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi e dilemmi al cinema",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 7.11"
+  },
+  "text": "Quale film gioca con il paradosso del nonno, con un ragazzo tornato nel 1955?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Matrix"
+   },
+   {
+    "id": "b",
+    "text": "Interstellar"
+   },
+   {
+    "id": "c",
+    "text": "Ritorno al futuro"
+   },
+   {
+    "id": "d",
+    "text": "Terminator"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Ritorno al futuro (1985) di Robert Zemeckis."
+ },
+ {
+  "id_question": "727",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Cinema",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi e dilemmi al cinema",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 7.11"
+  },
+  "text": "Quale film di Christopher Nolan mostra la dilatazione del tempo vicino a un buco nero?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Dunkirk"
+   },
+   {
+    "id": "b",
+    "text": "Inception"
+   },
+   {
+    "id": "c",
+    "text": "Memento"
+   },
+   {
+    "id": "d",
+    "text": "Interstellar"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Interstellar, 2014."
+ },
+ {
+  "id_question": "728",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Cinema",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi e dilemmi al cinema",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 7.11"
+  },
+  "text": "Che cos'è il paradosso di predestinazione, come in Terminator?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Chi vuole cambiare il passato finisce per causare gli eventi"
+   },
+   {
+    "id": "b",
+    "text": "Un film senza finale"
+   },
+   {
+    "id": "c",
+    "text": "Due personaggi uguali"
+   },
+   {
+    "id": "d",
+    "text": "Un viaggio senza ritorno"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Il viaggio nel tempo crea ciò che voleva impedire."
+ },
+ {
+  "id_question": "729",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Cinema",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi e dilemmi al cinema",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 7.11"
+  },
+  "text": "Quale dilemma ricorda la scena dei due traghetti in Il cavaliere oscuro?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Il dilemma del prigioniero"
+   },
+   {
+    "id": "b",
+    "text": "La scommessa di Pascal"
+   },
+   {
+    "id": "c",
+    "text": "Il dilemma del carrello"
+   },
+   {
+    "id": "d",
+    "text": "L'asino di Buridano"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Ognuno può salvarsi a spese dell'altro."
  }
 ]

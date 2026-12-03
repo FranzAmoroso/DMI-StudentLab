@@ -898,5 +898,149 @@
   ],
   "id_correct": "c",
   "formal_explanation": "Asciugando, il colore resta nel muro."
+ },
+ {
+  "id_question": "626",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Arte",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi nell'arte",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 6.11"
+  },
+  "text": "Quale artista disegnò la Cascata in cui l'acqua torna in cima?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Pablo Picasso"
+   },
+   {
+    "id": "b",
+    "text": "M. C. Escher"
+   },
+   {
+    "id": "c",
+    "text": "Salvador Dalí"
+   },
+   {
+    "id": "d",
+    "text": "René Magritte"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Escher, 1961."
+ },
+ {
+  "id_question": "627",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Arte",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi nell'arte",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 6.11"
+  },
+  "text": "Chi dipinse una pipa con la scritta «Questa non è una pipa»?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Giorgio de Chirico"
+   },
+   {
+    "id": "b",
+    "text": "Marcel Duchamp"
+   },
+   {
+    "id": "c",
+    "text": "René Magritte"
+   },
+   {
+    "id": "d",
+    "text": "Joan Miró"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Magritte, Il tradimento delle immagini (1929)."
+ },
+ {
+  "id_question": "628",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Arte",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi nell'arte",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 6.11"
+  },
+  "text": "Che cos'è il triangolo di Penrose?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Un quadro rinascimentale"
+   },
+   {
+    "id": "b",
+    "text": "Una scultura greca"
+   },
+   {
+    "id": "c",
+    "text": "Una figura impossibile"
+   },
+   {
+    "id": "d",
+    "text": "Un tipo di prospettiva"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Sembra un solido ma non può esistere nello spazio."
+ },
+ {
+  "id_question": "629",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Arte",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi nell'arte",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 6.11"
+  },
+  "text": "Come si chiama l'opera di Duchamp del 1917, un orinatoio firmato?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Fontana"
+   },
+   {
+    "id": "b",
+    "text": "Il grande vetro"
+   },
+   {
+    "id": "c",
+    "text": "Ruota di bicicletta"
+   },
+   {
+    "id": "d",
+    "text": "Nudo che scende le scale"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Il ready-made più famoso."
  }
 ]

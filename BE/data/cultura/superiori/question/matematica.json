@@ -1,0 +1,1082 @@
+[
+ {
+  "id_question": "1001",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Matematica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Gli insiemi numerici",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 10.1"
+  },
+  "text": "Quale di questi numeri è irrazionale?",
+  "option": [
+   {
+    "id": "a",
+    "text": "0,5"
+   },
+   {
+    "id": "b",
+    "text": "√2"
+   },
+   {
+    "id": "c",
+    "text": "−7"
+   },
+   {
+    "id": "d",
+    "text": "3/4"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "√2 non si può scrivere come frazione."
+ },
+ {
+  "id_question": "1002",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Matematica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Gli insiemi numerici",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 10.1"
+  },
+  "text": "Qual è l'unico numero primo pari?",
+  "option": [
+   {
+    "id": "a",
+    "text": "0"
+   },
+   {
+    "id": "b",
+    "text": "1"
+   },
+   {
+    "id": "c",
+    "text": "2"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Il 2; ogni altro pari è divisibile per 2."
+ },
+ {
+  "id_question": "1003",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Matematica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Gli insiemi numerici",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 10.1"
+  },
+  "text": "Che cosa rappresenta π?",
+  "option": [
+   {
+    "id": "a",
+    "text": "La radice di 10"
+   },
+   {
+    "id": "b",
+    "text": "Il rapporto tra circonferenza e diametro"
+   },
+   {
+    "id": "c",
+    "text": "L'area del quadrato di lato 1"
+   },
+   {
+    "id": "d",
+    "text": "Il numero aureo"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "π ≈ 3,14159."
+ },
+ {
+  "id_question": "1004",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Matematica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Operazioni e potenze",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 10.2"
+  },
+  "text": "Quanto fa 3 + 4 × 2?",
+  "option": [
+   {
+    "id": "a",
+    "text": "10"
+   },
+   {
+    "id": "b",
+    "text": "24"
+   },
+   {
+    "id": "c",
+    "text": "11"
+   },
+   {
+    "id": "d",
+    "text": "14"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Prima la moltiplicazione: 3 + 8 = 11."
+ },
+ {
+  "id_question": "1005",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Matematica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Operazioni e potenze",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 10.2"
+  },
+  "text": "Quanto vale 7⁰?",
+  "option": [
+   {
+    "id": "a",
+    "text": "1"
+   },
+   {
+    "id": "b",
+    "text": "7"
+   },
+   {
+    "id": "c",
+    "text": "Non si può calcolare"
+   },
+   {
+    "id": "d",
+    "text": "0"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Ogni numero diverso da zero elevato a 0 vale 1."
+ },
+ {
+  "id_question": "1006",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Matematica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Frazioni e percentuali",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 10.3"
+  },
+  "text": "Quanto è il 20% di 50?",
+  "option": [
+   {
+    "id": "a",
+    "text": "20"
+   },
+   {
+    "id": "b",
+    "text": "5"
+   },
+   {
+    "id": "c",
+    "text": "25"
+   },
+   {
+    "id": "d",
+    "text": "10"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "50 × 20/100 = 10."
+ },
+ {
+  "id_question": "1007",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Matematica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Frazioni e percentuali",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 10.3"
+  },
+  "text": "Un prezzo di 100 € aumenta del 10% e poi scende del 10%. Quanto vale?",
+  "option": [
+   {
+    "id": "a",
+    "text": "100 €"
+   },
+   {
+    "id": "b",
+    "text": "101 €"
+   },
+   {
+    "id": "c",
+    "text": "90 €"
+   },
+   {
+    "id": "d",
+    "text": "99 €"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "110 € meno il 10% di 110 = 99 €."
+ },
+ {
+  "id_question": "1008",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Matematica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Algebra ed equazioni",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 10.4"
+  },
+  "text": "Qual è la soluzione di 2x + 3 = 11?",
+  "option": [
+   {
+    "id": "a",
+    "text": "x = 3"
+   },
+   {
+    "id": "b",
+    "text": "x = 7"
+   },
+   {
+    "id": "c",
+    "text": "x = 5,5"
+   },
+   {
+    "id": "d",
+    "text": "x = 4"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "2x = 8, x = 4."
+ },
+ {
+  "id_question": "1009",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Matematica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Algebra ed equazioni",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 10.4"
+  },
+  "text": "Se il discriminante Δ è negativo, quante soluzioni reali ha l'equazione?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Infinite"
+   },
+   {
+    "id": "b",
+    "text": "Nessuna"
+   },
+   {
+    "id": "c",
+    "text": "Una"
+   },
+   {
+    "id": "d",
+    "text": "Due"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Con Δ < 0 non ci sono soluzioni reali."
+ },
+ {
+  "id_question": "1010",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Matematica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Algebra ed equazioni",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 10.4"
+  },
+  "text": "A che cosa è uguale (a + b)(a − b)?",
+  "option": [
+   {
+    "id": "a",
+    "text": "2a − 2b"
+   },
+   {
+    "id": "b",
+    "text": "a² − b²"
+   },
+   {
+    "id": "c",
+    "text": "a² − 2ab + b²"
+   },
+   {
+    "id": "d",
+    "text": "a² + b²"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Differenza di quadrati."
+ },
+ {
+  "id_question": "1011",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Matematica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Geometria piana",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 10.5"
+  },
+  "text": "Quanto fa la somma degli angoli interni di un triangolo?",
+  "option": [
+   {
+    "id": "a",
+    "text": "270°"
+   },
+   {
+    "id": "b",
+    "text": "90°"
+   },
+   {
+    "id": "c",
+    "text": "180°"
+   },
+   {
+    "id": "d",
+    "text": "360°"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "180°."
+ },
+ {
+  "id_question": "1012",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Matematica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Geometria piana",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 10.5"
+  },
+  "text": "Un triangolo rettangolo ha cateti 3 e 4. Quanto misura l'ipotenusa?",
+  "option": [
+   {
+    "id": "a",
+    "text": "6"
+   },
+   {
+    "id": "b",
+    "text": "12"
+   },
+   {
+    "id": "c",
+    "text": "7"
+   },
+   {
+    "id": "d",
+    "text": "5"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "√(9 + 16) = 5, per il teorema di Pitagora."
+ },
+ {
+  "id_question": "1013",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Matematica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Geometria piana",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 10.5"
+  },
+  "text": "Qual è la formula dell'area del cerchio?",
+  "option": [
+   {
+    "id": "a",
+    "text": "π d"
+   },
+   {
+    "id": "b",
+    "text": "4/3 π r³"
+   },
+   {
+    "id": "c",
+    "text": "2 π r"
+   },
+   {
+    "id": "d",
+    "text": "π r²"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "π r²; 2 π r è la circonferenza."
+ },
+ {
+  "id_question": "1014",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Matematica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Geometria solida",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 10.6"
+  },
+  "text": "Quanti sono i solidi platonici?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Infiniti"
+   },
+   {
+    "id": "b",
+    "text": "5"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "7"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Tetraedro, cubo, ottaedro, dodecaedro, icosaedro."
+ },
+ {
+  "id_question": "1015",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Matematica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Geometria solida",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 10.6"
+  },
+  "text": "Qual è il volume di un cubo di spigolo 3?",
+  "option": [
+   {
+    "id": "a",
+    "text": "18"
+   },
+   {
+    "id": "b",
+    "text": "81"
+   },
+   {
+    "id": "c",
+    "text": "27"
+   },
+   {
+    "id": "d",
+    "text": "9"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "3³ = 27."
+ },
+ {
+  "id_question": "1016",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Matematica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il piano cartesiano e le funzioni",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 10.7"
+  },
+  "text": "Nella retta y = mx + q, che cosa indica m?",
+  "option": [
+   {
+    "id": "a",
+    "text": "L'area"
+   },
+   {
+    "id": "b",
+    "text": "Il punto più alto"
+   },
+   {
+    "id": "c",
+    "text": "L'intersezione con l'asse y"
+   },
+   {
+    "id": "d",
+    "text": "La pendenza"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "m è il coefficiente angolare."
+ },
+ {
+  "id_question": "1017",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Matematica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il piano cartesiano e le funzioni",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 10.7"
+  },
+  "text": "Che grafico ha la funzione y = ax²?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Parabola"
+   },
+   {
+    "id": "b",
+    "text": "Iperbole"
+   },
+   {
+    "id": "c",
+    "text": "Retta"
+   },
+   {
+    "id": "d",
+    "text": "Circonferenza"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Una parabola."
+ },
+ {
+  "id_question": "1018",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Matematica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Probabilità e statistica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 10.8"
+  },
+  "text": "Qual è la mediana dei dati 2, 3, 3, 8?",
+  "option": [
+   {
+    "id": "a",
+    "text": "2"
+   },
+   {
+    "id": "b",
+    "text": "3"
+   },
+   {
+    "id": "c",
+    "text": "8"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Il valore centrale dei dati ordinati è 3 (la media invece è 4)."
+ },
+ {
+  "id_question": "1019",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Matematica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Probabilità e statistica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 10.8"
+  },
+  "text": "Con un dado, qual è la probabilità di fare 6?",
+  "option": [
+   {
+    "id": "a",
+    "text": "1/2"
+   },
+   {
+    "id": "b",
+    "text": "1/12"
+   },
+   {
+    "id": "c",
+    "text": "1/6"
+   },
+   {
+    "id": "d",
+    "text": "1/3"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Un caso favorevole su sei."
+ },
+ {
+  "id_question": "1020",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Matematica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Storia della matematica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 10.9"
+  },
+  "text": "Chi dimostrò che i numeri primi sono infiniti?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Gauss"
+   },
+   {
+    "id": "b",
+    "text": "Fibonacci"
+   },
+   {
+    "id": "c",
+    "text": "Euclide"
+   },
+   {
+    "id": "d",
+    "text": "Pitagora"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Euclide, negli Elementi."
+ },
+ {
+  "id_question": "1021",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Matematica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Storia della matematica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 10.9"
+  },
+  "text": "Chi diffuse in Europa le cifre indo-arabiche?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Fibonacci"
+   },
+   {
+    "id": "b",
+    "text": "Newton"
+   },
+   {
+    "id": "c",
+    "text": "Archimede"
+   },
+   {
+    "id": "d",
+    "text": "Cartesio"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Leonardo Fibonacci, nel Duecento."
+ },
+ {
+  "id_question": "1022",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Matematica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Numeri famosi e infinito",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 10.10"
+  },
+  "text": "Qual è il numero che segue nella successione 1, 1, 2, 3, 5, 8 …?",
+  "option": [
+   {
+    "id": "a",
+    "text": "13"
+   },
+   {
+    "id": "b",
+    "text": "12"
+   },
+   {
+    "id": "c",
+    "text": "11"
+   },
+   {
+    "id": "d",
+    "text": "16"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "5 + 8 = 13: successione di Fibonacci."
+ },
+ {
+  "id_question": "1023",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Matematica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Numeri famosi e infinito",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 10.10"
+  },
+  "text": "Quanto vale circa il numero aureo φ?",
+  "option": [
+   {
+    "id": "a",
+    "text": "1,414"
+   },
+   {
+    "id": "b",
+    "text": "3,141"
+   },
+   {
+    "id": "c",
+    "text": "1,618"
+   },
+   {
+    "id": "d",
+    "text": "2,718"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "φ ≈ 1,618."
+ },
+ {
+  "id_question": "1024",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Matematica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Numeri famosi e infinito",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 10.10"
+  },
+  "text": "Chi dimostrò che esistono infiniti di grandezza diversa?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Georg Cantor"
+   },
+   {
+    "id": "b",
+    "text": "Leibniz"
+   },
+   {
+    "id": "c",
+    "text": "Pascal"
+   },
+   {
+    "id": "d",
+    "text": "Euclide"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Cantor: i reali sono più numerosi dei naturali."
+ },
+ {
+  "id_question": "1025",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Matematica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi della matematica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 10.11"
+  },
+  "text": "Chi ideò il paradosso di Achille e la tartaruga?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Archimede"
+   },
+   {
+    "id": "b",
+    "text": "Aristotele"
+   },
+   {
+    "id": "c",
+    "text": "Zenone di Elea"
+   },
+   {
+    "id": "d",
+    "text": "Pitagora"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Zenone di Elea, V secolo a.C."
+ },
+ {
+  "id_question": "1026",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Matematica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi della matematica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 10.11"
+  },
+  "text": "Quanto fa la somma infinita ½ + ¼ + ⅛ + …?",
+  "option": [
+   {
+    "id": "a",
+    "text": "1"
+   },
+   {
+    "id": "b",
+    "text": "½"
+   },
+   {
+    "id": "c",
+    "text": "2"
+   },
+   {
+    "id": "d",
+    "text": "Infinito"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Infiniti tratti possono avere somma finita: è la chiave del paradosso di Zenone."
+ },
+ {
+  "id_question": "1027",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Matematica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi della matematica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 10.11"
+  },
+  "text": "Quante persone bastano perché due abbiano il compleanno lo stesso giorno con probabilità superiore al 50%?",
+  "option": [
+   {
+    "id": "a",
+    "text": "366"
+   },
+   {
+    "id": "b",
+    "text": "23"
+   },
+   {
+    "id": "c",
+    "text": "183"
+   },
+   {
+    "id": "d",
+    "text": "50"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Bastano 23 persone: il paradosso del compleanno."
+ },
+ {
+  "id_question": "1028",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Matematica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi della matematica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 10.11"
+  },
+  "text": "Nel problema di Monty Hall, che cosa conviene fare dopo che il conduttore ha aperto una porta?",
+  "option": [
+   {
+    "id": "a",
+    "text": "È indifferente"
+   },
+   {
+    "id": "b",
+    "text": "Cambiare porta"
+   },
+   {
+    "id": "c",
+    "text": "Tenere la porta scelta"
+   },
+   {
+    "id": "d",
+    "text": "Ritirarsi"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Cambiando si vince con probabilità 2/3."
+ },
+ {
+  "id_question": "1029",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Matematica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi della matematica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 10.11"
+  },
+  "text": "Che cosa mostra l'albergo di Hilbert?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Che gli alberghi hanno un numero primo di stanze"
+   },
+   {
+    "id": "b",
+    "text": "Che la probabilità non supera mai 1"
+   },
+   {
+    "id": "c",
+    "text": "Che l'infinito non esiste"
+   },
+   {
+    "id": "d",
+    "text": "Che un insieme infinito «pieno» può ancora accogliere un elemento"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Spostando ogni ospite da n a n + 1 si libera una stanza."
+ },
+ {
+  "id_question": "1030",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Matematica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi della matematica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 10.11"
+  },
+  "text": "Che cosa descrive il paradosso di Simpson?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Un errore di calcolo con lo zero"
+   },
+   {
+    "id": "b",
+    "text": "Un numero che è pari e dispari"
+   },
+   {
+    "id": "c",
+    "text": "Una figura impossibile"
+   },
+   {
+    "id": "d",
+    "text": "Una tendenza che si inverte quando si uniscono gruppi di dati"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Per questo i dati aggregati vanno letti con cura."
+ }
+]

@@ -898,5 +898,113 @@
   ],
   "id_correct": "c",
   "formal_explanation": "Michele Novaro; il testo è di Goffredo Mameli."
+ },
+ {
+  "id_question": "926",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Musica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi della musica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 9.11"
+  },
+  "text": "Che cosa ha di particolare la scala di Shepard?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Si suona al contrario"
+   },
+   {
+    "id": "b",
+    "text": "Sembra salire all'infinito senza diventare più acuta"
+   },
+   {
+    "id": "c",
+    "text": "È stata scritta da Bach"
+   },
+   {
+    "id": "d",
+    "text": "Ha solo due note"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Un'illusione sonora, come le scale di Escher."
+ },
+ {
+  "id_question": "927",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Musica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi della musica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 9.11"
+  },
+  "text": "Chi compose 4′33″, il brano fatto di silenzio?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Arnold Schönberg"
+   },
+   {
+    "id": "b",
+    "text": "Igor Stravinskij"
+   },
+   {
+    "id": "c",
+    "text": "Philip Glass"
+   },
+   {
+    "id": "d",
+    "text": "John Cage"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "John Cage, 1952."
+ },
+ {
+  "id_question": "928",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Musica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi della musica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 9.11"
+  },
+  "text": "Che cosa mostra il paradosso del tritono di Diana Deutsch?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Il tritono non si può cantare"
+   },
+   {
+    "id": "b",
+    "text": "Il silenzio è musica"
+   },
+   {
+    "id": "c",
+    "text": "Le note acute sono più forti"
+   },
+   {
+    "id": "d",
+    "text": "La stessa coppia di note sembra salire ad alcuni e scendere ad altri"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "La percezione dipende da chi ascolta."
  }
 ]

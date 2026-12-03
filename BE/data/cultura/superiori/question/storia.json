@@ -898,5 +898,149 @@
   ],
   "id_correct": "b",
   "formal_explanation": "Il 2 giugno 1946, Festa della Repubblica; la Costituzione entra in vigore il 1° gennaio 1948."
+ },
+ {
+  "id_question": "126",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Storia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi e dilemmi della storia",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 1.11"
+  },
+  "text": "Che cosa si intende per «vittoria di Pirro»?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Una vittoria in mare"
+   },
+   {
+    "id": "b",
+    "text": "Una vittoria senza combattere"
+   },
+   {
+    "id": "c",
+    "text": "Una vittoria che costa troppo"
+   },
+   {
+    "id": "d",
+    "text": "Una vittoria per sorpresa"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Pirro vinse ad Ascoli Satriano (279 a.C.) con perdite enormi."
+ },
+ {
+  "id_question": "127",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Storia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi e dilemmi della storia",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 1.11"
+  },
+  "text": "Contro chi combatteva Pirro nella battaglia da cui nasce l'espressione?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Gli Spartani"
+   },
+   {
+    "id": "b",
+    "text": "I Romani"
+   },
+   {
+    "id": "c",
+    "text": "I Persiani"
+   },
+   {
+    "id": "d",
+    "text": "I Cartaginesi"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "I Romani, nel 279 a.C."
+ },
+ {
+  "id_question": "128",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Storia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi e dilemmi della storia",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 1.11"
+  },
+  "text": "Che cosa osserva il paradosso di Tocqueville?",
+  "option": [
+   {
+    "id": "a",
+    "text": "I re più forti durano meno"
+   },
+   {
+    "id": "b",
+    "text": "Le guerre finiscono sempre in pareggio"
+   },
+   {
+    "id": "c",
+    "text": "Le rivolte scoppiano spesso quando le condizioni migliorano"
+   },
+   {
+    "id": "d",
+    "text": "Le rivoluzioni avvengono solo in inverno"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Crescono le aspettative e i problemi rimasti pesano di più."
+ },
+ {
+  "id_question": "129",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Storia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi e dilemmi della storia",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 1.11"
+  },
+  "text": "Quale fenomeno della Guerra fredda illustra il dilemma della sicurezza?",
+  "option": [
+   {
+    "id": "a",
+    "text": "La corsa agli armamenti"
+   },
+   {
+    "id": "b",
+    "text": "L'ONU"
+   },
+   {
+    "id": "c",
+    "text": "La caduta del Muro"
+   },
+   {
+    "id": "d",
+    "text": "Il piano Marshall"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Armarsi per difendersi spinge gli altri ad armarsi."
  }
 ]

@@ -898,5 +898,149 @@
   ],
   "id_correct": "d",
   "formal_explanation": "Due quartine e due terzine: 14 versi."
+ },
+ {
+  "id_question": "426",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Letteratura",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi e dilemmi in letteratura",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 4.11"
+  },
+  "text": "Come si chiama la figura retorica che accosta due parole opposte?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Similitudine"
+   },
+   {
+    "id": "b",
+    "text": "Anafora"
+   },
+   {
+    "id": "c",
+    "text": "Ossimoro"
+   },
+   {
+    "id": "d",
+    "text": "Metafora"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Per esempio «ghiaccio bollente»."
+ },
+ {
+  "id_question": "427",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Letteratura",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi e dilemmi in letteratura",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 4.11"
+  },
+  "text": "Chi scrisse il romanzo Comma 22?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Kurt Vonnegut"
+   },
+   {
+    "id": "b",
+    "text": "Joseph Heller"
+   },
+   {
+    "id": "c",
+    "text": "George Orwell"
+   },
+   {
+    "id": "d",
+    "text": "Ernest Hemingway"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Joseph Heller, 1961."
+ },
+ {
+  "id_question": "428",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Letteratura",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi e dilemmi in letteratura",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 4.11"
+  },
+  "text": "Che cosa indica l'espressione «comma 22»?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Una regola che si contraddice e da cui non si esce"
+   },
+   {
+    "id": "b",
+    "text": "Un verso di Dante"
+   },
+   {
+    "id": "c",
+    "text": "Un tipo di rima"
+   },
+   {
+    "id": "d",
+    "text": "Un articolo di legge sulle tasse"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Dal romanzo di Heller."
+ },
+ {
+  "id_question": "429",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Letteratura",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi e dilemmi in letteratura",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 4.11"
+  },
+  "text": "Chi immaginò la biblioteca che contiene tutti i libri possibili?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Italo Calvino"
+   },
+   {
+    "id": "b",
+    "text": "Umberto Eco"
+   },
+   {
+    "id": "c",
+    "text": "Jorge Luis Borges"
+   },
+   {
+    "id": "d",
+    "text": "Franz Kafka"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Borges, La biblioteca di Babele (1941)."
  }
 ]

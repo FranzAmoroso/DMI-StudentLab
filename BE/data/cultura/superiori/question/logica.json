@@ -1,0 +1,1082 @@
+[
+ {
+  "id_question": "1101",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Logica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Che cos'è la logica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 11.1"
+  },
+  "text": "Quale di queste frasi è una proposizione logica?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Magari piovesse!"
+   },
+   {
+    "id": "b",
+    "text": "Chiudi la porta!"
+   },
+   {
+    "id": "c",
+    "text": "Roma è in Italia."
+   },
+   {
+    "id": "d",
+    "text": "Che ore sono?"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Solo un'affermazione può essere vera o falsa."
+ },
+ {
+  "id_question": "1102",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Logica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Che cos'è la logica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 11.1"
+  },
+  "text": "Chi è considerato il fondatore della logica?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Platone"
+   },
+   {
+    "id": "b",
+    "text": "Socrate"
+   },
+   {
+    "id": "c",
+    "text": "Aristotele"
+   },
+   {
+    "id": "d",
+    "text": "Pitagora"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Aristotele, con gli scritti raccolti nell'Organon."
+ },
+ {
+  "id_question": "1103",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Logica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Che cos'è la logica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 11.1"
+  },
+  "text": "Che cosa afferma il principio di non contraddizione?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Ogni proposizione è vera"
+   },
+   {
+    "id": "b",
+    "text": "Una proposizione non può essere vera e falsa insieme"
+   },
+   {
+    "id": "c",
+    "text": "Tutto è relativo"
+   },
+   {
+    "id": "d",
+    "text": "Le premesse sono sempre vere"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Non A e non-A nello stesso tempo."
+ },
+ {
+  "id_question": "1104",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Logica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "I connettivi logici",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 11.2"
+  },
+  "text": "Quando è vera la congiunzione «A e B»?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Quando entrambe sono false"
+   },
+   {
+    "id": "b",
+    "text": "Quando entrambe sono vere"
+   },
+   {
+    "id": "c",
+    "text": "Quando almeno una è vera"
+   },
+   {
+    "id": "d",
+    "text": "Sempre"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Servono entrambe vere."
+ },
+ {
+  "id_question": "1105",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Logica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "I connettivi logici",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 11.2"
+  },
+  "text": "Quando è falsa l'implicazione «se A allora B»?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Quando B è vera"
+   },
+   {
+    "id": "b",
+    "text": "Quando A è falsa"
+   },
+   {
+    "id": "c",
+    "text": "Quando A è vera e B è falsa"
+   },
+   {
+    "id": "d",
+    "text": "Quando A e B sono false"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "È l'unico caso falso."
+ },
+ {
+  "id_question": "1106",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Logica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Tavole di verità",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 11.3"
+  },
+  "text": "Quante righe ha la tavola di verità di tre proposizioni?",
+  "option": [
+   {
+    "id": "a",
+    "text": "8"
+   },
+   {
+    "id": "b",
+    "text": "6"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "9"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "2³ = 8."
+ },
+ {
+  "id_question": "1107",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Logica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Tavole di verità",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 11.3"
+  },
+  "text": "Come si chiama una formula sempre vera, come «A o non A»?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Tautologia"
+   },
+   {
+    "id": "b",
+    "text": "Contraddizione"
+   },
+   {
+    "id": "c",
+    "text": "Paradosso"
+   },
+   {
+    "id": "d",
+    "text": "Fallacia"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Una tautologia."
+ },
+ {
+  "id_question": "1108",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Logica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Tavole di verità",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 11.3"
+  },
+  "text": "Secondo De Morgan, «non (A e B)» equivale a…",
+  "option": [
+   {
+    "id": "a",
+    "text": "non A o non B"
+   },
+   {
+    "id": "b",
+    "text": "A o B"
+   },
+   {
+    "id": "c",
+    "text": "A e non B"
+   },
+   {
+    "id": "d",
+    "text": "non A e non B"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "¬(A ∧ B) = ¬A ∨ ¬B."
+ },
+ {
+  "id_question": "1109",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Logica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il sillogismo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 11.4"
+  },
+  "text": "Da quante premesse è formato un sillogismo?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Una"
+   },
+   {
+    "id": "b",
+    "text": "Quattro"
+   },
+   {
+    "id": "c",
+    "text": "Due"
+   },
+   {
+    "id": "d",
+    "text": "Tre"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Due premesse e una conclusione."
+ },
+ {
+  "id_question": "1110",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Logica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il sillogismo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 11.4"
+  },
+  "text": "«Tutti i gatti volano; Fufi è un gatto; quindi Fufi vola». Il ragionamento è…",
+  "option": [
+   {
+    "id": "a",
+    "text": "Una tautologia"
+   },
+   {
+    "id": "b",
+    "text": "Valido ma con una premessa falsa"
+   },
+   {
+    "id": "c",
+    "text": "Non valido"
+   },
+   {
+    "id": "d",
+    "text": "Valido e fondato"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "La forma è corretta, ma una premessa è falsa."
+ },
+ {
+  "id_question": "1111",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Logica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Deduzione, induzione e abduzione",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 11.5"
+  },
+  "text": "Quale ragionamento va dai casi osservati a una regola generale?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Sillogismo"
+   },
+   {
+    "id": "b",
+    "text": "Abduzione"
+   },
+   {
+    "id": "c",
+    "text": "Deduzione"
+   },
+   {
+    "id": "d",
+    "text": "Induzione"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "L'induzione: conclusioni probabili, non certe."
+ },
+ {
+  "id_question": "1112",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Logica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Deduzione, induzione e abduzione",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 11.5"
+  },
+  "text": "Che cosa mostra la scoperta dei cigni neri in Australia?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Il limite dell'induzione"
+   },
+   {
+    "id": "b",
+    "text": "Un errore di calcolo"
+   },
+   {
+    "id": "c",
+    "text": "La forza della deduzione"
+   },
+   {
+    "id": "d",
+    "text": "Il principio del terzo escluso"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Un solo controesempio smentisce «tutti i cigni sono bianchi»."
+ },
+ {
+  "id_question": "1113",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Logica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Le fallacie",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 11.6"
+  },
+  "text": "Come si chiama la fallacia che attacca la persona invece dell'argomento?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Post hoc"
+   },
+   {
+    "id": "b",
+    "text": "Uomo di paglia"
+   },
+   {
+    "id": "c",
+    "text": "Ad hominem"
+   },
+   {
+    "id": "d",
+    "text": "Ad populum"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Ad hominem, «contro la persona»."
+ },
+ {
+  "id_question": "1114",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Logica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Le fallacie",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 11.6"
+  },
+  "text": "Quale fallacia presenta solo due alternative quando ce ne sono altre?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Ad hominem"
+   },
+   {
+    "id": "b",
+    "text": "Falsa dicotomia"
+   },
+   {
+    "id": "c",
+    "text": "Pendio scivoloso"
+   },
+   {
+    "id": "d",
+    "text": "Uomo di paglia"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "La falsa dicotomia."
+ },
+ {
+  "id_question": "1115",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Logica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Le fallacie",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 11.6"
+  },
+  "text": "«Ho indossato la maglia rossa e la squadra ha vinto: è merito della maglia». Che fallacia è?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Uomo di paglia"
+   },
+   {
+    "id": "b",
+    "text": "Post hoc"
+   },
+   {
+    "id": "c",
+    "text": "Ad populum"
+   },
+   {
+    "id": "d",
+    "text": "Tautologia"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Post hoc: scambiare la successione per causa."
+ },
+ {
+  "id_question": "1116",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Logica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Quantificatori e insiemi",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 11.7"
+  },
+  "text": "Qual è la negazione di «tutti i corvi sono neri»?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Nessun corvo è nero"
+   },
+   {
+    "id": "b",
+    "text": "Alcuni corvi sono neri"
+   },
+   {
+    "id": "c",
+    "text": "Tutti i corvi sono bianchi"
+   },
+   {
+    "id": "d",
+    "text": "Almeno un corvo non è nero"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Basta un corvo non nero."
+ },
+ {
+  "id_question": "1117",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Logica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Quantificatori e insiemi",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 11.7"
+  },
+  "text": "Che cosa significa il simbolo ∃?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Esiste almeno un"
+   },
+   {
+    "id": "b",
+    "text": "Per ogni"
+   },
+   {
+    "id": "c",
+    "text": "Non"
+   },
+   {
+    "id": "d",
+    "text": "Se e solo se"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Quantificatore esistenziale."
+ },
+ {
+  "id_question": "1118",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Logica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Logica e computer",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 11.8"
+  },
+  "text": "Chi creò l'algebra con i soli valori 0 e 1?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Alan Turing"
+   },
+   {
+    "id": "b",
+    "text": "Aristotele"
+   },
+   {
+    "id": "c",
+    "text": "Kurt Gödel"
+   },
+   {
+    "id": "d",
+    "text": "George Boole"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "L'algebra di Boole."
+ },
+ {
+  "id_question": "1119",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Logica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Logica e computer",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 11.8"
+  },
+  "text": "Quale porta logica dà 1 solo se entrambi gli ingressi valgono 1?",
+  "option": [
+   {
+    "id": "a",
+    "text": "OR"
+   },
+   {
+    "id": "b",
+    "text": "NOT"
+   },
+   {
+    "id": "c",
+    "text": "AND"
+   },
+   {
+    "id": "d",
+    "text": "XOR"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "AND, come la congiunzione."
+ },
+ {
+  "id_question": "1120",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Logica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Logica e computer",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 11.8"
+  },
+  "text": "Chi descrisse nel 1936 il modello teorico di ogni computer?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Leibniz"
+   },
+   {
+    "id": "b",
+    "text": "George Boole"
+   },
+   {
+    "id": "c",
+    "text": "Alan Turing"
+   },
+   {
+    "id": "d",
+    "text": "Claude Shannon"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "La macchina di Turing."
+ },
+ {
+  "id_question": "1121",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Logica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Indovinelli logici",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 11.9"
+  },
+  "text": "Sull'isola dei cavalieri (sempre sinceri) e dei furfanti (sempre bugiardi), chi può dire «Io sono un furfante»?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Entrambi"
+   },
+   {
+    "id": "b",
+    "text": "Solo un furfante"
+   },
+   {
+    "id": "c",
+    "text": "Nessuno dei due"
+   },
+   {
+    "id": "d",
+    "text": "Solo un cavaliere"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Un cavaliere mentirebbe, un furfante direbbe il vero."
+ },
+ {
+  "id_question": "1122",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Logica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "I grandi logici",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 11.10"
+  },
+  "text": "Chi scrisse i Principia Mathematica con Whitehead?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Bertrand Russell"
+   },
+   {
+    "id": "b",
+    "text": "Gödel"
+   },
+   {
+    "id": "c",
+    "text": "Frege"
+   },
+   {
+    "id": "d",
+    "text": "Boole"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Bertrand Russell."
+ },
+ {
+  "id_question": "1123",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Logica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "I grandi logici",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 11.10"
+  },
+  "text": "Chi fondò la logica moderna dei predicati nell'Ottocento?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Kant"
+   },
+   {
+    "id": "b",
+    "text": "Gottlob Frege"
+   },
+   {
+    "id": "c",
+    "text": "Hegel"
+   },
+   {
+    "id": "d",
+    "text": "Leibniz"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Gottlob Frege."
+ },
+ {
+  "id_question": "1124",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Logica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi della logica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 11.11"
+  },
+  "text": "Quale frase esprime il paradosso del mentitore?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Questa frase è falsa"
+   },
+   {
+    "id": "b",
+    "text": "Penso, dunque sono"
+   },
+   {
+    "id": "c",
+    "text": "So di non sapere"
+   },
+   {
+    "id": "d",
+    "text": "Tutti gli uomini sono mortali"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Se è vera è falsa, se è falsa è vera."
+ },
+ {
+  "id_question": "1125",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Logica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi della logica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 11.11"
+  },
+  "text": "A quale paradosso è legato il barbiere che rade chi non si rade da solo?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Paradosso dei gemelli"
+   },
+   {
+    "id": "b",
+    "text": "Paradosso di Fermi"
+   },
+   {
+    "id": "c",
+    "text": "Paradosso di Russell"
+   },
+   {
+    "id": "d",
+    "text": "Paradosso di Zenone"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "L'insieme degli insiemi che non contengono se stessi."
+ },
+ {
+  "id_question": "1126",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Logica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi della logica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 11.11"
+  },
+  "text": "Che cosa dimostrano i teoremi di incompletezza di Gödel (1931)?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Che esistono verità non dimostrabili dentro un sistema"
+   },
+   {
+    "id": "b",
+    "text": "Che ogni affermazione è dimostrabile"
+   },
+   {
+    "id": "c",
+    "text": "Che i computer non possono sbagliare"
+   },
+   {
+    "id": "d",
+    "text": "Che la matematica è contraddittoria"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "In ogni sistema abbastanza potente ci sono verità indimostrabili."
+ },
+ {
+  "id_question": "1127",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Logica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi della logica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 11.11"
+  },
+  "text": "A quale personaggio antico è attribuita una forma del paradosso del mentitore?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Talete"
+   },
+   {
+    "id": "b",
+    "text": "Pericle"
+   },
+   {
+    "id": "c",
+    "text": "Diogene"
+   },
+   {
+    "id": "d",
+    "text": "Epimenide"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Il cretese Epimenide: «tutti i cretesi mentono»."
+ },
+ {
+  "id_question": "1128",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Logica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi della logica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 11.11"
+  },
+  "text": "Nel paradosso dell'impiccagione a sorpresa, che cosa succede alla fine?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Il condannato indovina il giorno"
+   },
+   {
+    "id": "b",
+    "text": "Il boia arriva e il condannato è sorpreso"
+   },
+   {
+    "id": "c",
+    "text": "Il condannato viene liberato"
+   },
+   {
+    "id": "d",
+    "text": "Il giudice cambia idea"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Il ragionamento che escludeva ogni giorno era sbagliato."
+ },
+ {
+  "id_question": "1129",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Logica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi della logica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 11.11"
+  },
+  "text": "Quale teoria matematica fu messa in crisi dal paradosso di Russell?",
+  "option": [
+   {
+    "id": "a",
+    "text": "L'aritmetica dei numeri primi"
+   },
+   {
+    "id": "b",
+    "text": "Il calcolo delle probabilità"
+   },
+   {
+    "id": "c",
+    "text": "La teoria degli insiemi"
+   },
+   {
+    "id": "d",
+    "text": "La geometria euclidea"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Nel 1901, la teoria «ingenua» degli insiemi."
+ },
+ {
+  "id_question": "1130",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Logica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Deduzione, induzione e abduzione",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 11.5"
+  },
+  "text": "«L'erba è bagnata, quindi probabilmente ha piovuto». Che ragionamento è?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Tautologia"
+   },
+   {
+    "id": "b",
+    "text": "Abduzione"
+   },
+   {
+    "id": "c",
+    "text": "Deduzione"
+   },
+   {
+    "id": "d",
+    "text": "Sillogismo"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "La spiegazione più plausibile di un fatto."
+ }
+]

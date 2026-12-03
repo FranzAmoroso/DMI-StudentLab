@@ -17,7 +17,8 @@ def _files():
 
 def test_questions_are_well_formed():
     files = _files()
-    assert {'storia', 'geografia', 'scienze', 'letteratura', 'filosofia', 'arte', 'cinema', 'teatro', 'musica'} <= set(files)
+    assert {'storia', 'geografia', 'scienze', 'letteratura', 'filosofia', 'arte', 'cinema', 'teatro', 'musica',
+            'matematica', 'logica', 'fisica'} <= set(files)
     every_id = []
     for name, data in files.items():
         assert len(data) >= 12, name
@@ -43,7 +44,7 @@ def test_materie_and_mix(monkeypatch):
     assert names == sorted(names)
     mix = cp.mixed_questions(12, random.Random(1))
     assert len(mix) == 12 and len({q['id_question'] for q in mix}) == 12
-    # Materie diverse: a turno, nessuna materia più di due volte su 12 con 9 materie.
+    # Materie diverse: a turno, nessuna materia più di due volte su 12.
     subs = [q['metadata']['sub'] for q in mix]
     assert len(set(subs)) >= 6 and max(subs.count(s) for s in subs) <= 2
 
@@ -68,3 +69,11 @@ def test_is_mix():
 def test_is_culture():
     assert cp.is_culture('cultura', 'superiori') and cp.is_culture('CULTURA', 'SUPERIORI')
     assert not cp.is_culture('DMI', 'L-31')
+
+
+def test_paradoxes_are_extra_sections():
+    """I paradossi sono argomenti in più: ogni materia ha il paragrafo 11 con le sue domande."""
+    for name, data in _files().items():
+        sources = [q['metadata'].get('source', '') for q in data]
+        sections = {s.rsplit('.', 1)[-1] for s in sources if s.startswith('Libro')}
+        assert '11' in sections, name

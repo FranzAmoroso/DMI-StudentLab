@@ -898,5 +898,185 @@
   ],
   "id_correct": "b",
   "formal_explanation": "È il criterio di falsificabilità."
+ },
+ {
+  "id_question": "526",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Filosofia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi e dilemmi della filosofia",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 5.11"
+  },
+  "text": "Quale problema pone la nave di Teseo?",
+  "option": [
+   {
+    "id": "a",
+    "text": "L'origine del mondo"
+   },
+   {
+    "id": "b",
+    "text": "La guerra di Troia"
+   },
+   {
+    "id": "c",
+    "text": "La velocità delle navi antiche"
+   },
+   {
+    "id": "d",
+    "text": "L'identità di una cosa che cambia nel tempo"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "È ancora la stessa nave dopo aver cambiato tutte le assi?"
+ },
+ {
+  "id_question": "527",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Filosofia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi e dilemmi della filosofia",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 5.11"
+  },
+  "text": "Che cosa significa «sorite», il nome del paradosso del mucchio?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Mucchio"
+   },
+   {
+    "id": "b",
+    "text": "Sabbia"
+   },
+   {
+    "id": "c",
+    "text": "Dubbio"
+   },
+   {
+    "id": "d",
+    "text": "Granello"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Dal greco sōrós, «mucchio»."
+ },
+ {
+  "id_question": "528",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Filosofia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi e dilemmi della filosofia",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 5.11"
+  },
+  "text": "Nel paradosso di Buridano, perché l'asino muore?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Viene abbandonato"
+   },
+   {
+    "id": "b",
+    "text": "Beve acqua avvelenata"
+   },
+   {
+    "id": "c",
+    "text": "Non riesce a scegliere tra acqua e fieno"
+   },
+   {
+    "id": "d",
+    "text": "Mangia troppo"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Le due scelte sono perfettamente equivalenti."
+ },
+ {
+  "id_question": "529",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Filosofia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi e dilemmi della filosofia",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 5.11"
+  },
+  "text": "Chi propose il dilemma del carrello nel 1967?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Philippa Foot"
+   },
+   {
+    "id": "b",
+    "text": "Hannah Arendt"
+   },
+   {
+    "id": "c",
+    "text": "Simone de Beauvoir"
+   },
+   {
+    "id": "d",
+    "text": "Karl Popper"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "La filosofa britannica Philippa Foot."
+ },
+ {
+  "id_question": "530",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Filosofia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi e dilemmi della filosofia",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 5.11"
+  },
+  "text": "Secondo il paradosso della tolleranza di Popper, che cosa non si deve tollerare?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Le religioni"
+   },
+   {
+    "id": "b",
+    "text": "La critica"
+   },
+   {
+    "id": "c",
+    "text": "Le opinioni diverse"
+   },
+   {
+    "id": "d",
+    "text": "L'intolleranza che vuole distruggere la tolleranza"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Karl Popper, La società aperta e i suoi nemici (1945)."
  }
 ]

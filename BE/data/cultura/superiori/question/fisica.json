@@ -1,0 +1,1082 @@
+[
+ {
+  "id_question": "1201",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Fisica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Grandezze e misure",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 12.1"
+  },
+  "text": "Qual è l'unità di misura della massa nel Sistema internazionale?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Joule"
+   },
+   {
+    "id": "b",
+    "text": "Grammo"
+   },
+   {
+    "id": "c",
+    "text": "Newton"
+   },
+   {
+    "id": "d",
+    "text": "Kilogrammo"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Il kilogrammo; il newton misura le forze, quindi il peso."
+ },
+ {
+  "id_question": "1202",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Fisica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Grandezze e misure",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 12.1"
+  },
+  "text": "Quale di queste grandezze è un vettore?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Tempo"
+   },
+   {
+    "id": "b",
+    "text": "Temperatura"
+   },
+   {
+    "id": "c",
+    "text": "Massa"
+   },
+   {
+    "id": "d",
+    "text": "Velocità"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "La velocità ha direzione e verso."
+ },
+ {
+  "id_question": "1203",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Fisica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Grandezze e misure",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 12.1"
+  },
+  "text": "Sulla Luna il tuo peso è circa…",
+  "option": [
+   {
+    "id": "a",
+    "text": "Un sesto"
+   },
+   {
+    "id": "b",
+    "text": "Il doppio"
+   },
+   {
+    "id": "c",
+    "text": "Uguale"
+   },
+   {
+    "id": "d",
+    "text": "Zero"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "La gravità lunare è circa un sesto; la massa non cambia."
+ },
+ {
+  "id_question": "1204",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Fisica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il moto",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 12.2"
+  },
+  "text": "Quanto vale circa l'accelerazione di gravità sulla Terra?",
+  "option": [
+   {
+    "id": "a",
+    "text": "300 000 km/s"
+   },
+   {
+    "id": "b",
+    "text": "1 m/s²"
+   },
+   {
+    "id": "c",
+    "text": "98 m/s²"
+   },
+   {
+    "id": "d",
+    "text": "9,81 m/s²"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "g ≈ 9,81 m/s²."
+ },
+ {
+  "id_question": "1205",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Fisica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il moto",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 12.2"
+  },
+  "text": "Senza aria, un martello e una piuma lasciati cadere insieme…",
+  "option": [
+   {
+    "id": "a",
+    "text": "Arriva prima il martello"
+   },
+   {
+    "id": "b",
+    "text": "Arriva prima la piuma"
+   },
+   {
+    "id": "c",
+    "text": "La piuma resta sospesa"
+   },
+   {
+    "id": "d",
+    "text": "Arrivano insieme"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Lo verificò David Scott sulla Luna nel 1971."
+ },
+ {
+  "id_question": "1206",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Fisica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Le leggi di Newton",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 12.3"
+  },
+  "text": "Che cosa dice la seconda legge di Newton?",
+  "option": [
+   {
+    "id": "a",
+    "text": "P = m · g"
+   },
+   {
+    "id": "b",
+    "text": "E = mc²"
+   },
+   {
+    "id": "c",
+    "text": "F = m · a"
+   },
+   {
+    "id": "d",
+    "text": "V = R · I"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Forza uguale a massa per accelerazione."
+ },
+ {
+  "id_question": "1207",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Fisica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Le leggi di Newton",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 12.3"
+  },
+  "text": "In che anno Newton pubblicò i Principia?",
+  "option": [
+   {
+    "id": "a",
+    "text": "1543"
+   },
+   {
+    "id": "b",
+    "text": "1687"
+   },
+   {
+    "id": "c",
+    "text": "1610"
+   },
+   {
+    "id": "d",
+    "text": "1905"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "1687."
+ },
+ {
+  "id_question": "1208",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Fisica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Le leggi di Newton",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 12.3"
+  },
+  "text": "Quale principio spiega il rinculo di un fucile?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Inerzia"
+   },
+   {
+    "id": "b",
+    "text": "Conservazione della massa"
+   },
+   {
+    "id": "c",
+    "text": "Azione e reazione"
+   },
+   {
+    "id": "d",
+    "text": "Indeterminazione"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "La terza legge di Newton."
+ },
+ {
+  "id_question": "1209",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Fisica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "La gravitazione",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 12.4"
+  },
+  "text": "Chi scoprì che le orbite dei pianeti sono ellittiche?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Tolomeo"
+   },
+   {
+    "id": "b",
+    "text": "Copernico"
+   },
+   {
+    "id": "c",
+    "text": "Galileo"
+   },
+   {
+    "id": "d",
+    "text": "Keplero"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Giovanni Keplero."
+ },
+ {
+  "id_question": "1210",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Fisica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Lavoro ed energia",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 12.5"
+  },
+  "text": "In quale unità si misura l'energia?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Volt"
+   },
+   {
+    "id": "b",
+    "text": "Joule"
+   },
+   {
+    "id": "c",
+    "text": "Newton"
+   },
+   {
+    "id": "d",
+    "text": "Watt"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Il joule; il watt misura la potenza."
+ },
+ {
+  "id_question": "1211",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Fisica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Lavoro ed energia",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 12.5"
+  },
+  "text": "Qual è la formula dell'energia cinetica?",
+  "option": [
+   {
+    "id": "a",
+    "text": "½ m v²"
+   },
+   {
+    "id": "b",
+    "text": "m g h"
+   },
+   {
+    "id": "c",
+    "text": "m · a"
+   },
+   {
+    "id": "d",
+    "text": "F · s"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "½ m v²."
+ },
+ {
+  "id_question": "1212",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Fisica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Calore e termodinamica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 12.6"
+  },
+  "text": "A quanti gradi Celsius corrisponde lo zero assoluto?",
+  "option": [
+   {
+    "id": "a",
+    "text": "0 °C"
+   },
+   {
+    "id": "b",
+    "text": "−273,15 °C"
+   },
+   {
+    "id": "c",
+    "text": "−100 °C"
+   },
+   {
+    "id": "d",
+    "text": "−459 °C"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "0 K = −273,15 °C."
+ },
+ {
+  "id_question": "1213",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Fisica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Calore e termodinamica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 12.6"
+  },
+  "text": "Che cosa afferma il secondo principio della termodinamica?",
+  "option": [
+   {
+    "id": "a",
+    "text": "L'energia si crea dal nulla"
+   },
+   {
+    "id": "b",
+    "text": "La temperatura non cambia mai"
+   },
+   {
+    "id": "c",
+    "text": "Il calore passa spontaneamente dal caldo al freddo"
+   },
+   {
+    "id": "d",
+    "text": "Il freddo passa al caldo"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "E l'entropia di un sistema isolato non diminuisce."
+ },
+ {
+  "id_question": "1214",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Fisica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Onde, suono e luce",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 12.7"
+  },
+  "text": "Perché si vede il lampo prima di sentire il tuono?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Gli occhi sono più vicini"
+   },
+   {
+    "id": "b",
+    "text": "La luce è molto più veloce del suono"
+   },
+   {
+    "id": "c",
+    "text": "Il tuono nasce dopo"
+   },
+   {
+    "id": "d",
+    "text": "Il suono si ferma nelle nuvole"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Circa 300 000 km/s contro 343 m/s."
+ },
+ {
+  "id_question": "1215",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Fisica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Onde, suono e luce",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 12.7"
+  },
+  "text": "Come si chiama il fenomeno per cui la sirena sembra più acuta quando si avvicina?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Effetto Joule"
+   },
+   {
+    "id": "b",
+    "text": "Effetto fotoelettrico"
+   },
+   {
+    "id": "c",
+    "text": "Effetto serra"
+   },
+   {
+    "id": "d",
+    "text": "Effetto Doppler"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "L'effetto Doppler."
+ },
+ {
+  "id_question": "1216",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Fisica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Onde, suono e luce",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 12.7"
+  },
+  "text": "Il suono si propaga nel vuoto?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Sì, più veloce"
+   },
+   {
+    "id": "b",
+    "text": "Solo di notte"
+   },
+   {
+    "id": "c",
+    "text": "No"
+   },
+   {
+    "id": "d",
+    "text": "Sì, più lento"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Serve un mezzo come l'aria."
+ },
+ {
+  "id_question": "1217",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Fisica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Elettricità e magnetismo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 12.8"
+  },
+  "text": "Chi scoprì l'induzione elettromagnetica nel 1831?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Faraday"
+   },
+   {
+    "id": "b",
+    "text": "Marconi"
+   },
+   {
+    "id": "c",
+    "text": "Ohm"
+   },
+   {
+    "id": "d",
+    "text": "Volta"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Michael Faraday."
+ },
+ {
+  "id_question": "1218",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Fisica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Elettricità e magnetismo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 12.8"
+  },
+  "text": "Che cosa dice la legge di Ohm?",
+  "option": [
+   {
+    "id": "a",
+    "text": "V = R · I"
+   },
+   {
+    "id": "b",
+    "text": "E = mc²"
+   },
+   {
+    "id": "c",
+    "text": "F = m · a"
+   },
+   {
+    "id": "d",
+    "text": "P = V / I"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Tensione = resistenza × corrente."
+ },
+ {
+  "id_question": "1219",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Fisica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Elettricità e magnetismo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 12.8"
+  },
+  "text": "Chi ricevette il Nobel per la fisica nel 1909 per la radio?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Enrico Fermi"
+   },
+   {
+    "id": "b",
+    "text": "Antonio Meucci"
+   },
+   {
+    "id": "c",
+    "text": "Alessandro Volta"
+   },
+   {
+    "id": "d",
+    "text": "Guglielmo Marconi"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Guglielmo Marconi."
+ },
+ {
+  "id_question": "1220",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Fisica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "La relatività",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 12.9"
+  },
+  "text": "In che anno Einstein pubblicò la relatività ristretta?",
+  "option": [
+   {
+    "id": "a",
+    "text": "1915"
+   },
+   {
+    "id": "b",
+    "text": "1887"
+   },
+   {
+    "id": "c",
+    "text": "1905"
+   },
+   {
+    "id": "d",
+    "text": "1921"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "1905; la relatività generale è del 1915."
+ },
+ {
+  "id_question": "1221",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Fisica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "La relatività",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 12.9"
+  },
+  "text": "Per che cosa ricevette Einstein il premio Nobel?",
+  "option": [
+   {
+    "id": "a",
+    "text": "La relatività ristretta"
+   },
+   {
+    "id": "b",
+    "text": "La bomba atomica"
+   },
+   {
+    "id": "c",
+    "text": "L'effetto fotoelettrico"
+   },
+   {
+    "id": "d",
+    "text": "La relatività generale"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Nel 1921, per l'effetto fotoelettrico."
+ },
+ {
+  "id_question": "1222",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Fisica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Quanti e particelle",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 12.10"
+  },
+  "text": "Chi introdusse l'idea dei quanti di energia nel 1900?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Werner Heisenberg"
+   },
+   {
+    "id": "b",
+    "text": "Niels Bohr"
+   },
+   {
+    "id": "c",
+    "text": "Max Planck"
+   },
+   {
+    "id": "d",
+    "text": "Albert Einstein"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Max Planck."
+ },
+ {
+  "id_question": "1223",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Fisica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Quanti e particelle",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 12.10"
+  },
+  "text": "Chi formulò il principio di indeterminazione?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Schrödinger"
+   },
+   {
+    "id": "b",
+    "text": "Fermi"
+   },
+   {
+    "id": "c",
+    "text": "Bohr"
+   },
+   {
+    "id": "d",
+    "text": "Heisenberg"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Werner Heisenberg, 1927."
+ },
+ {
+  "id_question": "1224",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Fisica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Quanti e particelle",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 12.10"
+  },
+  "text": "Dove fu osservato il bosone di Higgs nel 2012?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Al Gran Sasso"
+   },
+   {
+    "id": "b",
+    "text": "A Los Alamos"
+   },
+   {
+    "id": "c",
+    "text": "Al CERN di Ginevra"
+   },
+   {
+    "id": "d",
+    "text": "A Chicago"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Al CERN, con l'acceleratore LHC."
+ },
+ {
+  "id_question": "1225",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Fisica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi della fisica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 12.11"
+  },
+  "text": "Nel paradosso dei gemelli, perché il viaggiatore torna più giovane?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Per la dilatazione del tempo ad alta velocità"
+   },
+   {
+    "id": "b",
+    "text": "Per la mancanza di gravità"
+   },
+   {
+    "id": "c",
+    "text": "Perché nello spazio non si invecchia"
+   },
+   {
+    "id": "d",
+    "text": "Per un errore degli orologi"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "La relatività ristretta; solo lui accelera e inverte la rotta."
+ },
+ {
+  "id_question": "1226",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Fisica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi della fisica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 12.11"
+  },
+  "text": "Che cosa voleva mostrare Schrödinger con il suo gatto?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Che il tempo si ferma"
+   },
+   {
+    "id": "b",
+    "text": "Che la luce è un'onda"
+   },
+   {
+    "id": "c",
+    "text": "Che i gatti vedono al buio"
+   },
+   {
+    "id": "d",
+    "text": "Quanto è strano applicare la meccanica quantistica agli oggetti quotidiani"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Il gatto sarebbe in una sovrapposizione finché nessuno osserva."
+ },
+ {
+  "id_question": "1227",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Fisica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi della fisica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 12.11"
+  },
+  "text": "Perché il cielo notturno è buio, secondo la soluzione del paradosso di Olbers?",
+  "option": [
+   {
+    "id": "a",
+    "text": "L'universo ha un'età finita e si espande"
+   },
+   {
+    "id": "b",
+    "text": "La Luna copre le stelle"
+   },
+   {
+    "id": "c",
+    "text": "Le stelle sono poche"
+   },
+   {
+    "id": "d",
+    "text": "L'atmosfera blocca la luce"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "La luce delle stelle più lontane non ci ha ancora raggiunti, e l'espansione la indebolisce."
+ },
+ {
+  "id_question": "1228",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Fisica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi della fisica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 12.11"
+  },
+  "text": "Quale principio sembrerebbe violare il demone di Maxwell?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Il secondo principio della termodinamica"
+   },
+   {
+    "id": "b",
+    "text": "La legge di Ohm"
+   },
+   {
+    "id": "c",
+    "text": "La conservazione della carica"
+   },
+   {
+    "id": "d",
+    "text": "La prima legge di Newton"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Separerebbe molecole calde e fredde senza lavoro."
+ },
+ {
+  "id_question": "1229",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Fisica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi della fisica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 12.11"
+  },
+  "text": "Che cosa mostra il paradosso del nonno?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Che i gemelli invecchiano allo stesso modo"
+   },
+   {
+    "id": "b",
+    "text": "Le contraddizioni dei viaggi nel passato"
+   },
+   {
+    "id": "c",
+    "text": "Che la luce invecchia"
+   },
+   {
+    "id": "d",
+    "text": "Che la gravità dipende dall'età"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Impedire la propria nascita renderebbe impossibile il viaggio."
+ },
+ {
+  "id_question": "1230",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Fisica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Calore e termodinamica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 12.6"
+  },
+  "text": "Qual è l'unità di misura della temperatura nel Sistema internazionale?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Grado Fahrenheit"
+   },
+   {
+    "id": "b",
+    "text": "Kelvin"
+   },
+   {
+    "id": "c",
+    "text": "Grado Celsius"
+   },
+   {
+    "id": "d",
+    "text": "Joule"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Il kelvin."
+ }
+]

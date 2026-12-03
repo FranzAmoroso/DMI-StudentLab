@@ -898,5 +898,149 @@
   ],
   "id_correct": "c",
   "formal_explanation": "Ottawa è la capitale; Toronto è la città più popolosa."
+ },
+ {
+  "id_question": "226",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Geografia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi della geografia",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 2.11"
+  },
+  "text": "Che cosa succede misurando una costa con un «righello» più piccolo?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Non si può misurare"
+   },
+   {
+    "id": "b",
+    "text": "La misura non cambia"
+   },
+   {
+    "id": "c",
+    "text": "La costa risulta più lunga"
+   },
+   {
+    "id": "d",
+    "text": "La costa risulta più corta"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Si seguono insenature sempre più piccole: il paradosso della linea costiera."
+ },
+ {
+  "id_question": "227",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Geografia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi della geografia",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 2.11"
+  },
+  "text": "Chi rese celebre il paradosso della costa della Gran Bretagna nel 1967?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Benoît Mandelbrot"
+   },
+   {
+    "id": "b",
+    "text": "Tolomeo"
+   },
+   {
+    "id": "c",
+    "text": "Gerardo Mercatore"
+   },
+   {
+    "id": "d",
+    "text": "Alexander von Humboldt"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Mandelbrot, il padre dei frattali."
+ },
+ {
+  "id_question": "228",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Geografia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi della geografia",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 2.11"
+  },
+  "text": "Nella carta di Mercatore, quale terra sembra molto più grande di quanto sia?",
+  "option": [
+   {
+    "id": "a",
+    "text": "L'India"
+   },
+   {
+    "id": "b",
+    "text": "L'Africa"
+   },
+   {
+    "id": "c",
+    "text": "Il Brasile"
+   },
+   {
+    "id": "d",
+    "text": "La Groenlandia"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "L'Africa è circa 14 volte più estesa."
+ },
+ {
+  "id_question": "229",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Geografia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi della geografia",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 2.11"
+  },
+  "text": "Che cosa descrive il paradosso dell'abbondanza?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Isole con troppi turisti"
+   },
+   {
+    "id": "b",
+    "text": "Paesi ricchi di risorse che crescono meno"
+   },
+   {
+    "id": "c",
+    "text": "Fiumi che portano troppa acqua"
+   },
+   {
+    "id": "d",
+    "text": "Città troppo popolose"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "La «maledizione delle risorse»."
  }
 ]
