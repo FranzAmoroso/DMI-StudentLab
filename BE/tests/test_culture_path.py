@@ -18,7 +18,7 @@ def _files():
 def test_questions_are_well_formed():
     files = _files()
     assert {'storia', 'geografia', 'scienze', 'letteratura', 'filosofia', 'arte', 'cinema', 'teatro', 'musica',
-            'matematica', 'logica', 'fisica'} <= set(files)
+            'matematica', 'logica', 'fisica', 'teoria_dei_giochi'} <= set(files)
     every_id = []
     for name, data in files.items():
         assert len(data) >= 12, name

@@ -1,0 +1,1082 @@
+[
+ {
+  "id_question": "1301",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teoria dei giochi",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Che cos'è la teoria dei giochi",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 13.1"
+  },
+  "text": "Che cosa studia la teoria dei giochi?",
+  "option": [
+   {
+    "id": "a",
+    "text": "La storia dello sport"
+   },
+   {
+    "id": "b",
+    "text": "Le decisioni in cui il risultato dipende anche dalle scelte degli altri"
+   },
+   {
+    "id": "c",
+    "text": "La probabilità di vincere alla lotteria"
+   },
+   {
+    "id": "d",
+    "text": "Solo i giochi da tavolo"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Le decisioni strategiche, interdipendenti."
+ },
+ {
+  "id_question": "1302",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teoria dei giochi",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Che cos'è la teoria dei giochi",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 13.1"
+  },
+  "text": "Chi scrisse nel 1944 Teoria dei giochi e comportamento economico?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Von Neumann e Morgenstern"
+   },
+   {
+    "id": "b",
+    "text": "Kahneman e Tversky"
+   },
+   {
+    "id": "c",
+    "text": "Nash e Selten"
+   },
+   {
+    "id": "d",
+    "text": "Keynes e Smith"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "John von Neumann e Oskar Morgenstern."
+ },
+ {
+  "id_question": "1303",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teoria dei giochi",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Che cos'è la teoria dei giochi",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 13.1"
+  },
+  "text": "Come si chiama il risultato che un giocatore ottiene da una combinazione di scelte?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Strategia"
+   },
+   {
+    "id": "b",
+    "text": "Payoff"
+   },
+   {
+    "id": "c",
+    "text": "Mossa"
+   },
+   {
+    "id": "d",
+    "text": "Equilibrio"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Il payoff: guadagno, punteggio o utilità."
+ },
+ {
+  "id_question": "1304",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teoria dei giochi",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Tipi di gioco",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 13.2"
+  },
+  "text": "Il poker è un gioco a informazione…",
+  "option": [
+   {
+    "id": "a",
+    "text": "Cooperativa"
+   },
+   {
+    "id": "b",
+    "text": "Imperfetta"
+   },
+   {
+    "id": "c",
+    "text": "Completa e perfetta"
+   },
+   {
+    "id": "d",
+    "text": "Perfetta"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Le carte degli altri restano nascoste."
+ },
+ {
+  "id_question": "1305",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teoria dei giochi",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Tipi di gioco",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 13.2"
+  },
+  "text": "Come si risolve un gioco sequenziale partendo dall'ultima mossa?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Con una strategia mista"
+   },
+   {
+    "id": "b",
+    "text": "Con il minimax"
+   },
+   {
+    "id": "c",
+    "text": "Con il voto a maggioranza"
+   },
+   {
+    "id": "d",
+    "text": "Con l'induzione a ritroso"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Si parte dalla fine e si torna indietro."
+ },
+ {
+  "id_question": "1306",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teoria dei giochi",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Tipi di gioco",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 13.2"
+  },
+  "text": "Come si rappresenta un gioco sequenziale?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Con un diagramma di Venn"
+   },
+   {
+    "id": "b",
+    "text": "Con un albero delle mosse"
+   },
+   {
+    "id": "c",
+    "text": "Con una sola tabella"
+   },
+   {
+    "id": "d",
+    "text": "Con un istogramma"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "La forma estesa."
+ },
+ {
+  "id_question": "1307",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teoria dei giochi",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Strategie dominanti",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 13.3"
+  },
+  "text": "Che cos'è una strategia dominante?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Quella scelta per prima"
+   },
+   {
+    "id": "b",
+    "text": "Quella scelta dal giocatore più forte"
+   },
+   {
+    "id": "c",
+    "text": "Quella che fa vincere sempre"
+   },
+   {
+    "id": "d",
+    "text": "La migliore qualunque cosa facciano gli altri"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Conviene in ogni caso."
+ },
+ {
+  "id_question": "1308",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teoria dei giochi",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "L'equilibrio di Nash",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 13.4"
+  },
+  "text": "Che cosa caratterizza un equilibrio di Nash?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Il risultato è il migliore per tutti"
+   },
+   {
+    "id": "b",
+    "text": "Nessuno ha interesse a cambiare da solo la propria scelta"
+   },
+   {
+    "id": "c",
+    "text": "Un giocatore vince sempre"
+   },
+   {
+    "id": "d",
+    "text": "Tutti vincono la stessa somma"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Ognuno fa il meglio dato ciò che fanno gli altri."
+ },
+ {
+  "id_question": "1309",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teoria dei giochi",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "L'equilibrio di Nash",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 13.4"
+  },
+  "text": "In che anno John Nash ricevette il Nobel per l'economia?",
+  "option": [
+   {
+    "id": "a",
+    "text": "1972"
+   },
+   {
+    "id": "b",
+    "text": "1950"
+   },
+   {
+    "id": "c",
+    "text": "1994"
+   },
+   {
+    "id": "d",
+    "text": "2001"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "1994, con Harsanyi e Selten."
+ },
+ {
+  "id_question": "1310",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teoria dei giochi",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "L'equilibrio di Nash",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 13.4"
+  },
+  "text": "Quale film racconta la vita di John Nash?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Will Hunting"
+   },
+   {
+    "id": "b",
+    "text": "La teoria del tutto"
+   },
+   {
+    "id": "c",
+    "text": "A Beautiful Mind"
+   },
+   {
+    "id": "d",
+    "text": "The Imitation Game"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "A Beautiful Mind (2001)."
+ },
+ {
+  "id_question": "1311",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teoria dei giochi",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il dilemma del prigioniero",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 13.5"
+  },
+  "text": "Nel dilemma del prigioniero, che cosa fanno due giocatori razionali?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Confessano entrambi"
+   },
+   {
+    "id": "b",
+    "text": "Uno confessa e uno tace"
+   },
+   {
+    "id": "c",
+    "text": "Scappano"
+   },
+   {
+    "id": "d",
+    "text": "Tacciono entrambi"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Confessare è la strategia dominante."
+ },
+ {
+  "id_question": "1312",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teoria dei giochi",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il dilemma del prigioniero",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 13.5"
+  },
+  "text": "Che cosa mostra il dilemma del prigioniero?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Che tacere è sempre meglio"
+   },
+   {
+    "id": "b",
+    "text": "Che interesse individuale e interesse comune possono non coincidere"
+   },
+   {
+    "id": "c",
+    "text": "Che il caso decide tutto"
+   },
+   {
+    "id": "d",
+    "text": "Che la polizia vince sempre"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Tacendo insieme starebbero meglio, ma non conviene a nessuno da solo."
+ },
+ {
+  "id_question": "1313",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teoria dei giochi",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il dilemma del prigioniero",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 13.5"
+  },
+  "text": "Chi diede il nome e la storia dei prigionieri al dilemma?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Albert Tucker"
+   },
+   {
+    "id": "b",
+    "text": "John Nash"
+   },
+   {
+    "id": "c",
+    "text": "Robert Axelrod"
+   },
+   {
+    "id": "d",
+    "text": "Von Neumann"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Il matematico Albert Tucker, nel 1950."
+ },
+ {
+  "id_question": "1314",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teoria dei giochi",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Somma zero e strategie miste",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 13.6"
+  },
+  "text": "Che cos'è un gioco a somma zero?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Tutti vincono"
+   },
+   {
+    "id": "b",
+    "text": "Si gioca senza soldi"
+   },
+   {
+    "id": "c",
+    "text": "Nessuno vince niente"
+   },
+   {
+    "id": "d",
+    "text": "Ciò che uno vince l'altro lo perde"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Come gli scacchi o il poker a due."
+ },
+ {
+  "id_question": "1315",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teoria dei giochi",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Somma zero e strategie miste",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 13.6"
+  },
+  "text": "Qual è la strategia migliore a carta, forbice, sasso contro un avversario razionale?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Ripetere la mossa vincente"
+   },
+   {
+    "id": "b",
+    "text": "Giocare sempre sasso"
+   },
+   {
+    "id": "c",
+    "text": "Scegliere a caso con probabilità 1/3 ciascuna"
+   },
+   {
+    "id": "d",
+    "text": "Copiare l'avversario"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Una strategia mista."
+ },
+ {
+  "id_question": "1316",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teoria dei giochi",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Somma zero e strategie miste",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 13.6"
+  },
+  "text": "Perché il calcio di rigore è un esempio di strategie miste?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Il portiere sceglie dopo il tiro"
+   },
+   {
+    "id": "b",
+    "text": "Le regole cambiano a ogni tiro"
+   },
+   {
+    "id": "c",
+    "text": "Chi diventa prevedibile viene sfruttato dall'altro"
+   },
+   {
+    "id": "d",
+    "text": "Vince sempre il tiratore"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Tiratore e portiere devono essere imprevedibili."
+ },
+ {
+  "id_question": "1317",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teoria dei giochi",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Coordinamento e conflitto",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 13.7"
+  },
+  "text": "Quale gioco descrive la scelta tra collaborare per un cervo o cacciare da soli una lepre?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Gioco dell'ultimatum"
+   },
+   {
+    "id": "b",
+    "text": "Caccia al cervo"
+   },
+   {
+    "id": "c",
+    "text": "Battaglia dei sessi"
+   },
+   {
+    "id": "d",
+    "text": "Gioco del pollo"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Ispirato a Rousseau: la cooperazione richiede fiducia."
+ },
+ {
+  "id_question": "1318",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teoria dei giochi",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Coordinamento e conflitto",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 13.7"
+  },
+  "text": "Che cosa sono i «punti focali» di Thomas Schelling?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Soluzioni «naturali» scelte senza accordarsi"
+   },
+   {
+    "id": "b",
+    "text": "Le mosse vietate"
+   },
+   {
+    "id": "c",
+    "text": "Le regole di un gioco"
+   },
+   {
+    "id": "d",
+    "text": "I punti di un torneo"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Per esempio incontrarsi al Colosseo a mezzogiorno."
+ },
+ {
+  "id_question": "1319",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teoria dei giochi",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Coordinamento e conflitto",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 13.7"
+  },
+  "text": "Quale gioco spiega la deterrenza della Guerra fredda?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Il millepiedi"
+   },
+   {
+    "id": "b",
+    "text": "Carta, forbice, sasso"
+   },
+   {
+    "id": "c",
+    "text": "Il gioco del dittatore"
+   },
+   {
+    "id": "d",
+    "text": "Il gioco del pollo"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Chi cede perde la faccia, ma se nessuno cede è il disastro."
+ },
+ {
+  "id_question": "1320",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teoria dei giochi",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Giochi ripetuti e cooperazione",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 13.8"
+  },
+  "text": "Quale strategia vinse i tornei di Axelrod sul dilemma ripetuto?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Scegliere a caso"
+   },
+   {
+    "id": "b",
+    "text": "Tit for tat"
+   },
+   {
+    "id": "c",
+    "text": "Cooperare sempre"
+   },
+   {
+    "id": "d",
+    "text": "Tradire sempre"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Coopera alla prima mossa, poi copia l'avversario."
+ },
+ {
+  "id_question": "1321",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teoria dei giochi",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Giochi ripetuti e cooperazione",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 13.8"
+  },
+  "text": "Perché nei giochi ripetuti la cooperazione diventa conveniente?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Le regole la impongono"
+   },
+   {
+    "id": "b",
+    "text": "Chi tradisce oggi viene punito domani"
+   },
+   {
+    "id": "c",
+    "text": "Il premio diminuisce"
+   },
+   {
+    "id": "d",
+    "text": "I giocatori si stancano"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "È l'«ombra del futuro»."
+ },
+ {
+  "id_question": "1322",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teoria dei giochi",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Economia, mercati e aste",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 13.9"
+  },
+  "text": "Nell'asta di Vickrey il vincitore paga…",
+  "option": [
+   {
+    "id": "a",
+    "text": "La media delle offerte"
+   },
+   {
+    "id": "b",
+    "text": "La seconda offerta più alta"
+   },
+   {
+    "id": "c",
+    "text": "Il prezzo di partenza"
+   },
+   {
+    "id": "d",
+    "text": "La propria offerta"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Così conviene offrire il proprio valore vero."
+ },
+ {
+  "id_question": "1323",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teoria dei giochi",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Economia, mercati e aste",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 13.9"
+  },
+  "text": "Che cos'è la maledizione del vincitore?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Chi vince un'asta spesso ha pagato troppo"
+   },
+   {
+    "id": "b",
+    "text": "Il premio viene diviso"
+   },
+   {
+    "id": "c",
+    "text": "Chi vince deve rigiocare"
+   },
+   {
+    "id": "d",
+    "text": "Il vincitore perde la volta dopo"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Vince chi ha sopravvalutato di più il bene."
+ },
+ {
+  "id_question": "1324",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teoria dei giochi",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Economia, mercati e aste",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 13.9"
+  },
+  "text": "Perché un cartello tra imprese è instabile?",
+  "option": [
+   {
+    "id": "a",
+    "text": "I prezzi sono fissati dallo Stato"
+   },
+   {
+    "id": "b",
+    "text": "A ciascuna conviene abbassare di nascosto il prezzo"
+   },
+   {
+    "id": "c",
+    "text": "Nessuno compra"
+   },
+   {
+    "id": "d",
+    "text": "Le imprese sono troppe"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "È un dilemma del prigioniero."
+ },
+ {
+  "id_question": "1325",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teoria dei giochi",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Psicologia e comportamento",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 13.10"
+  },
+  "text": "Che cosa mostrano gli esperimenti sul gioco dell'ultimatum?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Si offre sempre tutto"
+   },
+   {
+    "id": "b",
+    "text": "Si accetta sempre qualsiasi offerta"
+   },
+   {
+    "id": "c",
+    "text": "Nessuno partecipa"
+   },
+   {
+    "id": "d",
+    "text": "Le offerte molto basse vengono spesso rifiutate"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Conta il senso di equità, non solo il guadagno."
+ },
+ {
+  "id_question": "1326",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teoria dei giochi",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Psicologia e comportamento",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 13.10"
+  },
+  "text": "Chi fu la prima donna a ricevere il Nobel per l'economia, per gli studi sui beni comuni?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Esther Duflo"
+   },
+   {
+    "id": "b",
+    "text": "Joan Robinson"
+   },
+   {
+    "id": "c",
+    "text": "Claudia Goldin"
+   },
+   {
+    "id": "d",
+    "text": "Elinor Ostrom"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Elinor Ostrom, nel 2009."
+ },
+ {
+  "id_question": "1327",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teoria dei giochi",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Psicologia e comportamento",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 13.10"
+  },
+  "text": "Come si chiama chi approfitta di un bene comune senza contribuire?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Arbitro"
+   },
+   {
+    "id": "b",
+    "text": "Tit for tat"
+   },
+   {
+    "id": "c",
+    "text": "Monopolista"
+   },
+   {
+    "id": "d",
+    "text": "Free rider"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Lo «scroccone»."
+ },
+ {
+  "id_question": "1328",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teoria dei giochi",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi e dilemmi della teoria dei giochi",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 13.11"
+  },
+  "text": "Che cosa afferma il paradosso di Braess?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Aggiungere una strada può rallentare il traffico"
+   },
+   {
+    "id": "b",
+    "text": "Il traffico non dipende dalle strade"
+   },
+   {
+    "id": "c",
+    "text": "Più strade riducono sempre il traffico"
+   },
+   {
+    "id": "d",
+    "text": "Le strade a senso unico sono più veloci"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Ognuno sceglie per sé e l'equilibrio peggiora."
+ },
+ {
+  "id_question": "1329",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teoria dei giochi",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi e dilemmi della teoria dei giochi",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 13.11"
+  },
+  "text": "Che cosa mostra il paradosso di Condorcet?",
+  "option": [
+   {
+    "id": "a",
+    "text": "La maggioranza può avere preferenze cicliche"
+   },
+   {
+    "id": "b",
+    "text": "Vince sempre il candidato migliore"
+   },
+   {
+    "id": "c",
+    "text": "Votare non serve"
+   },
+   {
+    "id": "d",
+    "text": "Il voto segreto è impossibile"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "A batte B, B batte C, C batte A."
+ },
+ {
+  "id_question": "1330",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teoria dei giochi",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Paradossi e dilemmi della teoria dei giochi",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 13.11"
+  },
+  "text": "Nell'asta del dollaro di Shubik, che cosa succede di solito?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Vince chi offre meno"
+   },
+   {
+    "id": "b",
+    "text": "Il dollaro si vende a metà prezzo"
+   },
+   {
+    "id": "c",
+    "text": "Le offerte superano il valore del dollaro"
+   },
+   {
+    "id": "d",
+    "text": "Nessuno fa offerte"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "La trappola dell'escalation: paga anche il secondo."
+ }
+]
