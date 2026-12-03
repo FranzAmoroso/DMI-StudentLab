@@ -181,6 +181,12 @@ class User(Base):
     community_visibility_by = Column(Integer, nullable=True)
     community_visibility_at = Column(DateTime(timezone=True), nullable=True)
 
+    # Admin con permessi per area (Admin → Ruoli e permessi): aree separate da virgola, decise dal creator.
+    admin_permissions = Column(Text, nullable=True)
+    admin_previous_role = Column(String(20), nullable=True)
+    admin_permissions_by = Column(Integer, nullable=True)
+    admin_permissions_at = Column(DateTime(timezone=True), nullable=True)
+
     # Email dell'ateneo confermata con codice: solo dominio, data e impronta (HMAC), mai l'indirizzo.
     institutional_email_domain = Column(String(255), nullable=True)
     institutional_email_verified_at = Column(DateTime(timezone=True), nullable=True)

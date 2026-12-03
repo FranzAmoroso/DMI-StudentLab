@@ -1,5 +1,6 @@
 """Domande degli studenti: regole comuni (ruoli, etichette, serializzazione,
 contatori, allegati). Le route sono in routes/faq.py."""
+from services.admin_permissions import staff_can
 import hashlib
 import hmac
 import json
@@ -51,7 +52,7 @@ GUEST_FILES = {'.pdf', '.png', '.jpg', '.jpeg'}
 
 
 def is_admin(user: User | None) -> bool:
-    return user is not None and (user.role or '') in ADMIN_ROLES
+    return user is not None and staff_can(user, 'contenuti')
 
 
 def is_teacher_of(db: Session, user: User | None, subject_id: int | None) -> bool:

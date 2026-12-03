@@ -4,6 +4,7 @@ In più: l'admin può chiedere informazioni (percorso, matricola, certificato…
 dall'app con allegati, e tutto resta nella conversazione della richiesta (verification_messages).
 Regole e controlli in services/student_verification.py.
 """
+from services.admin_permissions import staff_can
 import logging
 import re
 from contextlib import contextmanager
@@ -416,7 +417,7 @@ async def download_attachment(attachment_id: int, db: Session = Depends(get_db),
     message = db.get(VerificationMessage, item.message_id) if item else None
     if item is None or message is None:
         raise HTTPException(404, 'File non disponibile.')
-    if message.user_id != user.id and (user.role or '') not in ADMIN_ROLES:
+    if message.user_id != user.id and not staff_can(user, 'utenti'):
         raise HTTPException(404, 'File non disponibile.')
     if item.deleted_at is not None:
         raise HTTPException(410, 'Il file è stato cancellato dopo la conclusione della verifica.')

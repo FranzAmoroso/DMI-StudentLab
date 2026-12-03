@@ -2753,6 +2753,31 @@ class ApiService {
         await http.get(_apiUri('/game/medals/me/progress'), headers: _jsonHeaders), 'Medaglie non disponibili');
   }
 
+  /// Ruolo e aree di chi apre il pannello admin: {role, creator, areas}.
+  Future<Map<String, dynamic>> getMyAdminPermissions() async {
+    return _decodeMapResponse(
+        await http.get(_apiUri('/admin/permissions/me'), headers: _jsonHeaders), 'Permessi non disponibili');
+  }
+
+  /// Solo creator: aree disponibili ed elenco degli admin.
+  Future<Map<String, dynamic>> getAdminPermissions() async {
+    return _decodeMapResponse(
+        await http.get(_apiUri('/admin/permissions'), headers: _jsonHeaders), 'Ruoli non disponibili');
+  }
+
+  Future<Map<String, dynamic>> saveAdminAreas(int userId, List<String> areas) async {
+    return _decodeMapResponse(
+        await http.put(_apiUri('/admin/permissions/$userId'),
+            headers: _jsonHeaders, body: jsonEncode(<String, dynamic>{'areas': areas})),
+        'Permessi non salvati');
+  }
+
+  Future<Map<String, dynamic>> revokeAdmin(int userId) async {
+    return _decodeMapResponse(
+        await http.post(_apiUri('/admin/permissions/$userId/revoke'), headers: _jsonHeaders),
+        'Non riuscito');
+  }
+
   /// Opacità della scena sullo sfondo (pubblica): {light, dark, max} in percentuale.
   Future<Map<String, dynamic>> getSceneSettings() async {
     return _decodeMapResponse(await http.get(_apiUri('/app/scene'), headers: _jsonHeaders), 'Sfondo non disponibile');

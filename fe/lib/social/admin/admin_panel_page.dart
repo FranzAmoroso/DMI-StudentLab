@@ -18,6 +18,8 @@ import '../../theme/nightTheme.dart';
 import 'admin_hub_page.dart';
 import 'admin_app_updates_page.dart';
 import 'admin_scene_page.dart';
+import 'admin_access.dart';
+import 'admin_roles_page.dart';
 import 'admin_engagement_page.dart';
 import '../../services/teacher_promotion_api_service.dart';
 
@@ -118,6 +120,9 @@ class _AdminPanelPageState extends State<AdminPanelPage> {
 
       final bool authorized =
           isDeveloper || await _apiService.canAccessAdminPanel();
+
+      // Aree concesse dal creator: il pannello mostra solo quelle.
+      if (authorized && !isDeveloper) await AdminAccess.load();
 
       if (!mounted) return;
 
@@ -763,6 +768,12 @@ class _AdminPanelPageState extends State<AdminPanelPage> {
           onTap: () => _openProtectedPage(const AdminScenePage()),
         ),
         _AdminModuleCard(
+          icon: Icons.admin_panel_settings_outlined,
+          title: 'Ruoli e permessi',
+          description: 'Cosa può gestire ogni admin.',
+          onTap: () => _openProtectedPage(const AdminRolesPage()),
+        ),
+        _AdminModuleCard(
           icon: Icons.shield_outlined,
           title: 'Sicurezza',
           description: 'Autorizzazioni e controlli di sicurezza della piattaforma.',
@@ -829,7 +840,10 @@ class _AdminGrid extends StatelessWidget {
 
           mainAxisExtent: 190,
 
-          children: children,
+          // Solo i riquadri delle aree concesse (il creator li vede tutti).
+          children: children
+              .where((Widget w) => w is! _AdminModuleCard || AdminAccess.showsTitle(w.title))
+              .toList(),
         );
       },
     );

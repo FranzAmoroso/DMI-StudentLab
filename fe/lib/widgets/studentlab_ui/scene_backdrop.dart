@@ -1,6 +1,8 @@
 // StudentLab · scena del caricamento su tutta l'app.
 //
-// Flusso: MaterialApp.builder (main.dart) mette questo widget sopra le schermate.
+// Flusso: MaterialApp.builder (main.dart) mette questo widget sopra le schermate; resta
+// nascosto durante caricamento, introduzione e accesso e compare (in dissolvenza) quando
+// si apre la Home (HomePage chiama StudentLabSceneSettings.show()).
 // Disegna la scena finale di web/index.html, con gli elementi nelle stesse posizioni:
 // cielo, sole (luna nei temi scuri), Etna in eruzione con neve, lava e fumo, colline,
 // università, 'U Liotru, mare con i Faraglioni e la barca. I colori sono quelli del tema
@@ -31,6 +33,13 @@ class StudentLabSceneSettings {
   /// [chiari, scuri] in percentuale.
   static final ValueNotifier<List<int>> opacity = ValueNotifier<List<int>>(<int>[defaultLight, defaultDark]);
   static bool _loading = false;
+
+  /// Diventa vero quando si apre la Home: prima la scena non si vede.
+  static final ValueNotifier<bool> shown = ValueNotifier<bool>(false);
+
+  static void show() {
+    if (!shown.value) shown.value = true;
+  }
 
   static Future<void> load() async {
     if (_loading) return;
@@ -69,8 +78,7 @@ class _StudentLabSceneBackdropState extends State<StudentLabSceneBackdrop> {
   @override
   Widget build(BuildContext context) {
     final bool light = AppPalette.currentIsLight;
-    return IgnorePointer(
-      child: ValueListenableBuilder<List<int>>(
+    final Widget scene = ValueListenableBuilder<List<int>>(
         valueListenable: StudentLabSceneSettings.opacity,
         builder: (BuildContext context, List<int> saved, Widget? child) {
           final int percent = widget.previewPercent ?? (light ? saved[0] : saved[1]);
@@ -88,6 +96,18 @@ class _StudentLabSceneBackdropState extends State<StudentLabSceneBackdrop> {
             ),
           );
         },
+      );
+    if (widget.previewPercent != null) return IgnorePointer(child: scene);
+    return IgnorePointer(
+      child: ValueListenableBuilder<bool>(
+        valueListenable: StudentLabSceneSettings.shown,
+        builder: (BuildContext context, bool shown, Widget? child) => AnimatedOpacity(
+          opacity: shown ? 1 : 0,
+          duration: const Duration(milliseconds: 700),
+          curve: Curves.easeOut,
+          child: shown ? child : const SizedBox.expand(),
+        ),
+        child: scene,
       ),
     );
   }
