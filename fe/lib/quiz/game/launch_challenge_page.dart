@@ -10,7 +10,7 @@ import '../../theme/nightTheme.dart';
 import 'game_widgets.dart';
 import 'my_challenges_page.dart';
 
-/// Materia scelta: null = «Casuale».
+/// Materia della sfida. Cultura generale: una materia oppure «casuale» (domande di materie diverse mescolate).
 class ChallengeSubject {
   const ChallengeSubject({required this.department, required this.course, required this.subject, this.weight, this.questions});
 
@@ -22,6 +22,19 @@ class ChallengeSubject {
         questions: (data['questions'] as num?)?.toInt(),
       );
 
+  /// Cultura generale: una materia o [randomSubject].
+  factory ChallengeSubject.culture(String subject) => ChallengeSubject(
+        department: cultureDepartment,
+        course: cultureCourse,
+        subject: subject,
+        weight: 1,
+        questions: 12,
+      );
+
+  static const String cultureDepartment = 'CULTURA';
+  static const String cultureCourse = 'SUPERIORI';
+  static const String randomSubject = 'casuale';
+
   final String department;
   final String course;
   final String subject;
@@ -30,56 +43,167 @@ class ChallengeSubject {
 
   static const ChallengeSubject random = ChallengeSubject(department: '', course: '', subject: '');
 
+  /// «Casuale» di cultura generale: il server mescola domande di materie diverse.
+  static ChallengeSubject get cultureRandom => ChallengeSubject.culture(randomSubject);
+
   bool get isRandom => subject.isEmpty;
 
-  String get label => subjectLabel(subject);
+  bool get isCulture =>
+      department.toUpperCase() == cultureDepartment && course.toUpperCase() == cultureCourse;
+
+  bool get isCultureRandom => isCulture && subject == randomSubject;
+
+  String get label {
+    if (isCultureRandom) return 'Cultura generale';
+    return subjectLabel(subject);
+  }
 }
 
-/// Elenco delle materie dei tuoi percorsi: risponde con la materia, con [ChallengeSubject.random]
-/// per «Casuale» o con `null` se si chiude senza scegliere.
-Future<ChallengeSubject?> showChallengeSubjectPicker(BuildContext context) {
+/// Scelta della materia: risponde con la materia (anche di cultura generale), con «Casuale»
+/// ([ChallengeSubject.random] = materie universitarie, [ChallengeSubject.cultureRandom] = cultura generale)
+/// o con `null` se si chiude senza scegliere.
+Future<ChallengeSubject?> showChallengeSubjectPicker(BuildContext context) => _openSheet(context, _SheetView.start);
+
+/// «Casuale»: materie universitarie o cultura generale (chi non ha materie universitarie vede solo la seconda).
+Future<ChallengeSubject?> showChallengeRandomPicker(BuildContext context) => _openSheet(context, _SheetView.random);
+
+Future<ChallengeSubject?> _openSheet(BuildContext context, _SheetView view) {
   return showModalBottomSheet<ChallengeSubject>(
     context: context,
     isScrollControlled: true,
     backgroundColor: AppColors.eleganceDeepNavy,
     constraints: const BoxConstraints(maxWidth: 640),
-    builder: (_) => const _SubjectSheet(),
+    builder: (_) => _SubjectSheet(initialView: view),
   );
 }
 
 class _SubjectSheet extends StatefulWidget {
-  const _SubjectSheet();
+  const _SubjectSheet({required this.initialView});
+
+  final _SheetView initialView;
 
   @override
   State<_SubjectSheet> createState() => _SubjectSheetState();
 }
 
+enum _SheetView { start, random, culture, subjects }
+
 class _SubjectSheetState extends State<_SubjectSheet> {
   List<ChallengeSubject>? _subjects;
+  List<Map<String, dynamic>>? _culture;
   String? _error;
+  late _SheetView _view = widget.initialView;
 
   @override
   void initState() {
     super.initState();
     ApiService().getChallengeSubjects().then((List<Map<String, dynamic>> rows) {
-      if (mounted) setState(() => _subjects = rows.map(ChallengeSubject.fromMap).toList());
+      if (mounted) {
+        setState(() => _subjects =
+            rows.map(ChallengeSubject.fromMap).where((ChallengeSubject s) => !s.isCulture).toList());
+      }
+    }).catchError((Object error) {
+      if (mounted) setState(() => _subjects = <ChallengeSubject>[]);
+    });
+    ApiService().getChallengeCultureSubjects().then((List<Map<String, dynamic>> rows) {
+      if (mounted) setState(() => _culture = rows);
     }).catchError((Object error) {
       if (mounted) setState(() => _error = gameError(error, 'Materie non disponibili'));
     });
   }
 
+  String get _title => switch (_view) {
+        _SheetView.start => 'Materia',
+        _SheetView.random => 'Casuale',
+        _SheetView.culture => 'Cultura generale',
+        _SheetView.subjects => 'Materia universitaria',
+      };
+
+  List<Widget> _tiles() {
+    final List<ChallengeSubject> subjects = _subjects ?? const <ChallengeSubject>[];
+    switch (_view) {
+      case _SheetView.start:
+        return <Widget>[
+          _SubjectTile(
+            icon: Icons.public_rounded,
+            title: 'Cultura generale',
+            subtitle: '',
+            onTap: () => setState(() => _view = _SheetView.culture),
+          ),
+          _SubjectTile(
+            icon: Icons.casino_outlined,
+            title: 'Casuale',
+            subtitle: '',
+            onTap: () => subjects.isEmpty
+                ? Navigator.of(context).pop(ChallengeSubject.cultureRandom)
+                : setState(() => _view = _SheetView.random),
+          ),
+          if (subjects.isNotEmpty)
+            _SubjectTile(
+              icon: Icons.school_outlined,
+              title: 'Materia universitaria',
+              subtitle: '',
+              onTap: () => setState(() => _view = _SheetView.subjects),
+            ),
+        ];
+      case _SheetView.random:
+        return <Widget>[
+          if (subjects.isNotEmpty)
+            _SubjectTile(
+              icon: Icons.school_outlined,
+              title: 'Materie universitarie',
+              subtitle: '',
+              onTap: () => Navigator.of(context).pop(ChallengeSubject.random),
+            ),
+          _SubjectTile(
+            icon: Icons.public_rounded,
+            title: 'Cultura generale',
+            subtitle: '',
+            onTap: () => Navigator.of(context).pop(ChallengeSubject.cultureRandom),
+          ),
+        ];
+      case _SheetView.culture:
+        return <Widget>[
+          for (final Map<String, dynamic> m in _culture ?? const <Map<String, dynamic>>[])
+            _SubjectTile(
+              icon: Icons.menu_book_outlined,
+              title: subjectLabel(m['subject']),
+              subtitle: '12 domande · ×1',
+              onTap: () => Navigator.of(context).pop(ChallengeSubject.culture(m['subject']?.toString() ?? '')),
+            ),
+        ];
+      case _SheetView.subjects:
+        return <Widget>[
+          for (final ChallengeSubject s in subjects)
+            _SubjectTile(
+              icon: Icons.menu_book_outlined,
+              title: s.label,
+              subtitle: '${s.course.toUpperCase()} · ${s.questions ?? 12} domande · ${weightLabel(s.weight)}',
+              onTap: () => Navigator.of(context).pop(s),
+            ),
+        ];
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final List<ChallengeSubject>? subjects = _subjects;
+    final bool loading = _culture == null || _subjects == null;
     return SafeArea(
       child: SizedBox(
         height: MediaQuery.of(context).size.height * 0.7,
         child: Column(children: <Widget>[
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 18, 20, 8),
+            padding: const EdgeInsets.fromLTRB(8, 18, 20, 8),
             child: Row(children: <Widget>[
+              if (_view != widget.initialView)
+                IconButton(
+                  onPressed: () => setState(() => _view = widget.initialView),
+                  icon: Icon(Icons.arrow_back_rounded, color: AppColors.pureWhite.withValues(alpha: 0.7)),
+                )
+              else
+                const SizedBox(width: 12),
               Expanded(
-                child: Text('Materia',
+                child: Text(_title,
                     style: TextStyle(color: AppColors.pureWhite, fontSize: 16, fontWeight: FontWeight.w700)),
               ),
               IconButton(
@@ -91,23 +215,9 @@ class _SubjectSheetState extends State<_SubjectSheet> {
           Expanded(
             child: _error != null
                 ? PrivateNewsStateView(icon: Icons.error_outline_rounded, title: 'Materie non disponibili', message: _error!)
-                : subjects == null
+                : loading
                     ? const Center(child: CircularProgressIndicator())
-                    : ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 20), children: <Widget>[
-                        _SubjectTile(
-                          icon: Icons.casino_outlined,
-                          title: 'Casuale',
-                          subtitle: '',
-                          onTap: () => Navigator.of(context).pop(ChallengeSubject.random),
-                        ),
-                        for (final ChallengeSubject s in subjects)
-                          _SubjectTile(
-                            icon: Icons.menu_book_outlined,
-                            title: s.label,
-                            subtitle: '${s.course.toUpperCase()} · ${s.questions ?? 12} domande · ${weightLabel(s.weight)}',
-                            onTap: () => Navigator.of(context).pop(s),
-                          ),
-                      ]),
+                    : ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 20), children: _tiles()),
           ),
         ]),
       ),
@@ -178,6 +288,9 @@ class _LaunchChallengePageState extends State<LaunchChallengePage> {
   Map<String, dynamic>? _opponent;
   ChallengeSubject? _subject;
   bool _random = false;
+  // «Casuale»: materie universitarie (chi ne ha) o cultura generale.
+  bool _hasUniversity = false;
+  ChallengeSubject _randomKind = ChallengeSubject.cultureRandom;
   bool _sending = false;
 
   @override
@@ -192,6 +305,15 @@ class _LaunchChallengePageState extends State<LaunchChallengePage> {
     }
     _subject = widget.initialSubject;
     _random = widget.initialSubject == null;
+    _api.getChallengeSubjects().then((List<Map<String, dynamic>> rows) {
+      final bool university = rows.map(ChallengeSubject.fromMap).any((ChallengeSubject s) => !s.isCulture);
+      if (mounted && university) {
+        setState(() {
+          _hasUniversity = true;
+          _randomKind = ChallengeSubject.random;
+        });
+      }
+    }).catchError((Object error) {});
   }
 
   @override
@@ -226,8 +348,28 @@ class _LaunchChallengePageState extends State<LaunchChallengePage> {
     final ChallengeSubject? picked = await showChallengeSubjectPicker(context);
     if (!mounted || picked == null) return;
     setState(() {
-      if (!picked.isRandom) _subject = picked;
-      _random = picked.isRandom;
+      _random = picked.isRandom || picked.isCultureRandom;
+      if (_random) {
+        _randomKind = picked;
+      } else {
+        _subject = picked;
+      }
+    });
+  }
+
+  Future<void> _pickRandom() async {
+    if (!_hasUniversity) {
+      setState(() {
+        _random = true;
+        _randomKind = ChallengeSubject.cultureRandom;
+      });
+      return;
+    }
+    final ChallengeSubject? picked = await showChallengeRandomPicker(context);
+    if (!mounted || picked == null) return;
+    setState(() {
+      _random = true;
+      _randomKind = picked;
     });
   }
 
@@ -236,7 +378,7 @@ class _LaunchChallengePageState extends State<LaunchChallengePage> {
     if (opponentId == null) return;
     setState(() => _sending = true);
     try {
-      final ChallengeSubject? s = _random ? null : _subject;
+      final ChallengeSubject? s = _random ? (_randomKind.isRandom ? null : _randomKind) : _subject;
       final Map<String, dynamic> data = await _api.createChallenge(
           opponentId: opponentId, department: s?.department, course: s?.course, subject: s?.subject);
       final Map<String, dynamic> attempt = Map<String, dynamic>.from(data['attempt'] as Map? ?? const <String, dynamic>{});
@@ -362,9 +504,11 @@ class _LaunchChallengePageState extends State<LaunchChallengePage> {
       Wrap(spacing: 8, runSpacing: 8, children: <Widget>[
         ChoiceChip(
           avatar: const Icon(Icons.casino_outlined, size: 18),
-          label: const Text('Casuale'),
+          label: Text(_random && _hasUniversity
+              ? (_randomKind.isCultureRandom ? 'Casuale · Cultura generale' : 'Casuale · Materie universitarie')
+              : 'Casuale'),
           selected: _random,
-          onSelected: (_) => setState(() => _random = true),
+          onSelected: (_) => _pickRandom(),
         ),
         if (s != null)
           ChoiceChip(

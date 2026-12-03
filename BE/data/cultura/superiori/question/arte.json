@@ -1,0 +1,902 @@
+[
+ {
+  "id_question": "601",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Arte",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "L'arte antica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 6.1"
+  },
+  "text": "Quale capitello è decorato con foglie d'acanto?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Tuscanico"
+   },
+   {
+    "id": "b",
+    "text": "Corinzio"
+   },
+   {
+    "id": "c",
+    "text": "Ionico"
+   },
+   {
+    "id": "d",
+    "text": "Dorico"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Il capitello corinzio; lo ionico ha le volute, il dorico è semplice."
+ },
+ {
+  "id_question": "602",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Arte",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "L'arte antica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 6.1"
+  },
+  "text": "A quale dea era dedicato il Partenone di Atene?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Era"
+   },
+   {
+    "id": "b",
+    "text": "Afrodite"
+   },
+   {
+    "id": "c",
+    "text": "Atena"
+   },
+   {
+    "id": "d",
+    "text": "Artemide"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Atena Parthenos, protettrice della città."
+ },
+ {
+  "id_question": "603",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Arte",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "L'arte antica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 6.1"
+  },
+  "text": "Quale scultore greco fissò il «canone» delle proporzioni con il Doriforo?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Policleto"
+   },
+   {
+    "id": "b",
+    "text": "Prassitele"
+   },
+   {
+    "id": "c",
+    "text": "Mirone"
+   },
+   {
+    "id": "d",
+    "text": "Fidia"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Policleto; il Discobolo è di Mirone."
+ },
+ {
+  "id_question": "604",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Arte",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "L'arte antica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 6.1"
+  },
+  "text": "In quale grotta francese si trovano celebri pitture rupestri?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Altamira"
+   },
+   {
+    "id": "b",
+    "text": "Lascaux"
+   },
+   {
+    "id": "c",
+    "text": "Postumia"
+   },
+   {
+    "id": "d",
+    "text": "Frasassi"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Lascaux, circa 17.000 anni fa; Altamira è in Spagna."
+ },
+ {
+  "id_question": "605",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Arte",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "L'arte romana",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 6.2"
+  },
+  "text": "Sotto quale imperatore fu inaugurato il Colosseo nell'80 d.C.?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Tito"
+   },
+   {
+    "id": "b",
+    "text": "Adriano"
+   },
+   {
+    "id": "c",
+    "text": "Nerone"
+   },
+   {
+    "id": "d",
+    "text": "Augusto"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Il Colosseo, Anfiteatro Flavio, fu inaugurato sotto Tito."
+ },
+ {
+  "id_question": "606",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Arte",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "L'arte romana",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 6.2"
+  },
+  "text": "Come si chiama l'apertura al centro della cupola del Pantheon?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Lanterna"
+   },
+   {
+    "id": "b",
+    "text": "Rosone"
+   },
+   {
+    "id": "c",
+    "text": "Oculo"
+   },
+   {
+    "id": "d",
+    "text": "Abside"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "L'oculo lascia entrare la luce dall'alto."
+ },
+ {
+  "id_question": "607",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Arte",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il Medioevo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 6.3"
+  },
+  "text": "In quale città si trovano i mosaici di San Vitale?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Venezia"
+   },
+   {
+    "id": "b",
+    "text": "Roma"
+   },
+   {
+    "id": "c",
+    "text": "Ravenna"
+   },
+   {
+    "id": "d",
+    "text": "Palermo"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Ravenna, con Giustiniano e Teodora."
+ },
+ {
+  "id_question": "608",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Arte",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il Medioevo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 6.3"
+  },
+  "text": "Quale arco è tipico dello stile gotico?",
+  "option": [
+   {
+    "id": "a",
+    "text": "A sesto acuto"
+   },
+   {
+    "id": "b",
+    "text": "Ribassato"
+   },
+   {
+    "id": "c",
+    "text": "Trionfale"
+   },
+   {
+    "id": "d",
+    "text": "A tutto sesto"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "L'arco a sesto acuto spinge l'edificio verso l'alto."
+ },
+ {
+  "id_question": "609",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Arte",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il Medioevo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 6.3"
+  },
+  "text": "Dove si trova la Cappella degli Scrovegni affrescata da Giotto?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Siena"
+   },
+   {
+    "id": "b",
+    "text": "Firenze"
+   },
+   {
+    "id": "c",
+    "text": "Padova"
+   },
+   {
+    "id": "d",
+    "text": "Assisi"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "A Padova, inizio del Trecento."
+ },
+ {
+  "id_question": "610",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Arte",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il Quattrocento",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 6.4"
+  },
+  "text": "Chi costruì la cupola di Santa Maria del Fiore a Firenze?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Brunelleschi"
+   },
+   {
+    "id": "b",
+    "text": "Michelangelo"
+   },
+   {
+    "id": "c",
+    "text": "Alberti"
+   },
+   {
+    "id": "d",
+    "text": "Bramante"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Filippo Brunelleschi, 1420–1436."
+ },
+ {
+  "id_question": "611",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Arte",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il Quattrocento",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 6.4"
+  },
+  "text": "Chi dipinse la Nascita di Venere?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Botticelli"
+   },
+   {
+    "id": "b",
+    "text": "Tiziano"
+   },
+   {
+    "id": "c",
+    "text": "Raffaello"
+   },
+   {
+    "id": "d",
+    "text": "Leonardo"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Sandro Botticelli; è agli Uffizi."
+ },
+ {
+  "id_question": "612",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Arte",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il Quattrocento",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 6.4"
+  },
+  "text": "Quale scoperta permette nel Rinascimento di rappresentare lo spazio in modo realistico?",
+  "option": [
+   {
+    "id": "a",
+    "text": "La prospettiva lineare"
+   },
+   {
+    "id": "b",
+    "text": "Il mosaico"
+   },
+   {
+    "id": "c",
+    "text": "Il chiaroscuro"
+   },
+   {
+    "id": "d",
+    "text": "La pittura a olio"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "La prospettiva, studiata da Brunelleschi e applicata da Masaccio."
+ },
+ {
+  "id_question": "613",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Arte",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il Rinascimento maturo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 6.5"
+  },
+  "text": "In quale museo si trova la Gioconda?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Musei Vaticani"
+   },
+   {
+    "id": "b",
+    "text": "Prado"
+   },
+   {
+    "id": "c",
+    "text": "Uffizi"
+   },
+   {
+    "id": "d",
+    "text": "Louvre"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Al Louvre di Parigi."
+ },
+ {
+  "id_question": "614",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Arte",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il Rinascimento maturo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 6.5"
+  },
+  "text": "Dove si trova l'Ultima Cena di Leonardo?",
+  "option": [
+   {
+    "id": "a",
+    "text": "In Santa Maria delle Grazie a Milano"
+   },
+   {
+    "id": "b",
+    "text": "Al Louvre"
+   },
+   {
+    "id": "c",
+    "text": "Agli Uffizi"
+   },
+   {
+    "id": "d",
+    "text": "Nella Cappella Sistina"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Sul muro del refettorio di Santa Maria delle Grazie."
+ },
+ {
+  "id_question": "615",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Arte",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il Rinascimento maturo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 6.5"
+  },
+  "text": "Chi dipinse la volta della Cappella Sistina?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Leonardo"
+   },
+   {
+    "id": "b",
+    "text": "Michelangelo"
+   },
+   {
+    "id": "c",
+    "text": "Raffaello"
+   },
+   {
+    "id": "d",
+    "text": "Perugino"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Michelangelo, tra il 1508 e il 1512."
+ },
+ {
+  "id_question": "616",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Arte",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il Rinascimento maturo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 6.5"
+  },
+  "text": "Quale opera di Raffaello mostra Platone e Aristotele al centro?",
+  "option": [
+   {
+    "id": "a",
+    "text": "La Trasfigurazione"
+   },
+   {
+    "id": "b",
+    "text": "Lo Sposalizio della Vergine"
+   },
+   {
+    "id": "c",
+    "text": "La Scuola di Atene"
+   },
+   {
+    "id": "d",
+    "text": "Il Parnaso"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "La Scuola di Atene, nelle Stanze Vaticane."
+ },
+ {
+  "id_question": "617",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Arte",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il Rinascimento maturo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 6.5"
+  },
+  "text": "In quale museo di Firenze si trova il David di Michelangelo?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Bargello"
+   },
+   {
+    "id": "b",
+    "text": "Uffizi"
+   },
+   {
+    "id": "c",
+    "text": "Galleria dell'Accademia"
+   },
+   {
+    "id": "d",
+    "text": "Palazzo Pitti"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "L'originale è alla Galleria dell'Accademia; in piazza della Signoria c'è una copia."
+ },
+ {
+  "id_question": "618",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Arte",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il Barocco",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 6.6"
+  },
+  "text": "Quale pittore è celebre per i forti contrasti di luce e ombra, come nella Vocazione di san Matteo?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Tiziano"
+   },
+   {
+    "id": "b",
+    "text": "Bernini"
+   },
+   {
+    "id": "c",
+    "text": "Caravaggio"
+   },
+   {
+    "id": "d",
+    "text": "Canova"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Caravaggio; l'opera è in San Luigi dei Francesi a Roma."
+ },
+ {
+  "id_question": "619",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Arte",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il Barocco",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 6.6"
+  },
+  "text": "Chi progettò il colonnato di piazza San Pietro?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Borromini"
+   },
+   {
+    "id": "b",
+    "text": "Michelangelo"
+   },
+   {
+    "id": "c",
+    "text": "Bramante"
+   },
+   {
+    "id": "d",
+    "text": "Bernini"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Gian Lorenzo Bernini."
+ },
+ {
+  "id_question": "620",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Arte",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Neoclassicismo e Romanticismo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 6.7"
+  },
+  "text": "Chi scolpì Amore e Psiche?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Michelangelo"
+   },
+   {
+    "id": "b",
+    "text": "Donatello"
+   },
+   {
+    "id": "c",
+    "text": "Gian Lorenzo Bernini"
+   },
+   {
+    "id": "d",
+    "text": "Antonio Canova"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Canova, grande scultore neoclassico."
+ },
+ {
+  "id_question": "621",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Arte",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Neoclassicismo e Romanticismo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 6.7"
+  },
+  "text": "Chi dipinse Il bacio (1859)?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Eugène Delacroix"
+   },
+   {
+    "id": "b",
+    "text": "Gustav Klimt"
+   },
+   {
+    "id": "c",
+    "text": "Giovanni Fattori"
+   },
+   {
+    "id": "d",
+    "text": "Francesco Hayez"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Francesco Hayez; un Bacio famoso è anche di Klimt, ma del 1907–1908."
+ },
+ {
+  "id_question": "622",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Arte",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Impressionismo e oltre",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 6.8"
+  },
+  "text": "Da quale quadro prende il nome l'Impressionismo?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Le ninfee"
+   },
+   {
+    "id": "b",
+    "text": "Colazione sull'erba"
+   },
+   {
+    "id": "c",
+    "text": "Impressione, levar del sole"
+   },
+   {
+    "id": "d",
+    "text": "La Grenouillère"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Il quadro di Claude Monet esposto nel 1874."
+ },
+ {
+  "id_question": "623",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Arte",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Impressionismo e oltre",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 6.8"
+  },
+  "text": "Chi dipinse la Notte stellata (1889)?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Paul Cézanne"
+   },
+   {
+    "id": "b",
+    "text": "Claude Monet"
+   },
+   {
+    "id": "c",
+    "text": "Paul Gauguin"
+   },
+   {
+    "id": "d",
+    "text": "Vincent van Gogh"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Van Gogh; oggi è al MoMA di New York."
+ },
+ {
+  "id_question": "624",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Arte",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Le avanguardie del Novecento",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 6.9"
+  },
+  "text": "Quale movimento esalta velocità, macchine e modernità?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Futurismo"
+   },
+   {
+    "id": "b",
+    "text": "Cubismo"
+   },
+   {
+    "id": "c",
+    "text": "Surrealismo"
+   },
+   {
+    "id": "d",
+    "text": "Dada"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Il Futurismo, con il manifesto di Marinetti del 1909."
+ },
+ {
+  "id_question": "625",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Arte",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Tecniche e musei",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 6.10"
+  },
+  "text": "Che cos'è un affresco?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Un mosaico di vetro"
+   },
+   {
+    "id": "b",
+    "text": "Una scultura in gesso"
+   },
+   {
+    "id": "c",
+    "text": "Colori stesi sull'intonaco ancora fresco"
+   },
+   {
+    "id": "d",
+    "text": "Un dipinto a olio su tela"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Asciugando, il colore resta nel muro."
+ }
+]

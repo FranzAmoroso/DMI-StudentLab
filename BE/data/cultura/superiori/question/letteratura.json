@@ -1,0 +1,902 @@
+[
+ {
+  "id_question": "401",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Letteratura",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Le origini",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 4.1"
+  },
+  "text": "Quale opera di san Francesco è uno dei primi testi letterari in volgare?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Il Decameron"
+   },
+   {
+    "id": "b",
+    "text": "La Vita nova"
+   },
+   {
+    "id": "c",
+    "text": "Il Canzoniere"
+   },
+   {
+    "id": "d",
+    "text": "Il Cantico delle creature"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Il Cantico delle creature risale a circa il 1224."
+ },
+ {
+  "id_question": "402",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Letteratura",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Le origini",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 4.1"
+  },
+  "text": "A quale poeta della Scuola siciliana si attribuisce l'invenzione del sonetto?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Cielo d'Alcamo"
+   },
+   {
+    "id": "b",
+    "text": "Giacomo da Lentini"
+   },
+   {
+    "id": "c",
+    "text": "Guido Cavalcanti"
+   },
+   {
+    "id": "d",
+    "text": "Guido Guinizzelli"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Giacomo da Lentini, alla corte di Federico II."
+ },
+ {
+  "id_question": "403",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Letteratura",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Le origini",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 4.1"
+  },
+  "text": "Quale movimento poetico presenta la donna come «donna angelo»?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Ermetismo"
+   },
+   {
+    "id": "b",
+    "text": "Futurismo"
+   },
+   {
+    "id": "c",
+    "text": "Dolce stil novo"
+   },
+   {
+    "id": "d",
+    "text": "Verismo"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Il Dolce stil novo di Guinizzelli, Cavalcanti e del giovane Dante."
+ },
+ {
+  "id_question": "404",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Letteratura",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Dante Alighieri",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 4.2"
+  },
+  "text": "Quanti canti ha la Divina Commedia?",
+  "option": [
+   {
+    "id": "a",
+    "text": "99"
+   },
+   {
+    "id": "b",
+    "text": "120"
+   },
+   {
+    "id": "c",
+    "text": "100"
+   },
+   {
+    "id": "d",
+    "text": "33"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Uno di introduzione e 33 per ciascuna delle tre cantiche."
+ },
+ {
+  "id_question": "405",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Letteratura",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Dante Alighieri",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 4.2"
+  },
+  "text": "Chi guida Dante nell'Inferno e nel Purgatorio?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Omero"
+   },
+   {
+    "id": "b",
+    "text": "Virgilio"
+   },
+   {
+    "id": "c",
+    "text": "San Bernardo"
+   },
+   {
+    "id": "d",
+    "text": "Beatrice"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Virgilio; nel Paradiso la guida è Beatrice."
+ },
+ {
+  "id_question": "406",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Letteratura",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Dante Alighieri",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 4.2"
+  },
+  "text": "Chi aggiunse l'aggettivo «Divina» al titolo della Commedia?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Dante stesso"
+   },
+   {
+    "id": "b",
+    "text": "Petrarca"
+   },
+   {
+    "id": "c",
+    "text": "Manzoni"
+   },
+   {
+    "id": "d",
+    "text": "Boccaccio"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Boccaccio la chiamò «divina» per ammirazione."
+ },
+ {
+  "id_question": "407",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Letteratura",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Dante Alighieri",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 4.2"
+  },
+  "text": "Dove morì Dante Alighieri nel 1321?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Firenze"
+   },
+   {
+    "id": "b",
+    "text": "Ravenna"
+   },
+   {
+    "id": "c",
+    "text": "Verona"
+   },
+   {
+    "id": "d",
+    "text": "Roma"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Esiliato da Firenze nel 1302, morì a Ravenna."
+ },
+ {
+  "id_question": "408",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Letteratura",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Petrarca e Boccaccio",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 4.3"
+  },
+  "text": "A quale donna sono dedicate quasi tutte le poesie del Canzoniere?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Fiammetta"
+   },
+   {
+    "id": "b",
+    "text": "Laura"
+   },
+   {
+    "id": "c",
+    "text": "Silvia"
+   },
+   {
+    "id": "d",
+    "text": "Beatrice"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Il Canzoniere di Petrarca è dedicato a Laura."
+ },
+ {
+  "id_question": "409",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Letteratura",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Petrarca e Boccaccio",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 4.3"
+  },
+  "text": "Quante novelle contiene il Decameron?",
+  "option": [
+   {
+    "id": "a",
+    "text": "366"
+   },
+   {
+    "id": "b",
+    "text": "10"
+   },
+   {
+    "id": "c",
+    "text": "50"
+   },
+   {
+    "id": "d",
+    "text": "100"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Dieci giovani raccontano una novella al giorno per dieci giorni."
+ },
+ {
+  "id_question": "410",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Letteratura",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Petrarca e Boccaccio",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 4.3"
+  },
+  "text": "Chi sono le «tre corone» della letteratura italiana?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Foscolo, Leopardi, Manzoni"
+   },
+   {
+    "id": "b",
+    "text": "Dante, Petrarca, Boccaccio"
+   },
+   {
+    "id": "c",
+    "text": "Ariosto, Tasso, Machiavelli"
+   },
+   {
+    "id": "d",
+    "text": "Verga, Pascoli, D'Annunzio"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Dante, Petrarca e Boccaccio, tutti del Trecento."
+ },
+ {
+  "id_question": "411",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Letteratura",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Umanesimo e Rinascimento",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 4.4"
+  },
+  "text": "Chi scrisse Il Principe nel 1513?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Ludovico Ariosto"
+   },
+   {
+    "id": "b",
+    "text": "Torquato Tasso"
+   },
+   {
+    "id": "c",
+    "text": "Pietro Bembo"
+   },
+   {
+    "id": "d",
+    "text": "Niccolò Machiavelli"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Machiavelli spiega come si conquista e si mantiene il potere."
+ },
+ {
+  "id_question": "412",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Letteratura",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Umanesimo e Rinascimento",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 4.4"
+  },
+  "text": "In quale metro è scritto l'Orlando furioso?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Versi liberi"
+   },
+   {
+    "id": "b",
+    "text": "Terzine"
+   },
+   {
+    "id": "c",
+    "text": "Ottave"
+   },
+   {
+    "id": "d",
+    "text": "Sonetti"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "L'ottava è il metro dei poemi cavallereschi."
+ },
+ {
+  "id_question": "413",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Letteratura",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Umanesimo e Rinascimento",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 4.4"
+  },
+  "text": "Di quale evento storico parla la Gerusalemme liberata di Tasso?",
+  "option": [
+   {
+    "id": "a",
+    "text": "La peste del 1348"
+   },
+   {
+    "id": "b",
+    "text": "La scoperta dell'America"
+   },
+   {
+    "id": "c",
+    "text": "La guerra di Troia"
+   },
+   {
+    "id": "d",
+    "text": "La prima crociata"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Il poema racconta la conquista di Gerusalemme nella prima crociata."
+ },
+ {
+  "id_question": "414",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Letteratura",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Seicento e Settecento",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 4.5"
+  },
+  "text": "Quale autore riformò il teatro sostituendo le maschere con personaggi realistici?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Carlo Goldoni"
+   },
+   {
+    "id": "b",
+    "text": "Luigi Pirandello"
+   },
+   {
+    "id": "c",
+    "text": "Vittorio Alfieri"
+   },
+   {
+    "id": "d",
+    "text": "Giuseppe Parini"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Goldoni, autore della Locandiera."
+ },
+ {
+  "id_question": "415",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Letteratura",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "L'Ottocento: Foscolo, Leopardi, Manzoni",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 4.6"
+  },
+  "text": "Chi scrisse il carme Dei Sepolcri (1807)?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Alessandro Manzoni"
+   },
+   {
+    "id": "b",
+    "text": "Vincenzo Monti"
+   },
+   {
+    "id": "c",
+    "text": "Giacomo Leopardi"
+   },
+   {
+    "id": "d",
+    "text": "Ugo Foscolo"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Foscolo, autore anche delle Ultime lettere di Jacopo Ortis."
+ },
+ {
+  "id_question": "416",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Letteratura",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "L'Ottocento: Foscolo, Leopardi, Manzoni",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 4.6"
+  },
+  "text": "In quale città nacque Giacomo Leopardi?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Firenze"
+   },
+   {
+    "id": "b",
+    "text": "Napoli"
+   },
+   {
+    "id": "c",
+    "text": "Bologna"
+   },
+   {
+    "id": "d",
+    "text": "Recanati"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Nacque a Recanati nel 1798 e morì a Napoli nel 1837."
+ },
+ {
+  "id_question": "417",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Letteratura",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "L'Ottocento: Foscolo, Leopardi, Manzoni",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 4.6"
+  },
+  "text": "Come si chiamano i protagonisti dei Promessi sposi?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Renzo e Lucia"
+   },
+   {
+    "id": "b",
+    "text": "Romeo e Giulietta"
+   },
+   {
+    "id": "c",
+    "text": "Paolo e Francesca"
+   },
+   {
+    "id": "d",
+    "text": "Jacopo e Teresa"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Renzo e Lucia, nella Lombardia del 1628–1630."
+ },
+ {
+  "id_question": "418",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Letteratura",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "L'Ottocento: Foscolo, Leopardi, Manzoni",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 4.6"
+  },
+  "text": "Che cosa intendeva Manzoni con «risciacquare i panni in Arno»?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Adeguare la lingua del romanzo al fiorentino"
+   },
+   {
+    "id": "b",
+    "text": "Correggere gli errori di stampa"
+   },
+   {
+    "id": "c",
+    "text": "Lavare i manoscritti"
+   },
+   {
+    "id": "d",
+    "text": "Trasferirsi a Firenze per sempre"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Per l'edizione del 1840–1842 rivide la lingua sul fiorentino parlato."
+ },
+ {
+  "id_question": "419",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Letteratura",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Verismo e Decadentismo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 4.7"
+  },
+  "text": "Dove sono ambientati I Malavoglia di Verga?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Recanati"
+   },
+   {
+    "id": "b",
+    "text": "Aci Trezza"
+   },
+   {
+    "id": "c",
+    "text": "Milano"
+   },
+   {
+    "id": "d",
+    "text": "Napoli"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Una famiglia di pescatori di Aci Trezza."
+ },
+ {
+  "id_question": "420",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Letteratura",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Verismo e Decadentismo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 4.7"
+  },
+  "text": "Quale poeta parla del «fanciullino» che è in ogni uomo?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Giovanni Pascoli"
+   },
+   {
+    "id": "b",
+    "text": "Gabriele D'Annunzio"
+   },
+   {
+    "id": "c",
+    "text": "Giosuè Carducci"
+   },
+   {
+    "id": "d",
+    "text": "Eugenio Montale"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Pascoli, autore di Myricae."
+ },
+ {
+  "id_question": "421",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Letteratura",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Verismo e Decadentismo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 4.7"
+  },
+  "text": "Chi fu il primo italiano a vincere il Nobel per la letteratura?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Giosuè Carducci"
+   },
+   {
+    "id": "b",
+    "text": "Eugenio Montale"
+   },
+   {
+    "id": "c",
+    "text": "Luigi Pirandello"
+   },
+   {
+    "id": "d",
+    "text": "Grazia Deledda"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Carducci, nel 1906."
+ },
+ {
+  "id_question": "422",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Letteratura",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il primo Novecento",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 4.8"
+  },
+  "text": "Quale opera di Pirandello racconta un uomo creduto morto che si rifà una vita?",
+  "option": [
+   {
+    "id": "a",
+    "text": "La coscienza di Zeno"
+   },
+   {
+    "id": "b",
+    "text": "Il fu Mattia Pascal"
+   },
+   {
+    "id": "c",
+    "text": "Il barone rampante"
+   },
+   {
+    "id": "d",
+    "text": "Il Gattopardo"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Il fu Mattia Pascal, 1904."
+ },
+ {
+  "id_question": "423",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Letteratura",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il primo Novecento",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 4.8"
+  },
+  "text": "Quale autore scrisse La coscienza di Zeno?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Alberto Moravia"
+   },
+   {
+    "id": "b",
+    "text": "Italo Svevo"
+   },
+   {
+    "id": "c",
+    "text": "Italo Calvino"
+   },
+   {
+    "id": "d",
+    "text": "Primo Levi"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Italo Svevo, 1923."
+ },
+ {
+  "id_question": "424",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Letteratura",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il secondo Novecento",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 4.9"
+  },
+  "text": "In quale libro Primo Levi racconta la sua deportazione ad Auschwitz?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Le città invisibili"
+   },
+   {
+    "id": "b",
+    "text": "La Storia"
+   },
+   {
+    "id": "c",
+    "text": "Il nome della rosa"
+   },
+   {
+    "id": "d",
+    "text": "Se questo è un uomo"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Se questo è un uomo, 1947."
+ },
+ {
+  "id_question": "425",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Letteratura",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Strumenti: metrica e figure retoriche",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 4.10"
+  },
+  "text": "Da quanti versi è formato un sonetto?",
+  "option": [
+   {
+    "id": "a",
+    "text": "8"
+   },
+   {
+    "id": "b",
+    "text": "11"
+   },
+   {
+    "id": "c",
+    "text": "16"
+   },
+   {
+    "id": "d",
+    "text": "14"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Due quartine e due terzine: 14 versi."
+ }
+]

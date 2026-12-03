@@ -501,12 +501,34 @@ class _SubjectSelectionState extends State<SubjectSelection> {
       );
       return;
     }
-    if (last == null) return;
+    if (last == null) {
+      // Senza percorso (o da ospite): Cultura generale è già pronta.
+      await _openCulture();
+      return;
+    }
     await _applyPath(
       universityCode: last['university']?.toString() ?? '',
       departmentCode: last['department']?.toString() ?? '',
       courseCode: last['course']?.toString() ?? '',
       subject: last['subject']?.toString(),
+    );
+  }
+
+  /// Cultura generale: ateneo StudentLab → Cultura generale → Scuole superiori, poi si sceglie la materia.
+  bool get _hasCulture =>
+      _universities.any((AcademicUniversity u) => u.code.toUpperCase() == 'STUDENTLAB');
+
+  bool get _isCultureSelected =>
+      (_selectedDepartment?.code ?? '').toUpperCase() == 'CULTURA' &&
+      (_selectedCourse?.code ?? '').toUpperCase() == 'SUPERIORI';
+
+  Future<void> _openCulture() async {
+    if (!_hasCulture || _isCultureSelected) return;
+    await _applyPath(
+      universityCode: 'STUDENTLAB',
+      departmentCode: 'CULTURA',
+      courseCode: 'SUPERIORI',
+      courseName: 'Scuole superiori',
     );
   }
 
@@ -1030,6 +1052,19 @@ class _SubjectSelectionState extends State<SubjectSelection> {
                 if (_applyingPath) ...[
                   const LinearProgressIndicator(),
                   const SizedBox(height: 12),
+                ],
+
+                if (_hasCulture && !_isCultureSelected) ...[
+                  Card(
+                    margin: EdgeInsets.zero,
+                    child: ListTile(
+                      leading: const Icon(Icons.public_rounded),
+                      title: const Text('Cultura generale'),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: _applyingPath ? null : _openCulture,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
                 ],
 
                 if (_selectedCourse != null && !_editingPath)

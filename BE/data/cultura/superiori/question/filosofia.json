@@ -1,0 +1,902 @@
+[
+ {
+  "id_question": "501",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Filosofia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Che cos'è la filosofia",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 5.1"
+  },
+  "text": "Che cosa significa la parola «filosofia»?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Amore per la sapienza"
+   },
+   {
+    "id": "b",
+    "text": "Arte del discorso"
+   },
+   {
+    "id": "c",
+    "text": "Studio della natura"
+   },
+   {
+    "id": "d",
+    "text": "Ricerca di Dio"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Dal greco philo (amore) e sophìa (sapienza)."
+ },
+ {
+  "id_question": "502",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Filosofia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Che cos'è la filosofia",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 5.1"
+  },
+  "text": "Per Talete, qual è il principio di tutte le cose?",
+  "option": [
+   {
+    "id": "a",
+    "text": "L'acqua"
+   },
+   {
+    "id": "b",
+    "text": "Il numero"
+   },
+   {
+    "id": "c",
+    "text": "Il fuoco"
+   },
+   {
+    "id": "d",
+    "text": "L'aria"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Talete di Mileto, il primo filosofo, indicava l'acqua."
+ },
+ {
+  "id_question": "503",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Filosofia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "I presocratici",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 5.2"
+  },
+  "text": "Quale filosofo è associato all'espressione «tutto scorre» (panta rei)?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Democrito"
+   },
+   {
+    "id": "b",
+    "text": "Parmenide"
+   },
+   {
+    "id": "c",
+    "text": "Pitagora"
+   },
+   {
+    "id": "d",
+    "text": "Eraclito"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Per Eraclito la realtà è un continuo divenire."
+ },
+ {
+  "id_question": "504",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Filosofia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "I presocratici",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 5.2"
+  },
+  "text": "Quale filosofo affermò che la materia è fatta di atomi?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Parmenide"
+   },
+   {
+    "id": "b",
+    "text": "Talete"
+   },
+   {
+    "id": "c",
+    "text": "Anassimene"
+   },
+   {
+    "id": "d",
+    "text": "Democrito"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Democrito: atomi indivisibili che si muovono nel vuoto."
+ },
+ {
+  "id_question": "505",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Filosofia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "I presocratici",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 5.2"
+  },
+  "text": "Per quale filosofo «tutto è numero»?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Anassimandro"
+   },
+   {
+    "id": "b",
+    "text": "Pitagora"
+   },
+   {
+    "id": "c",
+    "text": "Eraclito"
+   },
+   {
+    "id": "d",
+    "text": "Socrate"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Pitagora e i pitagorici vedevano nel numero l'ordine del mondo."
+ },
+ {
+  "id_question": "506",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Filosofia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "I sofisti e Socrate",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 5.3"
+  },
+  "text": "Chi disse che «l'uomo è misura di tutte le cose»?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Aristotele"
+   },
+   {
+    "id": "b",
+    "text": "Platone"
+   },
+   {
+    "id": "c",
+    "text": "Socrate"
+   },
+   {
+    "id": "d",
+    "text": "Protagora"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Protagora, il più noto dei sofisti."
+ },
+ {
+  "id_question": "507",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Filosofia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "I sofisti e Socrate",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 5.3"
+  },
+  "text": "Come si chiama il metodo di Socrate?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Sillogismo"
+   },
+   {
+    "id": "b",
+    "text": "Maieutica"
+   },
+   {
+    "id": "c",
+    "text": "Dubbio metodico"
+   },
+   {
+    "id": "d",
+    "text": "Dialettica hegeliana"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "L'arte della levatrice: aiutare l'altro a far nascere la verità."
+ },
+ {
+  "id_question": "508",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Filosofia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "I sofisti e Socrate",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 5.3"
+  },
+  "text": "Come morì Socrate nel 399 a.C.?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Di vecchiaia"
+   },
+   {
+    "id": "b",
+    "text": "In esilio"
+   },
+   {
+    "id": "c",
+    "text": "Bevendo la cicuta"
+   },
+   {
+    "id": "d",
+    "text": "In battaglia"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Condannato a morte, bevve la cicuta."
+ },
+ {
+  "id_question": "509",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Filosofia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "I sofisti e Socrate",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 5.3"
+  },
+  "text": "Quali opere scrisse Socrate?",
+  "option": [
+   {
+    "id": "a",
+    "text": "La Repubblica"
+   },
+   {
+    "id": "b",
+    "text": "Le Leggi"
+   },
+   {
+    "id": "c",
+    "text": "Nessuna"
+   },
+   {
+    "id": "d",
+    "text": "L'Apologia"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Socrate non scrisse nulla; l'Apologia di Socrate è di Platone."
+ },
+ {
+  "id_question": "510",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Filosofia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Platone",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 5.4"
+  },
+  "text": "Quale scuola fondò Platone ad Atene?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Il Portico"
+   },
+   {
+    "id": "b",
+    "text": "Il Giardino"
+   },
+   {
+    "id": "c",
+    "text": "L'Accademia"
+   },
+   {
+    "id": "d",
+    "text": "Il Liceo"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "L'Accademia; il Liceo è di Aristotele."
+ },
+ {
+  "id_question": "511",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Filosofia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Platone",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 5.4"
+  },
+  "text": "In quale opera di Platone si trova il mito della caverna?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Repubblica"
+   },
+   {
+    "id": "b",
+    "text": "Simposio"
+   },
+   {
+    "id": "c",
+    "text": "Apologia"
+   },
+   {
+    "id": "d",
+    "text": "Fedone"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Nel VII libro della Repubblica."
+ },
+ {
+  "id_question": "512",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Filosofia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Platone",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 5.4"
+  },
+  "text": "Per Platone le cose del mondo sensibile sono:",
+  "option": [
+   {
+    "id": "a",
+    "text": "Composte di atomi"
+   },
+   {
+    "id": "b",
+    "text": "Illusioni senza rapporto con le idee"
+   },
+   {
+    "id": "c",
+    "text": "La vera realtà"
+   },
+   {
+    "id": "d",
+    "text": "Copie imperfette delle idee"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Il mondo delle idee è eterno e perfetto, le cose ne sono copie."
+ },
+ {
+  "id_question": "513",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Filosofia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Aristotele",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 5.5"
+  },
+  "text": "Di quale celebre sovrano fu maestro Aristotele?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Giulio Cesare"
+   },
+   {
+    "id": "b",
+    "text": "Filippo II"
+   },
+   {
+    "id": "c",
+    "text": "Alessandro Magno"
+   },
+   {
+    "id": "d",
+    "text": "Pericle"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Aristotele fu precettore del giovane Alessandro."
+ },
+ {
+  "id_question": "514",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Filosofia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Aristotele",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 5.5"
+  },
+  "text": "Quale strumento della logica si deve ad Aristotele?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Il sillogismo"
+   },
+   {
+    "id": "b",
+    "text": "Il rasoio"
+   },
+   {
+    "id": "c",
+    "text": "Il cogito"
+   },
+   {
+    "id": "d",
+    "text": "La dialettica servo-padrone"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "«Tutti gli uomini sono mortali; Socrate è un uomo; dunque Socrate è mortale»."
+ },
+ {
+  "id_question": "515",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Filosofia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Aristotele",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 5.5"
+  },
+  "text": "Secondo Aristotele dove si trova la virtù?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Nella rinuncia a tutto"
+   },
+   {
+    "id": "b",
+    "text": "Nel piacere"
+   },
+   {
+    "id": "c",
+    "text": "Nel giusto mezzo tra due eccessi"
+   },
+   {
+    "id": "d",
+    "text": "Nell'eccesso"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Il coraggio, per esempio, sta tra viltà e temerarietà."
+ },
+ {
+  "id_question": "516",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Filosofia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Età ellenistica e Medioevo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 5.6"
+  },
+  "text": "Per Epicuro la felicità consiste soprattutto:",
+  "option": [
+   {
+    "id": "a",
+    "text": "Nell'assenza di dolore"
+   },
+   {
+    "id": "b",
+    "text": "Nella conoscenza di Dio"
+   },
+   {
+    "id": "c",
+    "text": "Nella ricchezza"
+   },
+   {
+    "id": "d",
+    "text": "Nella gloria"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Il piacere epicureo è anzitutto assenza di dolore e turbamento."
+ },
+ {
+  "id_question": "517",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Filosofia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Età ellenistica e Medioevo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 5.6"
+  },
+  "text": "Chi scrisse la Summa theologiae?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Tommaso d'Aquino"
+   },
+   {
+    "id": "b",
+    "text": "Guglielmo di Ockham"
+   },
+   {
+    "id": "c",
+    "text": "Agostino d'Ippona"
+   },
+   {
+    "id": "d",
+    "text": "Anselmo d'Aosta"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Tommaso d'Aquino, nel XIII secolo."
+ },
+ {
+  "id_question": "518",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Filosofia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "La filosofia moderna",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 5.7"
+  },
+  "text": "Chi disse «Penso, dunque sono»?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Kant"
+   },
+   {
+    "id": "b",
+    "text": "Locke"
+   },
+   {
+    "id": "c",
+    "text": "Cartesio"
+   },
+   {
+    "id": "d",
+    "text": "Spinoza"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Cartesio, nel Discorso sul metodo (1637)."
+ },
+ {
+  "id_question": "519",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Filosofia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "La filosofia moderna",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 5.7"
+  },
+  "text": "Per Locke la mente alla nascita è:",
+  "option": [
+   {
+    "id": "a",
+    "text": "Una tabula rasa"
+   },
+   {
+    "id": "b",
+    "text": "Piena di idee innate"
+   },
+   {
+    "id": "c",
+    "text": "Un insieme di atomi"
+   },
+   {
+    "id": "d",
+    "text": "Uno specchio di Dio"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Un foglio bianco che si riempie con l'esperienza: empirismo."
+ },
+ {
+  "id_question": "520",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Filosofia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Illuminismo e Kant",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 5.8"
+  },
+  "text": "Chi teorizzò la separazione dei poteri nello Spirito delle leggi?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Voltaire"
+   },
+   {
+    "id": "b",
+    "text": "Diderot"
+   },
+   {
+    "id": "c",
+    "text": "Rousseau"
+   },
+   {
+    "id": "d",
+    "text": "Montesquieu"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Montesquieu, 1748: legislativo, esecutivo, giudiziario."
+ },
+ {
+  "id_question": "521",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Filosofia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Illuminismo e Kant",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 5.8"
+  },
+  "text": "Con quale motto Kant riassume l'Illuminismo?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Panta rei"
+   },
+   {
+    "id": "b",
+    "text": "Sapere aude"
+   },
+   {
+    "id": "c",
+    "text": "Cogito ergo sum"
+   },
+   {
+    "id": "d",
+    "text": "Carpe diem"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "«Abbi il coraggio di servirti della tua intelligenza»."
+ },
+ {
+  "id_question": "522",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Filosofia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Illuminismo e Kant",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 5.8"
+  },
+  "text": "Chi scrisse Il contratto sociale (1762)?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Jean-Jacques Rousseau"
+   },
+   {
+    "id": "b",
+    "text": "Voltaire"
+   },
+   {
+    "id": "c",
+    "text": "Kant"
+   },
+   {
+    "id": "d",
+    "text": "Thomas Hobbes"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Rousseau."
+ },
+ {
+  "id_question": "523",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Filosofia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "L'Ottocento",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 5.9"
+  },
+  "text": "Con chi Karl Marx scrisse il Manifesto del partito comunista (1848)?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Lenin"
+   },
+   {
+    "id": "b",
+    "text": "Hegel"
+   },
+   {
+    "id": "c",
+    "text": "Feuerbach"
+   },
+   {
+    "id": "d",
+    "text": "Friedrich Engels"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Marx ed Engels."
+ },
+ {
+  "id_question": "524",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Filosofia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "L'Ottocento",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 5.9"
+  },
+  "text": "Quale filosofo annunciò la «morte di Dio» e parlò dell'oltreuomo?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Nietzsche"
+   },
+   {
+    "id": "b",
+    "text": "Kierkegaard"
+   },
+   {
+    "id": "c",
+    "text": "Hegel"
+   },
+   {
+    "id": "d",
+    "text": "Schopenhauer"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Friedrich Nietzsche, Così parlò Zarathustra."
+ },
+ {
+  "id_question": "525",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Filosofia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il Novecento",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 5.10"
+  },
+  "text": "Secondo Popper, quando una teoria è scientifica?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Quando la accetta la maggioranza"
+   },
+   {
+    "id": "b",
+    "text": "Quando può essere smentita dai fatti"
+   },
+   {
+    "id": "c",
+    "text": "Quando è confermata da tutti"
+   },
+   {
+    "id": "d",
+    "text": "Quando è scritta in linguaggio matematico"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "È il criterio di falsificabilità."
+ }
+]

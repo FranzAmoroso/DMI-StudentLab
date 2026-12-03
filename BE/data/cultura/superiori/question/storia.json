@@ -1,0 +1,902 @@
+[
+ {
+  "id_question": "101",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Storia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Che cos'è la storia: fonti e periodi",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 1.1"
+  },
+  "text": "Dove e quando nasce la scrittura, per convenzione l'inizio della storia?",
+  "option": [
+   {
+    "id": "a",
+    "text": "In Mesopotamia, verso il 3200 a.C."
+   },
+   {
+    "id": "b",
+    "text": "In Grecia, verso il 776 a.C."
+   },
+   {
+    "id": "c",
+    "text": "In Egitto, verso il 1000 a.C."
+   },
+   {
+    "id": "d",
+    "text": "In Cina, verso il 500 a.C."
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "La scrittura cuneiforme nasce in Mesopotamia intorno al 3200 a.C."
+ },
+ {
+  "id_question": "102",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Storia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Che cos'è la storia: fonti e periodi",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 1.1"
+  },
+  "text": "Quale evento segna, per convenzione, l'inizio del Medioevo?",
+  "option": [
+   {
+    "id": "a",
+    "text": "L'incoronazione di Carlo Magno"
+   },
+   {
+    "id": "b",
+    "text": "La scoperta dell'America"
+   },
+   {
+    "id": "c",
+    "text": "La caduta dell'Impero romano d'Occidente nel 476"
+   },
+   {
+    "id": "d",
+    "text": "La fondazione di Roma"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Il Medioevo va dal 476 al 1492."
+ },
+ {
+  "id_question": "103",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Storia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Che cos'è la storia: fonti e periodi",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 1.1"
+  },
+  "text": "Quale anno chiude, per convenzione, l'età moderna?",
+  "option": [
+   {
+    "id": "a",
+    "text": "1492"
+   },
+   {
+    "id": "b",
+    "text": "1648"
+   },
+   {
+    "id": "c",
+    "text": "1789"
+   },
+   {
+    "id": "d",
+    "text": "1815"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Con la Rivoluzione francese del 1789 inizia l'età contemporanea."
+ },
+ {
+  "id_question": "104",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Storia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Le prime civiltà: Mesopotamia ed Egitto",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 1.2"
+  },
+  "text": "Grazie a quale reperto Champollion decifrò i geroglifici?",
+  "option": [
+   {
+    "id": "a",
+    "text": "La Tavola di Peutinger"
+   },
+   {
+    "id": "b",
+    "text": "Il Codice di Hammurabi"
+   },
+   {
+    "id": "c",
+    "text": "La Stele di Rosetta"
+   },
+   {
+    "id": "d",
+    "text": "Il papiro di Torino"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "La Stele di Rosetta riporta lo stesso testo in geroglifico, demotico e greco."
+ },
+ {
+  "id_question": "105",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Storia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Le prime civiltà: Mesopotamia ed Egitto",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 1.2"
+  },
+  "text": "Tra quali fiumi si trova la Mesopotamia?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Nilo e Giordano"
+   },
+   {
+    "id": "b",
+    "text": "Danubio e Reno"
+   },
+   {
+    "id": "c",
+    "text": "Tigri ed Eufrate"
+   },
+   {
+    "id": "d",
+    "text": "Indo e Gange"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Mesopotamia significa «terra tra i fiumi»: il Tigri e l'Eufrate."
+ },
+ {
+  "id_question": "106",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Storia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Le prime civiltà: Mesopotamia ed Egitto",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 1.2"
+  },
+  "text": "A quale faraone è legata la piramide più grande di Giza?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Akhenaton"
+   },
+   {
+    "id": "b",
+    "text": "Ramses II"
+   },
+   {
+    "id": "c",
+    "text": "Tutankhamon"
+   },
+   {
+    "id": "d",
+    "text": "Cheope"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "La Grande Piramide di Giza è quella di Cheope, intorno al 2560 a.C."
+ },
+ {
+  "id_question": "107",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Storia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "La Grecia antica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 1.3"
+  },
+  "text": "Con le riforme di quale politico nasce la democrazia ad Atene?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Pericle"
+   },
+   {
+    "id": "b",
+    "text": "Leonida"
+   },
+   {
+    "id": "c",
+    "text": "Clistene"
+   },
+   {
+    "id": "d",
+    "text": "Solone"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Le riforme di Clistene (508–507 a.C.) danno vita alla democrazia ateniese."
+ },
+ {
+  "id_question": "108",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Storia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "La Grecia antica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 1.3"
+  },
+  "text": "In quale anno si combatté la battaglia di Maratona?",
+  "option": [
+   {
+    "id": "a",
+    "text": "490 a.C."
+   },
+   {
+    "id": "b",
+    "text": "323 a.C."
+   },
+   {
+    "id": "c",
+    "text": "431 a.C."
+   },
+   {
+    "id": "d",
+    "text": "480 a.C."
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Maratona è del 490 a.C., prima guerra persiana; Salamina del 480 a.C."
+ },
+ {
+  "id_question": "109",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Storia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "La Grecia antica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 1.3"
+  },
+  "text": "Dove morì Alessandro Magno nel 323 a.C.?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Babilonia"
+   },
+   {
+    "id": "b",
+    "text": "Pella"
+   },
+   {
+    "id": "c",
+    "text": "Alessandria"
+   },
+   {
+    "id": "d",
+    "text": "Atene"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Alessandro morì a Babilonia: inizia l'età ellenistica."
+ },
+ {
+  "id_question": "110",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Storia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Roma: dalla monarchia all'impero",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 1.4"
+  },
+  "text": "In che anno, secondo la tradizione, fu fondata Roma?",
+  "option": [
+   {
+    "id": "a",
+    "text": "476 a.C."
+   },
+   {
+    "id": "b",
+    "text": "509 a.C."
+   },
+   {
+    "id": "c",
+    "text": "753 a.C."
+   },
+   {
+    "id": "d",
+    "text": "1000 a.C."
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "La data tradizionale della fondazione è il 753 a.C.; il 509 a.C. è l'inizio della Repubblica."
+ },
+ {
+  "id_question": "111",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Storia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Roma: dalla monarchia all'impero",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 1.4"
+  },
+  "text": "Chi fu il primo imperatore di Roma?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Costantino"
+   },
+   {
+    "id": "b",
+    "text": "Nerone"
+   },
+   {
+    "id": "c",
+    "text": "Augusto"
+   },
+   {
+    "id": "d",
+    "text": "Giulio Cesare"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Ottaviano, con il nome di Augusto, diventa primo imperatore nel 27 a.C. Cesare non fu imperatore."
+ },
+ {
+  "id_question": "112",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Storia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Roma: dalla monarchia all'impero",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 1.4"
+  },
+  "text": "Contro quale città Roma combatté le guerre puniche?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Atene"
+   },
+   {
+    "id": "b",
+    "text": "Siracusa"
+   },
+   {
+    "id": "c",
+    "text": "Cartagine"
+   },
+   {
+    "id": "d",
+    "text": "Alessandria"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Punici era il nome dato ai Cartaginesi; le tre guerre vanno dal 264 al 146 a.C."
+ },
+ {
+  "id_question": "113",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Storia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Roma: dalla monarchia all'impero",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 1.4"
+  },
+  "text": "Che cosa stabilisce l'Editto di Milano del 313?",
+  "option": [
+   {
+    "id": "a",
+    "text": "La cittadinanza per tutti gli abitanti dell'impero"
+   },
+   {
+    "id": "b",
+    "text": "La libertà di culto per i cristiani"
+   },
+   {
+    "id": "c",
+    "text": "La divisione dell'impero"
+   },
+   {
+    "id": "d",
+    "text": "La fine dell'Impero d'Occidente"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Con l'Editto di Milano Costantino concede ai cristiani la libertà di culto."
+ },
+ {
+  "id_question": "114",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Storia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il Medioevo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 1.5"
+  },
+  "text": "Quando fu incoronato imperatore Carlo Magno?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Natale del 476"
+   },
+   {
+    "id": "b",
+    "text": "Natale dell'800"
+   },
+   {
+    "id": "c",
+    "text": "Pasqua del 1000"
+   },
+   {
+    "id": "d",
+    "text": "1066"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Carlo Magno fu incoronato a Roma dal papa la notte di Natale dell'800."
+ },
+ {
+  "id_question": "115",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Storia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il Medioevo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 1.5"
+  },
+  "text": "Che cos'è la Magna Carta del 1215?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Un documento che limita il potere del re d'Inghilterra"
+   },
+   {
+    "id": "b",
+    "text": "Un trattato di pace con la Francia"
+   },
+   {
+    "id": "c",
+    "text": "Un atlante medievale"
+   },
+   {
+    "id": "d",
+    "text": "La prima costituzione italiana"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "La Magna Carta pone limiti al potere del sovrano inglese."
+ },
+ {
+  "id_question": "116",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Storia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il Medioevo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 1.5"
+  },
+  "text": "In che anno i Turchi ottomani conquistarono Costantinopoli?",
+  "option": [
+   {
+    "id": "a",
+    "text": "1517"
+   },
+   {
+    "id": "b",
+    "text": "1453"
+   },
+   {
+    "id": "c",
+    "text": "1204"
+   },
+   {
+    "id": "d",
+    "text": "1492"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Nel 1453 finisce l'Impero romano d'Oriente."
+ },
+ {
+  "id_question": "117",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Storia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "L'età moderna",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 1.6"
+  },
+  "text": "Chi stampò la prima Bibbia con i caratteri mobili, verso il 1455?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Martin Lutero"
+   },
+   {
+    "id": "b",
+    "text": "Johannes Gutenberg"
+   },
+   {
+    "id": "c",
+    "text": "Aldo Manuzio"
+   },
+   {
+    "id": "d",
+    "text": "Erasmo da Rotterdam"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Gutenberg stampa la Bibbia a Magonza verso il 1455."
+ },
+ {
+  "id_question": "118",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Storia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "L'età moderna",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 1.6"
+  },
+  "text": "Con quale gesto Martin Lutero avvia la Riforma protestante nel 1517?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Traduce la Bibbia in latino"
+   },
+   {
+    "id": "b",
+    "text": "Convoca il Concilio di Trento"
+   },
+   {
+    "id": "c",
+    "text": "Fonda la Chiesa anglicana"
+   },
+   {
+    "id": "d",
+    "text": "Pubblica le 95 tesi"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Le 95 tesi di Wittenberg contestano la vendita delle indulgenze."
+ },
+ {
+  "id_question": "119",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Storia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "L'età moderna",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 1.6"
+  },
+  "text": "Chi propose nel 1543 il Sole al centro dell'universo?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Galileo Galilei"
+   },
+   {
+    "id": "b",
+    "text": "Isaac Newton"
+   },
+   {
+    "id": "c",
+    "text": "Tolomeo"
+   },
+   {
+    "id": "d",
+    "text": "Niccolò Copernico"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Copernico pubblica la teoria eliocentrica nel 1543; Galileo la sostiene in seguito."
+ },
+ {
+  "id_question": "120",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Storia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "L'età delle rivoluzioni",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 1.7"
+  },
+  "text": "Quale evento del 14 luglio 1789 è il simbolo della Rivoluzione francese?",
+  "option": [
+   {
+    "id": "a",
+    "text": "La presa della Bastiglia"
+   },
+   {
+    "id": "b",
+    "text": "La battaglia di Waterloo"
+   },
+   {
+    "id": "c",
+    "text": "La morte di Luigi XVI"
+   },
+   {
+    "id": "d",
+    "text": "L'incoronazione di Napoleone"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Il 14 luglio, presa della Bastiglia, è la festa nazionale francese."
+ },
+ {
+  "id_question": "121",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Storia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "L'età delle rivoluzioni",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 1.7"
+  },
+  "text": "Dove fu sconfitto definitivamente Napoleone nel 1815?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Marengo"
+   },
+   {
+    "id": "b",
+    "text": "Austerlitz"
+   },
+   {
+    "id": "c",
+    "text": "Lipsia"
+   },
+   {
+    "id": "d",
+    "text": "Waterloo"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Dopo Waterloo Napoleone viene esiliato a Sant'Elena."
+ },
+ {
+  "id_question": "122",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Storia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "L'Unità d'Italia",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 1.8"
+  },
+  "text": "In quale data viene proclamato il Regno d'Italia?",
+  "option": [
+   {
+    "id": "a",
+    "text": "11 maggio 1860"
+   },
+   {
+    "id": "b",
+    "text": "2 giugno 1946"
+   },
+   {
+    "id": "c",
+    "text": "20 settembre 1870"
+   },
+   {
+    "id": "d",
+    "text": "17 marzo 1861"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Il 17 marzo 1861 nasce il Regno d'Italia con Vittorio Emanuele II."
+ },
+ {
+  "id_question": "123",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Storia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "L'Unità d'Italia",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 1.8"
+  },
+  "text": "Quale fu la prima capitale del Regno d'Italia?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Firenze"
+   },
+   {
+    "id": "b",
+    "text": "Torino"
+   },
+   {
+    "id": "c",
+    "text": "Roma"
+   },
+   {
+    "id": "d",
+    "text": "Milano"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Torino (1861), poi Firenze (1865), infine Roma (1871)."
+ },
+ {
+  "id_question": "124",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Storia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il Novecento: le guerre mondiali",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 1.9"
+  },
+  "text": "Quale evento fece scoppiare la Prima guerra mondiale?",
+  "option": [
+   {
+    "id": "a",
+    "text": "La Rivoluzione russa"
+   },
+   {
+    "id": "b",
+    "text": "L'attacco a Pearl Harbor"
+   },
+   {
+    "id": "c",
+    "text": "L'assassinio dell'arciduca Francesco Ferdinando a Sarajevo"
+   },
+   {
+    "id": "d",
+    "text": "L'invasione della Polonia"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "L'attentato del 28 giugno 1914 a Sarajevo."
+ },
+ {
+  "id_question": "125",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Storia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Dal dopoguerra a oggi",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 1.10"
+  },
+  "text": "Con quale voto gli italiani scelsero la Repubblica?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Il referendum del 1974"
+   },
+   {
+    "id": "b",
+    "text": "Il referendum del 2 giugno 1946"
+   },
+   {
+    "id": "c",
+    "text": "Le elezioni del 18 aprile 1948"
+   },
+   {
+    "id": "d",
+    "text": "Il plebiscito del 1861"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Il 2 giugno 1946, Festa della Repubblica; la Costituzione entra in vigore il 1° gennaio 1948."
+ }
+]

@@ -1,0 +1,902 @@
+[
+ {
+  "id_question": "901",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Musica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Le basi della musica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 9.1"
+  },
+  "text": "Da quante linee è formato il pentagramma?",
+  "option": [
+   {
+    "id": "a",
+    "text": "4"
+   },
+   {
+    "id": "b",
+    "text": "6"
+   },
+   {
+    "id": "c",
+    "text": "7"
+   },
+   {
+    "id": "d",
+    "text": "5"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Cinque linee e quattro spazi."
+ },
+ {
+  "id_question": "902",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Musica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Le basi della musica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 9.1"
+  },
+  "text": "Quanti semitoni ci sono in un'ottava?",
+  "option": [
+   {
+    "id": "a",
+    "text": "7"
+   },
+   {
+    "id": "b",
+    "text": "12"
+   },
+   {
+    "id": "c",
+    "text": "8"
+   },
+   {
+    "id": "d",
+    "text": "10"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Dodici semitoni."
+ },
+ {
+  "id_question": "903",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Musica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Le basi della musica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 9.1"
+  },
+  "text": "Chi diede il nome alle note nel Medioevo?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Palestrina"
+   },
+   {
+    "id": "b",
+    "text": "Monteverdi"
+   },
+   {
+    "id": "c",
+    "text": "Bach"
+   },
+   {
+    "id": "d",
+    "text": "Guido d'Arezzo"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Usò le sillabe di un inno a san Giovanni."
+ },
+ {
+  "id_question": "904",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Musica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Le basi della musica",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 9.1"
+  },
+  "text": "Quanto dura una minima in un tempo di 4/4?",
+  "option": [
+   {
+    "id": "a",
+    "text": "½ movimento"
+   },
+   {
+    "id": "b",
+    "text": "4 movimenti"
+   },
+   {
+    "id": "c",
+    "text": "1 movimento"
+   },
+   {
+    "id": "d",
+    "text": "2 movimenti"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Metà di una semibreve."
+ },
+ {
+  "id_question": "905",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Musica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Gli strumenti e l'orchestra",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 9.2"
+  },
+  "text": "A quale famiglia appartiene il violoncello?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Archi"
+   },
+   {
+    "id": "b",
+    "text": "Percussioni"
+   },
+   {
+    "id": "c",
+    "text": "Ottoni"
+   },
+   {
+    "id": "d",
+    "text": "Legni"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Archi, con violino, viola e contrabbasso."
+ },
+ {
+  "id_question": "906",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Musica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Gli strumenti e l'orchestra",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 9.2"
+  },
+  "text": "A quale famiglia appartiene il clarinetto?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Archi"
+   },
+   {
+    "id": "b",
+    "text": "Percussioni"
+   },
+   {
+    "id": "c",
+    "text": "Ottoni"
+   },
+   {
+    "id": "d",
+    "text": "Legni"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Legni, con flauto, oboe e fagotto."
+ },
+ {
+  "id_question": "907",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Musica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Gli strumenti e l'orchestra",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 9.2"
+  },
+  "text": "Chi inventò il pianoforte?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Bartolomeo Cristofori"
+   },
+   {
+    "id": "b",
+    "text": "Giuseppe Verdi"
+   },
+   {
+    "id": "c",
+    "text": "Ludwig van Beethoven"
+   },
+   {
+    "id": "d",
+    "text": "Antonio Stradivari"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Cristofori, a Firenze, intorno al 1700."
+ },
+ {
+  "id_question": "908",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Musica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Gli strumenti e l'orchestra",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 9.2"
+  },
+  "text": "In quale città lavorò il liutaio Antonio Stradivari?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Firenze"
+   },
+   {
+    "id": "b",
+    "text": "Napoli"
+   },
+   {
+    "id": "c",
+    "text": "Cremona"
+   },
+   {
+    "id": "d",
+    "text": "Venezia"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Cremona, città della liuteria."
+ },
+ {
+  "id_question": "909",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Musica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Medioevo e Rinascimento",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 9.3"
+  },
+  "text": "Che cos'è il canto gregoriano?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Un canto monodico della liturgia"
+   },
+   {
+    "id": "b",
+    "text": "Un canto a più voci"
+   },
+   {
+    "id": "c",
+    "text": "Un canto popolare con chitarra"
+   },
+   {
+    "id": "d",
+    "text": "Un'opera lirica"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Una sola melodia, in latino, senza strumenti."
+ },
+ {
+  "id_question": "910",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Musica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Medioevo e Rinascimento",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 9.3"
+  },
+  "text": "Chi è il grande maestro della polifonia sacra del Rinascimento?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Vivaldi"
+   },
+   {
+    "id": "b",
+    "text": "Mozart"
+   },
+   {
+    "id": "c",
+    "text": "Palestrina"
+   },
+   {
+    "id": "d",
+    "text": "Rossini"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Giovanni Pierluigi da Palestrina."
+ },
+ {
+  "id_question": "911",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Musica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il Barocco",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 9.4"
+  },
+  "text": "Chi compose l'Orfeo (1607), una delle prime opere della storia?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Giuseppe Verdi"
+   },
+   {
+    "id": "b",
+    "text": "Antonio Vivaldi"
+   },
+   {
+    "id": "c",
+    "text": "Händel"
+   },
+   {
+    "id": "d",
+    "text": "Claudio Monteverdi"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Monteverdi."
+ },
+ {
+  "id_question": "912",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Musica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il Barocco",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 9.4"
+  },
+  "text": "Chi compose Le quattro stagioni?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Bach"
+   },
+   {
+    "id": "b",
+    "text": "Vivaldi"
+   },
+   {
+    "id": "c",
+    "text": "Händel"
+   },
+   {
+    "id": "d",
+    "text": "Mozart"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Antonio Vivaldi, veneziano."
+ },
+ {
+  "id_question": "913",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Musica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il Barocco",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 9.4"
+  },
+  "text": "Chi compose i Concerti brandeburghesi?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Beethoven"
+   },
+   {
+    "id": "b",
+    "text": "Chopin"
+   },
+   {
+    "id": "c",
+    "text": "Haydn"
+   },
+   {
+    "id": "d",
+    "text": "Johann Sebastian Bach"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Bach; la sua morte nel 1750 chiude il Barocco."
+ },
+ {
+  "id_question": "914",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Musica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il Classicismo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 9.5"
+  },
+  "text": "In quale città nacque Mozart?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Bonn"
+   },
+   {
+    "id": "b",
+    "text": "Salisburgo"
+   },
+   {
+    "id": "c",
+    "text": "Vienna"
+   },
+   {
+    "id": "d",
+    "text": "Praga"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Salisburgo, nel 1756."
+ },
+ {
+  "id_question": "915",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Musica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il Classicismo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 9.5"
+  },
+  "text": "Quale brano di Beethoven è l'inno dell'Unione europea?",
+  "option": [
+   {
+    "id": "a",
+    "text": "La Quinta sinfonia"
+   },
+   {
+    "id": "b",
+    "text": "Per Elisa"
+   },
+   {
+    "id": "c",
+    "text": "Il chiaro di luna"
+   },
+   {
+    "id": "d",
+    "text": "L'Inno alla gioia della Nona sinfonia"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "L'Inno alla gioia, dall'ultimo movimento della Nona."
+ },
+ {
+  "id_question": "916",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Musica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il Classicismo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 9.5"
+  },
+  "text": "Chi è detto «padre della sinfonia»?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Wagner"
+   },
+   {
+    "id": "b",
+    "text": "Haydn"
+   },
+   {
+    "id": "c",
+    "text": "Mozart"
+   },
+   {
+    "id": "d",
+    "text": "Beethoven"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Franz Joseph Haydn."
+ },
+ {
+  "id_question": "917",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Musica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il Romanticismo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 9.6"
+  },
+  "text": "Chi compose i balletti Il lago dei cigni e Lo schiaccianoci?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Chopin"
+   },
+   {
+    "id": "b",
+    "text": "Wagner"
+   },
+   {
+    "id": "c",
+    "text": "Čajkovskij"
+   },
+   {
+    "id": "d",
+    "text": "Stravinskij"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Pëtr Il'ič Čajkovskij."
+ },
+ {
+  "id_question": "918",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Musica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il Romanticismo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 9.6"
+  },
+  "text": "Quale compositore è detto «il poeta del pianoforte»?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Brahms"
+   },
+   {
+    "id": "b",
+    "text": "Schubert"
+   },
+   {
+    "id": "c",
+    "text": "Wagner"
+   },
+   {
+    "id": "d",
+    "text": "Chopin"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Fryderyk Chopin."
+ },
+ {
+  "id_question": "919",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Musica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "L'opera italiana",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 9.7"
+  },
+  "text": "Chi compose Il barbiere di Siviglia (1816)?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Gioachino Rossini"
+   },
+   {
+    "id": "b",
+    "text": "Giuseppe Verdi"
+   },
+   {
+    "id": "c",
+    "text": "Donizetti"
+   },
+   {
+    "id": "d",
+    "text": "Mozart"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Rossini."
+ },
+ {
+  "id_question": "920",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Musica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "L'opera italiana",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 9.7"
+  },
+  "text": "Quale di queste opere è di Giuseppe Verdi?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Norma"
+   },
+   {
+    "id": "b",
+    "text": "Tosca"
+   },
+   {
+    "id": "c",
+    "text": "La bohème"
+   },
+   {
+    "id": "d",
+    "text": "La traviata"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "La traviata (1853); Tosca e La bohème sono di Puccini, Norma di Bellini."
+ },
+ {
+  "id_question": "921",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Musica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "L'opera italiana",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 9.7"
+  },
+  "text": "Come si chiama il testo di un'opera lirica?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Libretto"
+   },
+   {
+    "id": "b",
+    "text": "Copione"
+   },
+   {
+    "id": "c",
+    "text": "Canovaccio"
+   },
+   {
+    "id": "d",
+    "text": "Spartito"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Il libretto."
+ },
+ {
+  "id_question": "922",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Musica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "L'opera italiana",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 9.7"
+  },
+  "text": "Qual è la voce maschile più acuta?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Baritono"
+   },
+   {
+    "id": "b",
+    "text": "Basso"
+   },
+   {
+    "id": "c",
+    "text": "Tenore"
+   },
+   {
+    "id": "d",
+    "text": "Contralto"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Il tenore."
+ },
+ {
+  "id_question": "923",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Musica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il Novecento",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 9.8"
+  },
+  "text": "Chi inventò la dodecafonia?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Stravinskij"
+   },
+   {
+    "id": "b",
+    "text": "Schönberg"
+   },
+   {
+    "id": "c",
+    "text": "Gershwin"
+   },
+   {
+    "id": "d",
+    "text": "Debussy"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Arnold Schönberg."
+ },
+ {
+  "id_question": "924",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Musica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Jazz, rock e musica pop",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 9.9"
+  },
+  "text": "In quale città nasce il jazz?",
+  "option": [
+   {
+    "id": "a",
+    "text": "New Orleans"
+   },
+   {
+    "id": "b",
+    "text": "Chicago"
+   },
+   {
+    "id": "c",
+    "text": "Liverpool"
+   },
+   {
+    "id": "d",
+    "text": "New York"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "New Orleans, all'inizio del Novecento."
+ },
+ {
+  "id_question": "925",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Musica",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "La musica in Italia oggi",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 9.10"
+  },
+  "text": "Chi compose la musica dell'inno nazionale italiano?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Giuseppe Verdi"
+   },
+   {
+    "id": "b",
+    "text": "Goffredo Mameli"
+   },
+   {
+    "id": "c",
+    "text": "Michele Novaro"
+   },
+   {
+    "id": "d",
+    "text": "Gioachino Rossini"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Michele Novaro; il testo è di Goffredo Mameli."
+ }
+]

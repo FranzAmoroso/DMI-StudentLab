@@ -1,0 +1,902 @@
+[
+ {
+  "id_question": "701",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Cinema",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Le origini",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 7.1"
+  },
+  "text": "Chi organizzò la prima proiezione pubblica a pagamento, nel 1895?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Thomas Edison"
+   },
+   {
+    "id": "b",
+    "text": "Georges Méliès"
+   },
+   {
+    "id": "c",
+    "text": "I fratelli Lumière"
+   },
+   {
+    "id": "d",
+    "text": "Charlie Chaplin"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Il 28 dicembre 1895, al Grand Café di Parigi."
+ },
+ {
+  "id_question": "702",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Cinema",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Le origini",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 7.1"
+  },
+  "text": "Chi diresse Viaggio nella Luna (1902)?",
+  "option": [
+   {
+    "id": "a",
+    "text": "D. W. Griffith"
+   },
+   {
+    "id": "b",
+    "text": "Fritz Lang"
+   },
+   {
+    "id": "c",
+    "text": "Georges Méliès"
+   },
+   {
+    "id": "d",
+    "text": "Louis Lumière"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Méliès, illusionista e inventore dei primi effetti speciali."
+ },
+ {
+  "id_question": "703",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Cinema",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il cinema muto",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 7.2"
+  },
+  "text": "Come si chiama il personaggio del vagabondo di Charlie Chaplin?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Fantozzi"
+   },
+   {
+    "id": "b",
+    "text": "Stanlio"
+   },
+   {
+    "id": "c",
+    "text": "Charlot"
+   },
+   {
+    "id": "d",
+    "text": "Ridolini"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Charlot, protagonista anche di Tempi moderni."
+ },
+ {
+  "id_question": "704",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Cinema",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il cinema muto",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 7.2"
+  },
+  "text": "Quale regista sovietico diresse La corazzata Potëmkin (1925)?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Ejzenštejn"
+   },
+   {
+    "id": "b",
+    "text": "Tarkovskij"
+   },
+   {
+    "id": "c",
+    "text": "Vertov"
+   },
+   {
+    "id": "d",
+    "text": "Kubrick"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Sergej Ejzenštejn, maestro del montaggio."
+ },
+ {
+  "id_question": "705",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Cinema",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il cinema muto",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 7.2"
+  },
+  "text": "Chi diresse Metropolis (1927)?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Pastrone"
+   },
+   {
+    "id": "b",
+    "text": "Chaplin"
+   },
+   {
+    "id": "c",
+    "text": "Fritz Lang"
+   },
+   {
+    "id": "d",
+    "text": "Murnau"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Fritz Lang; Nosferatu è di Murnau."
+ },
+ {
+  "id_question": "706",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Cinema",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il sonoro e Hollywood",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 7.3"
+  },
+  "text": "Qual è considerato il primo lungometraggio sonoro, del 1927?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Il mago di Oz"
+   },
+   {
+    "id": "b",
+    "text": "Via col vento"
+   },
+   {
+    "id": "c",
+    "text": "Il cantante di jazz"
+   },
+   {
+    "id": "d",
+    "text": "Quarto potere"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Il cantante di jazz, con dialoghi e canzoni sincronizzati."
+ },
+ {
+  "id_question": "707",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Cinema",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il sonoro e Hollywood",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 7.3"
+  },
+  "text": "Chi diresse e interpretò Quarto potere (1941)?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Orson Welles"
+   },
+   {
+    "id": "b",
+    "text": "John Ford"
+   },
+   {
+    "id": "c",
+    "text": "Alfred Hitchcock"
+   },
+   {
+    "id": "d",
+    "text": "Charlie Chaplin"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Orson Welles."
+ },
+ {
+  "id_question": "708",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Cinema",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il sonoro e Hollywood",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 7.3"
+  },
+  "text": "In che anno si consegnarono i primi premi Oscar?",
+  "option": [
+   {
+    "id": "a",
+    "text": "1929"
+   },
+   {
+    "id": "b",
+    "text": "1946"
+   },
+   {
+    "id": "c",
+    "text": "1909"
+   },
+   {
+    "id": "d",
+    "text": "1960"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "La prima cerimonia è del 1929."
+ },
+ {
+  "id_question": "709",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Cinema",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il neorealismo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 7.4"
+  },
+  "text": "Chi diresse Roma città aperta (1945)?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Luchino Visconti"
+   },
+   {
+    "id": "b",
+    "text": "Vittorio De Sica"
+   },
+   {
+    "id": "c",
+    "text": "Roberto Rossellini"
+   },
+   {
+    "id": "d",
+    "text": "Federico Fellini"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Rossellini; il film apre la stagione del neorealismo."
+ },
+ {
+  "id_question": "710",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Cinema",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il neorealismo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 7.4"
+  },
+  "text": "Chi diresse Ladri di biciclette (1948)?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Michelangelo Antonioni"
+   },
+   {
+    "id": "b",
+    "text": "Pier Paolo Pasolini"
+   },
+   {
+    "id": "c",
+    "text": "Vittorio De Sica"
+   },
+   {
+    "id": "d",
+    "text": "Roberto Rossellini"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "De Sica, anche regista di Sciuscià."
+ },
+ {
+  "id_question": "711",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Cinema",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il neorealismo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 7.4"
+  },
+  "text": "Quale caratteristica è tipica del neorealismo?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Ambientazioni fantascientifiche"
+   },
+   {
+    "id": "b",
+    "text": "Attori spesso non professionisti e riprese per strada"
+   },
+   {
+    "id": "c",
+    "text": "Effetti speciali spettacolari"
+   },
+   {
+    "id": "d",
+    "text": "Grandi studi di posa a Hollywood"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Storie di gente comune nel Paese del dopoguerra."
+ },
+ {
+  "id_question": "712",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Cinema",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il grande cinema italiano",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 7.5"
+  },
+  "text": "Quale film di Fellini vinse la Palma d'oro nel 1960?",
+  "option": [
+   {
+    "id": "a",
+    "text": "8½"
+   },
+   {
+    "id": "b",
+    "text": "Amarcord"
+   },
+   {
+    "id": "c",
+    "text": "La strada"
+   },
+   {
+    "id": "d",
+    "text": "La dolce vita"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "La dolce vita."
+ },
+ {
+  "id_question": "713",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Cinema",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il grande cinema italiano",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 7.5"
+  },
+  "text": "Chi compose le musiche dei western di Sergio Leone?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Ennio Morricone"
+   },
+   {
+    "id": "b",
+    "text": "Nino Rota"
+   },
+   {
+    "id": "c",
+    "text": "Nicola Piovani"
+   },
+   {
+    "id": "d",
+    "text": "Riz Ortolani"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Ennio Morricone."
+ },
+ {
+  "id_question": "714",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Cinema",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il grande cinema italiano",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 7.5"
+  },
+  "text": "Chi diresse Il Gattopardo (1963)?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Sergio Leone"
+   },
+   {
+    "id": "b",
+    "text": "Federico Fellini"
+   },
+   {
+    "id": "c",
+    "text": "Luchino Visconti"
+   },
+   {
+    "id": "d",
+    "text": "Mario Monicelli"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Visconti, Palma d'oro a Cannes."
+ },
+ {
+  "id_question": "715",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Cinema",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Maestri del mondo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 7.6"
+  },
+  "text": "Chi diresse Psyco (1960)?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Alfred Hitchcock"
+   },
+   {
+    "id": "b",
+    "text": "Orson Welles"
+   },
+   {
+    "id": "c",
+    "text": "Stanley Kubrick"
+   },
+   {
+    "id": "d",
+    "text": "Martin Scorsese"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Hitchcock, il maestro del brivido."
+ },
+ {
+  "id_question": "716",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Cinema",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Maestri del mondo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 7.6"
+  },
+  "text": "Chi diresse 2001: Odissea nello spazio (1968)?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Steven Spielberg"
+   },
+   {
+    "id": "b",
+    "text": "George Lucas"
+   },
+   {
+    "id": "c",
+    "text": "Stanley Kubrick"
+   },
+   {
+    "id": "d",
+    "text": "Ridley Scott"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Stanley Kubrick."
+ },
+ {
+  "id_question": "717",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Cinema",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Maestri del mondo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 7.6"
+  },
+  "text": "Quale regista giapponese diresse I sette samurai (1954)?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Yasujirō Ozu"
+   },
+   {
+    "id": "b",
+    "text": "Akira Kurosawa"
+   },
+   {
+    "id": "c",
+    "text": "Takeshi Kitano"
+   },
+   {
+    "id": "d",
+    "text": "Hayao Miyazaki"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Kurosawa, autore anche di Rashomon."
+ },
+ {
+  "id_question": "718",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Cinema",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Maestri del mondo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 7.6"
+  },
+  "text": "A quale movimento appartengono Truffaut e Godard?",
+  "option": [
+   {
+    "id": "a",
+    "text": "New Hollywood"
+   },
+   {
+    "id": "b",
+    "text": "Espressionismo"
+   },
+   {
+    "id": "c",
+    "text": "Neorealismo"
+   },
+   {
+    "id": "d",
+    "text": "Nouvelle Vague"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "La Nouvelle Vague francese, fine anni Cinquanta."
+ },
+ {
+  "id_question": "719",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Cinema",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Blockbuster e animazione",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 7.7"
+  },
+  "text": "Quanti Oscar vinse Titanic (1997)?",
+  "option": [
+   {
+    "id": "a",
+    "text": "14"
+   },
+   {
+    "id": "b",
+    "text": "9"
+   },
+   {
+    "id": "c",
+    "text": "7"
+   },
+   {
+    "id": "d",
+    "text": "11"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "11, record condiviso con Ben-Hur e Il ritorno del re."
+ },
+ {
+  "id_question": "720",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Cinema",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Blockbuster e animazione",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 7.7"
+  },
+  "text": "Qual è il primo lungometraggio realizzato interamente in computer grafica?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Il re leone"
+   },
+   {
+    "id": "b",
+    "text": "Shrek"
+   },
+   {
+    "id": "c",
+    "text": "Biancaneve e i sette nani"
+   },
+   {
+    "id": "d",
+    "text": "Toy Story"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Toy Story della Pixar, 1995."
+ },
+ {
+  "id_question": "721",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Cinema",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Blockbuster e animazione",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 7.7"
+  },
+  "text": "Chi diresse Lo squalo (1975)?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Francis Ford Coppola"
+   },
+   {
+    "id": "b",
+    "text": "Steven Spielberg"
+   },
+   {
+    "id": "c",
+    "text": "James Cameron"
+   },
+   {
+    "id": "d",
+    "text": "George Lucas"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Spielberg; è considerato il primo blockbuster estivo."
+ },
+ {
+  "id_question": "722",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Cinema",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Oscar italiani e festival",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 7.8"
+  },
+  "text": "Quale premio si assegna alla Mostra del cinema di Venezia?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Leone d'oro"
+   },
+   {
+    "id": "b",
+    "text": "Orso d'oro"
+   },
+   {
+    "id": "c",
+    "text": "David di Donatello"
+   },
+   {
+    "id": "d",
+    "text": "Palma d'oro"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Il Leone d'oro; Venezia è il festival più antico, dal 1932."
+ },
+ {
+  "id_question": "723",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Cinema",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Oscar italiani e festival",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 7.8"
+  },
+  "text": "Quale film di Roberto Benigni vinse l'Oscar come miglior film straniero?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Il mostro"
+   },
+   {
+    "id": "b",
+    "text": "Johnny Stecchino"
+   },
+   {
+    "id": "c",
+    "text": "La vita è bella"
+   },
+   {
+    "id": "d",
+    "text": "Pinocchio"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "La vita è bella, 1999, con l'Oscar a Benigni come attore."
+ },
+ {
+  "id_question": "724",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Cinema",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il linguaggio del cinema",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 7.9"
+  },
+  "text": "Che cosa mostra un «primo piano»?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Un oggetto piccolissimo"
+   },
+   {
+    "id": "b",
+    "text": "Il volto di una persona"
+   },
+   {
+    "id": "c",
+    "text": "Una persona dalle ginocchia in su"
+   },
+   {
+    "id": "d",
+    "text": "Un ambiente ampio"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Il primo piano inquadra il volto."
+ },
+ {
+  "id_question": "725",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Cinema",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il linguaggio del cinema",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 7.9"
+  },
+  "text": "Che cos'è un piano sequenza?",
+  "option": [
+   {
+    "id": "a",
+    "text": "La musica dei titoli di coda"
+   },
+   {
+    "id": "b",
+    "text": "Il riassunto del film"
+   },
+   {
+    "id": "c",
+    "text": "Una scena girata senza tagli"
+   },
+   {
+    "id": "d",
+    "text": "Una sequenza di fotografie"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Un'unica inquadratura lunga, senza montaggio interno."
+ }
+]

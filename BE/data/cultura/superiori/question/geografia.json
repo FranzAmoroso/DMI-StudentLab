@@ -1,0 +1,902 @@
+[
+ {
+  "id_question": "201",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Geografia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "La Terra: forma e movimenti",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 2.1"
+  },
+  "text": "Da che cosa dipende l'alternarsi delle stagioni?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Dalla distanza della Terra dal Sole"
+   },
+   {
+    "id": "b",
+    "text": "Dall'inclinazione dell'asse terrestre"
+   },
+   {
+    "id": "c",
+    "text": "Dalle fasi della Luna"
+   },
+   {
+    "id": "d",
+    "text": "Dalla rotazione della Terra"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "L'asse inclinato di circa 23,5° cambia l'angolo con cui i raggi solari arrivano sui due emisferi."
+ },
+ {
+  "id_question": "202",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Geografia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "La Terra: forma e movimenti",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 2.1"
+  },
+  "text": "Quanto dura, circa, un giro della Terra intorno al Sole?",
+  "option": [
+   {
+    "id": "a",
+    "text": "24 ore"
+   },
+   {
+    "id": "b",
+    "text": "28 giorni"
+   },
+   {
+    "id": "c",
+    "text": "366 giorni esatti"
+   },
+   {
+    "id": "d",
+    "text": "365 giorni e 6 ore"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Le 6 ore in più si recuperano con l'anno bisestile ogni quattro anni."
+ },
+ {
+  "id_question": "203",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Geografia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "La Terra: forma e movimenti",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 2.1"
+  },
+  "text": "Come si chiama il movimento della Terra su sé stessa?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Rotazione"
+   },
+   {
+    "id": "b",
+    "text": "Rivoluzione"
+   },
+   {
+    "id": "c",
+    "text": "Precessione"
+   },
+   {
+    "id": "d",
+    "text": "Traslazione"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "La rotazione dura circa 24 ore e produce il giorno e la notte."
+ },
+ {
+  "id_question": "204",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Geografia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "La Terra: forma e movimenti",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 2.1"
+  },
+  "text": "In che giorno, nell'emisfero nord, c'è il giorno più lungo dell'anno?",
+  "option": [
+   {
+    "id": "a",
+    "text": "21–22 dicembre"
+   },
+   {
+    "id": "b",
+    "text": "22–23 settembre"
+   },
+   {
+    "id": "c",
+    "text": "20–21 marzo"
+   },
+   {
+    "id": "d",
+    "text": "20–21 giugno"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "È il solstizio d'estate."
+ },
+ {
+  "id_question": "205",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Geografia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Orientarsi: latitudine, longitudine e fusi orari",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 2.2"
+  },
+  "text": "Rispetto a che cosa si misura la longitudine?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Al meridiano di Greenwich"
+   },
+   {
+    "id": "b",
+    "text": "All'equatore"
+   },
+   {
+    "id": "c",
+    "text": "Al Polo Nord"
+   },
+   {
+    "id": "d",
+    "text": "Al tropico del Cancro"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "La longitudine va da 0° a 180° est o ovest a partire da Greenwich."
+ },
+ {
+  "id_question": "206",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Geografia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Orientarsi: latitudine, longitudine e fusi orari",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 2.2"
+  },
+  "text": "Quanti sono i fusi orari e quanto è largo ciascuno?",
+  "option": [
+   {
+    "id": "a",
+    "text": "24 fusi da 15°"
+   },
+   {
+    "id": "b",
+    "text": "24 fusi da 10°"
+   },
+   {
+    "id": "c",
+    "text": "36 fusi da 10°"
+   },
+   {
+    "id": "d",
+    "text": "12 fusi da 30°"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "360° diviso 24 ore = 15° per ogni fuso."
+ },
+ {
+  "id_question": "207",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Geografia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Orientarsi: latitudine, longitudine e fusi orari",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 2.2"
+  },
+  "text": "Come si chiama il parallelo a circa 23,4° di latitudine sud?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Tropico del Capricorno"
+   },
+   {
+    "id": "b",
+    "text": "Tropico del Cancro"
+   },
+   {
+    "id": "c",
+    "text": "Circolo polare antartico"
+   },
+   {
+    "id": "d",
+    "text": "Equatore"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Il tropico del Cancro è a nord, quello del Capricorno a sud."
+ },
+ {
+  "id_question": "208",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Geografia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Le carte geografiche",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 2.3"
+  },
+  "text": "In una carta in scala 1:25.000, a quanto corrisponde 1 cm?",
+  "option": [
+   {
+    "id": "a",
+    "text": "2,5 km"
+   },
+   {
+    "id": "b",
+    "text": "25 km"
+   },
+   {
+    "id": "c",
+    "text": "250 m"
+   },
+   {
+    "id": "d",
+    "text": "25 m"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "25.000 cm = 250 m."
+ },
+ {
+  "id_question": "209",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Geografia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Le carte geografiche",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 2.3"
+  },
+  "text": "Qual è il difetto principale della proiezione di Mercatore?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Non mostra gli oceani"
+   },
+   {
+    "id": "b",
+    "text": "Deforma gli angoli"
+   },
+   {
+    "id": "c",
+    "text": "Rimpicciolisce l'equatore"
+   },
+   {
+    "id": "d",
+    "text": "Ingrandisce molto le terre vicine ai poli"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Per questo la Groenlandia sembra grande quanto l'Africa."
+ },
+ {
+  "id_question": "210",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Geografia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Le carte geografiche",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 2.3"
+  },
+  "text": "Verso che cosa si orienta l'ago della bussola?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Il Sole"
+   },
+   {
+    "id": "b",
+    "text": "Il Polo Nord geografico"
+   },
+   {
+    "id": "c",
+    "text": "La stella polare"
+   },
+   {
+    "id": "d",
+    "text": "Il Nord magnetico"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Il Nord magnetico non coincide esattamente con quello geografico."
+ },
+ {
+  "id_question": "211",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Geografia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Continenti e oceani",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 2.4"
+  },
+  "text": "Qual è il continente più grande e più popoloso?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Africa"
+   },
+   {
+    "id": "b",
+    "text": "America"
+   },
+   {
+    "id": "c",
+    "text": "Europa"
+   },
+   {
+    "id": "d",
+    "text": "Asia"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "L'Asia è il continente più esteso e quello con più abitanti."
+ },
+ {
+  "id_question": "212",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Geografia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Continenti e oceani",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 2.4"
+  },
+  "text": "Qual è l'oceano più grande e più profondo?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Indiano"
+   },
+   {
+    "id": "b",
+    "text": "Artico"
+   },
+   {
+    "id": "c",
+    "text": "Pacifico"
+   },
+   {
+    "id": "d",
+    "text": "Atlantico"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Nel Pacifico c'è la Fossa delle Marianne, oltre 10.900 m di profondità."
+ },
+ {
+  "id_question": "213",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Geografia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Continenti e oceani",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 2.4"
+  },
+  "text": "Quale parte della superficie terrestre è occupata dalle terre emerse?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Circa il 50%"
+   },
+   {
+    "id": "b",
+    "text": "Circa il 29%"
+   },
+   {
+    "id": "c",
+    "text": "Circa il 71%"
+   },
+   {
+    "id": "d",
+    "text": "Circa il 10%"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Il 71% circa è coperto dall'acqua."
+ },
+ {
+  "id_question": "214",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Geografia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Montagne, fiumi, laghi e deserti",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 2.5"
+  },
+  "text": "In quale catena montuosa si trova l'Everest?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Montagne Rocciose"
+   },
+   {
+    "id": "b",
+    "text": "Ande"
+   },
+   {
+    "id": "c",
+    "text": "Himalaya"
+   },
+   {
+    "id": "d",
+    "text": "Alpi"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "L'Everest, 8.849 m, è al confine tra Nepal e Cina."
+ },
+ {
+  "id_question": "215",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Geografia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Montagne, fiumi, laghi e deserti",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 2.5"
+  },
+  "text": "Qual è il lago più profondo del mondo?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Lago Baikal"
+   },
+   {
+    "id": "b",
+    "text": "Lago Vittoria"
+   },
+   {
+    "id": "c",
+    "text": "Lago Superiore"
+   },
+   {
+    "id": "d",
+    "text": "Mar Caspio"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Il Baikal, in Siberia, supera i 1.600 m ed è anche il più antico."
+ },
+ {
+  "id_question": "216",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Geografia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Montagne, fiumi, laghi e deserti",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 2.5"
+  },
+  "text": "Perché l'Antartide è considerata un deserto?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Perché è sabbiosa sotto il ghiaccio"
+   },
+   {
+    "id": "b",
+    "text": "Perché è disabitata"
+   },
+   {
+    "id": "c",
+    "text": "Perché vi cadono pochissime precipitazioni"
+   },
+   {
+    "id": "d",
+    "text": "Perché non ha vegetazione"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Un deserto si definisce per la scarsità di precipitazioni, non per il caldo."
+ },
+ {
+  "id_question": "217",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Geografia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Climi e ambienti",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 2.6"
+  },
+  "text": "Che differenza c'è tra clima e tempo meteorologico?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Il clima è la media di molti anni, il tempo è la situazione del momento"
+   },
+   {
+    "id": "b",
+    "text": "Il clima riguarda solo la temperatura"
+   },
+   {
+    "id": "c",
+    "text": "Il tempo riguarda solo la pioggia"
+   },
+   {
+    "id": "d",
+    "text": "Nessuna, sono sinonimi"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Il clima si ricava da almeno 30 anni di osservazioni."
+ },
+ {
+  "id_question": "218",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Geografia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Climi e ambienti",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 2.6"
+  },
+  "text": "Quale ambiente è tipico del clima equatoriale?",
+  "option": [
+   {
+    "id": "a",
+    "text": "La foresta pluviale"
+   },
+   {
+    "id": "b",
+    "text": "La savana"
+   },
+   {
+    "id": "c",
+    "text": "La tundra"
+   },
+   {
+    "id": "d",
+    "text": "La taiga"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Caldo e piogge tutto l'anno: foresta pluviale."
+ },
+ {
+  "id_question": "219",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Geografia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "L'Italia",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 2.8"
+  },
+  "text": "Quante sono le regioni italiane a statuto speciale?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Tre"
+   },
+   {
+    "id": "b",
+    "text": "Sette"
+   },
+   {
+    "id": "c",
+    "text": "Cinque"
+   },
+   {
+    "id": "d",
+    "text": "Venti"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Sicilia, Sardegna, Valle d'Aosta, Trentino-Alto Adige, Friuli-Venezia Giulia."
+ },
+ {
+  "id_question": "220",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Geografia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "L'Italia",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 2.8"
+  },
+  "text": "Qual è il fiume più lungo d'Italia?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Arno"
+   },
+   {
+    "id": "b",
+    "text": "Po"
+   },
+   {
+    "id": "c",
+    "text": "Adige"
+   },
+   {
+    "id": "d",
+    "text": "Tevere"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Il Po misura 652 km."
+ },
+ {
+  "id_question": "221",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Geografia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "L'Italia",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 2.8"
+  },
+  "text": "Qual è il lago più grande d'Italia?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Lago Maggiore"
+   },
+   {
+    "id": "b",
+    "text": "Lago di Garda"
+   },
+   {
+    "id": "c",
+    "text": "Lago Trasimeno"
+   },
+   {
+    "id": "d",
+    "text": "Lago di Como"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Il Garda è il più esteso."
+ },
+ {
+  "id_question": "222",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Geografia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "L'Europa e l'Unione europea",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 2.9"
+  },
+  "text": "Quale catena montuosa separa per convenzione l'Europa dall'Asia?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Carpazi"
+   },
+   {
+    "id": "b",
+    "text": "Caucaso"
+   },
+   {
+    "id": "c",
+    "text": "Alpi"
+   },
+   {
+    "id": "d",
+    "text": "Urali"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "I monti Urali, insieme al fiume Ural, al Caspio e al Caucaso."
+ },
+ {
+  "id_question": "223",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Geografia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "L'Europa e l'Unione europea",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 2.9"
+  },
+  "text": "In quale città hanno luogo le sessioni plenarie del Parlamento europeo?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Francoforte"
+   },
+   {
+    "id": "b",
+    "text": "Strasburgo"
+   },
+   {
+    "id": "c",
+    "text": "Lussemburgo"
+   },
+   {
+    "id": "d",
+    "text": "Bruxelles"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Strasburgo; a Bruxelles hanno sede Commissione e Consiglio."
+ },
+ {
+  "id_question": "224",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Geografia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Capitali e primati",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 2.10"
+  },
+  "text": "Qual è la capitale dell'Australia?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Canberra"
+   },
+   {
+    "id": "b",
+    "text": "Perth"
+   },
+   {
+    "id": "c",
+    "text": "Sydney"
+   },
+   {
+    "id": "d",
+    "text": "Melbourne"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Canberra, non Sydney."
+ },
+ {
+  "id_question": "225",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Geografia",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Capitali e primati",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 2.10"
+  },
+  "text": "Qual è la capitale del Canada?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Vancouver"
+   },
+   {
+    "id": "b",
+    "text": "Toronto"
+   },
+   {
+    "id": "c",
+    "text": "Ottawa"
+   },
+   {
+    "id": "d",
+    "text": "Montréal"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Ottawa è la capitale; Toronto è la città più popolosa."
+ }
+]

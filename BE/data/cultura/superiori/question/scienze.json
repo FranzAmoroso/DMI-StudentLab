@@ -1,0 +1,902 @@
+[
+ {
+  "id_question": "301",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Scienze",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il metodo scientifico e le unità di misura",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 3.1"
+  },
+  "text": "Chi è considerato il padre del metodo scientifico?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Aristotele"
+   },
+   {
+    "id": "b",
+    "text": "Galileo Galilei"
+   },
+   {
+    "id": "c",
+    "text": "Albert Einstein"
+   },
+   {
+    "id": "d",
+    "text": "Isaac Newton"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Galileo introdusse l'esperimento ripetibile come prova delle ipotesi."
+ },
+ {
+  "id_question": "302",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Scienze",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il metodo scientifico e le unità di misura",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 3.1"
+  },
+  "text": "Qual è l'unità di misura della massa nel Sistema internazionale?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Grammo"
+   },
+   {
+    "id": "b",
+    "text": "Newton"
+   },
+   {
+    "id": "c",
+    "text": "Libbra"
+   },
+   {
+    "id": "d",
+    "text": "Chilogrammo"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Il chilogrammo (kg) è una delle sette unità di base del SI."
+ },
+ {
+  "id_question": "303",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Scienze",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il metodo scientifico e le unità di misura",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 3.1"
+  },
+  "text": "Quante sono le unità di base del Sistema internazionale?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Dieci"
+   },
+   {
+    "id": "b",
+    "text": "Dodici"
+   },
+   {
+    "id": "c",
+    "text": "Sette"
+   },
+   {
+    "id": "d",
+    "text": "Cinque"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Metro, chilogrammo, secondo, ampere, kelvin, mole, candela."
+ },
+ {
+  "id_question": "304",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Scienze",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "La materia e gli stati di aggregazione",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 3.2"
+  },
+  "text": "Quale particella dell'atomo ha carica negativa?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Neutrone"
+   },
+   {
+    "id": "b",
+    "text": "Nucleo"
+   },
+   {
+    "id": "c",
+    "text": "Protone"
+   },
+   {
+    "id": "d",
+    "text": "Elettrone"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Gli elettroni sono negativi, i protoni positivi, i neutroni senza carica."
+ },
+ {
+  "id_question": "305",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Scienze",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "La materia e gli stati di aggregazione",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 3.2"
+  },
+  "text": "Come si chiama il passaggio diretto da solido a gas?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Evaporazione"
+   },
+   {
+    "id": "b",
+    "text": "Sublimazione"
+   },
+   {
+    "id": "c",
+    "text": "Fusione"
+   },
+   {
+    "id": "d",
+    "text": "Brinamento"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Il passaggio inverso, da gas a solido, è il brinamento."
+ },
+ {
+  "id_question": "306",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Scienze",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "La materia e gli stati di aggregazione",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 3.2"
+  },
+  "text": "Che cosa stabilisce di quale elemento è un atomo?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Il numero di neutroni"
+   },
+   {
+    "id": "b",
+    "text": "La massa"
+   },
+   {
+    "id": "c",
+    "text": "Il numero di protoni"
+   },
+   {
+    "id": "d",
+    "text": "Il numero di molecole"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Il numero di protoni è il numero atomico."
+ },
+ {
+  "id_question": "307",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Scienze",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Elementi, composti e reazioni",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 3.3"
+  },
+  "text": "Qual è il simbolo chimico dell'oro?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Go"
+   },
+   {
+    "id": "b",
+    "text": "Au"
+   },
+   {
+    "id": "c",
+    "text": "Ag"
+   },
+   {
+    "id": "d",
+    "text": "Or"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Au, dal latino aurum; Ag è l'argento."
+ },
+ {
+  "id_question": "308",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Scienze",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Elementi, composti e reazioni",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 3.3"
+  },
+  "text": "Chi propose la tavola periodica degli elementi nel 1869?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Antoine Lavoisier"
+   },
+   {
+    "id": "b",
+    "text": "John Dalton"
+   },
+   {
+    "id": "c",
+    "text": "Marie Curie"
+   },
+   {
+    "id": "d",
+    "text": "Dmitrij Mendeleev"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Mendeleev ordinò gli elementi e lasciò spazi per quelli non ancora scoperti."
+ },
+ {
+  "id_question": "309",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Scienze",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Elementi, composti e reazioni",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 3.3"
+  },
+  "text": "Qual è il gas più abbondante nell'aria?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Azoto"
+   },
+   {
+    "id": "b",
+    "text": "Anidride carbonica"
+   },
+   {
+    "id": "c",
+    "text": "Ossigeno"
+   },
+   {
+    "id": "d",
+    "text": "Argon"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "L'azoto è circa il 78%, l'ossigeno circa il 21%."
+ },
+ {
+  "id_question": "310",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Scienze",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Elementi, composti e reazioni",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 3.3"
+  },
+  "text": "Una soluzione con pH 3 è:",
+  "option": [
+   {
+    "id": "a",
+    "text": "Acida"
+   },
+   {
+    "id": "b",
+    "text": "Neutra"
+   },
+   {
+    "id": "c",
+    "text": "Impossibile"
+   },
+   {
+    "id": "d",
+    "text": "Basica"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Sotto 7 è acida, 7 è neutra, sopra 7 è basica."
+ },
+ {
+  "id_question": "311",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Scienze",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Forze e movimento",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 3.4"
+  },
+  "text": "Che cosa afferma la seconda legge di Newton?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Un corpo resta in quiete se nessuna forza agisce"
+   },
+   {
+    "id": "b",
+    "text": "F = m · a"
+   },
+   {
+    "id": "c",
+    "text": "L'energia si conserva"
+   },
+   {
+    "id": "d",
+    "text": "Ogni azione ha una reazione uguale e contraria"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "La forza è uguale alla massa per l'accelerazione."
+ },
+ {
+  "id_question": "312",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Scienze",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Forze e movimento",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 3.4"
+  },
+  "text": "Sulla Luna, rispetto alla Terra, la massa di un astronauta:",
+  "option": [
+   {
+    "id": "a",
+    "text": "È sei volte più grande"
+   },
+   {
+    "id": "b",
+    "text": "Resta la stessa"
+   },
+   {
+    "id": "c",
+    "text": "È un sesto"
+   },
+   {
+    "id": "d",
+    "text": "Si annulla"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "La massa non cambia; è il peso a diventare circa un sesto."
+ },
+ {
+  "id_question": "313",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Scienze",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Forze e movimento",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 3.4"
+  },
+  "text": "Qual è la velocità approssimata della luce nel vuoto?",
+  "option": [
+   {
+    "id": "a",
+    "text": "343 m/s"
+   },
+   {
+    "id": "b",
+    "text": "300.000 km/s"
+   },
+   {
+    "id": "c",
+    "text": "30.000 km/h"
+   },
+   {
+    "id": "d",
+    "text": "1.000 km/s"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "299.792,458 km/s; 343 m/s è il suono nell'aria."
+ },
+ {
+  "id_question": "314",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Scienze",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "L'energia",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 3.5"
+  },
+  "text": "In quale unità si misura l'energia nel Sistema internazionale?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Volt"
+   },
+   {
+    "id": "b",
+    "text": "Joule"
+   },
+   {
+    "id": "c",
+    "text": "Watt"
+   },
+   {
+    "id": "d",
+    "text": "Newton"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Il joule; il watt misura la potenza."
+ },
+ {
+  "id_question": "315",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Scienze",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "L'energia",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 3.5"
+  },
+  "text": "Quale di queste è una fonte rinnovabile?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Carbone"
+   },
+   {
+    "id": "b",
+    "text": "Gas naturale"
+   },
+   {
+    "id": "c",
+    "text": "Vento"
+   },
+   {
+    "id": "d",
+    "text": "Petrolio"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Sole, vento, acqua, geotermia e biomasse si rinnovano; i combustibili fossili no."
+ },
+ {
+  "id_question": "316",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Scienze",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Elettricità e magnetismo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 3.6"
+  },
+  "text": "Chi inventò la pila elettrica nel 1799?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Alessandro Volta"
+   },
+   {
+    "id": "b",
+    "text": "Luigi Galvani"
+   },
+   {
+    "id": "c",
+    "text": "Thomas Edison"
+   },
+   {
+    "id": "d",
+    "text": "Michael Faraday"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Da Volta prende il nome il volt, unità della tensione."
+ },
+ {
+  "id_question": "317",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Scienze",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Elettricità e magnetismo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 3.6"
+  },
+  "text": "Con una tensione di 12 V e una resistenza di 6 Ω, quanta corrente passa?",
+  "option": [
+   {
+    "id": "a",
+    "text": "0,5 A"
+   },
+   {
+    "id": "b",
+    "text": "72 A"
+   },
+   {
+    "id": "c",
+    "text": "6 A"
+   },
+   {
+    "id": "d",
+    "text": "2 A"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Legge di Ohm: I = V / R = 12 / 6 = 2 A."
+ },
+ {
+  "id_question": "318",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Scienze",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Luce e suono",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 3.7"
+  },
+  "text": "Perché il cielo di giorno è blu?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Perché l'aria diffonde soprattutto la luce blu"
+   },
+   {
+    "id": "b",
+    "text": "Perché riflette il colore del mare"
+   },
+   {
+    "id": "c",
+    "text": "Perché l'ossigeno è blu"
+   },
+   {
+    "id": "d",
+    "text": "Perché il Sole emette solo luce blu"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "È la diffusione di Rayleigh."
+ },
+ {
+  "id_question": "319",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Scienze",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Luce e suono",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 3.7"
+  },
+  "text": "Perché nel vuoto il suono non si propaga?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Perché è un'onda che ha bisogno di un mezzo"
+   },
+   {
+    "id": "b",
+    "text": "Perché nel vuoto fa troppo freddo"
+   },
+   {
+    "id": "c",
+    "text": "Perché il vuoto lo assorbe"
+   },
+   {
+    "id": "d",
+    "text": "Perché è troppo lento"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Il suono è un'onda meccanica: vibra attraverso aria, acqua o solidi."
+ },
+ {
+  "id_question": "320",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Scienze",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il sistema solare",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 3.8"
+  },
+  "text": "Qual è il pianeta più grande del sistema solare?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Nettuno"
+   },
+   {
+    "id": "b",
+    "text": "Terra"
+   },
+   {
+    "id": "c",
+    "text": "Saturno"
+   },
+   {
+    "id": "d",
+    "text": "Giove"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Giove è il più grande; Saturno è il secondo."
+ },
+ {
+  "id_question": "321",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Scienze",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il sistema solare",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 3.8"
+  },
+  "text": "Qual è il pianeta più caldo del sistema solare?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Giove"
+   },
+   {
+    "id": "b",
+    "text": "Marte"
+   },
+   {
+    "id": "c",
+    "text": "Venere"
+   },
+   {
+    "id": "d",
+    "text": "Mercurio"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Venere, per il suo fortissimo effetto serra, anche se Mercurio è più vicino al Sole."
+ },
+ {
+  "id_question": "322",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Scienze",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il sistema solare",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 3.8"
+  },
+  "text": "Chi fu il primo uomo a camminare sulla Luna, nel 1969?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Buzz Aldrin"
+   },
+   {
+    "id": "b",
+    "text": "Michael Collins"
+   },
+   {
+    "id": "c",
+    "text": "Jurij Gagarin"
+   },
+   {
+    "id": "d",
+    "text": "Neil Armstrong"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Armstrong scese per primo il 20 luglio 1969, missione Apollo 11; Gagarin fu il primo uomo nello spazio."
+ },
+ {
+  "id_question": "323",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Scienze",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Stelle, galassie e l'universo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 3.9"
+  },
+  "text": "Che cosa misura l'anno luce?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Un tempo"
+   },
+   {
+    "id": "b",
+    "text": "Una distanza"
+   },
+   {
+    "id": "c",
+    "text": "Un'energia"
+   },
+   {
+    "id": "d",
+    "text": "Una velocità"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "La distanza percorsa dalla luce in un anno, circa 9.460 miliardi di km."
+ },
+ {
+  "id_question": "324",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Scienze",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Stelle, galassie e l'universo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 3.9"
+  },
+  "text": "Quanti anni fa ha avuto origine l'universo secondo il Big Bang?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Circa 100 milioni"
+   },
+   {
+    "id": "b",
+    "text": "Circa 13,8 miliardi"
+   },
+   {
+    "id": "c",
+    "text": "Circa 1 miliardo"
+   },
+   {
+    "id": "d",
+    "text": "Circa 4,5 miliardi"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "4,5 miliardi di anni è invece l'età della Terra."
+ },
+ {
+  "id_question": "325",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Scienze",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "La Terra dentro: terremoti e vulcani",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 3.10"
+  },
+  "text": "Che cosa misura la scala Mercalli?",
+  "option": [
+   {
+    "id": "a",
+    "text": "La durata del terremoto"
+   },
+   {
+    "id": "b",
+    "text": "La profondità del terremoto"
+   },
+   {
+    "id": "c",
+    "text": "Gli effetti di un terremoto su persone ed edifici"
+   },
+   {
+    "id": "d",
+    "text": "L'energia liberata da un terremoto"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "La magnitudo misura l'energia; la Mercalli gli effetti osservati."
+ }
+]

@@ -1,0 +1,902 @@
+[
+ {
+  "id_question": "801",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teatro",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il teatro greco",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 8.1"
+  },
+  "text": "In onore di quale dio nascono le feste teatrali ad Atene?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Atena"
+   },
+   {
+    "id": "b",
+    "text": "Apollo"
+   },
+   {
+    "id": "c",
+    "text": "Zeus"
+   },
+   {
+    "id": "d",
+    "text": "Dioniso"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Le feste dionisiache, con gare tra autori."
+ },
+ {
+  "id_question": "802",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teatro",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il teatro greco",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 8.1"
+  },
+  "text": "Chi scrisse Edipo re?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Eschilo"
+   },
+   {
+    "id": "b",
+    "text": "Aristofane"
+   },
+   {
+    "id": "c",
+    "text": "Euripide"
+   },
+   {
+    "id": "d",
+    "text": "Sofocle"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Sofocle, autore anche di Antigone."
+ },
+ {
+  "id_question": "803",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teatro",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il teatro greco",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 8.1"
+  },
+  "text": "Quale autore greco scrisse commedie come Le rane?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Aristofane"
+   },
+   {
+    "id": "b",
+    "text": "Euripide"
+   },
+   {
+    "id": "c",
+    "text": "Seneca"
+   },
+   {
+    "id": "d",
+    "text": "Plauto"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Aristofane, il grande autore comico di Atene."
+ },
+ {
+  "id_question": "804",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teatro",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il teatro greco",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 8.1"
+  },
+  "text": "Chi scrisse la trilogia dell'Orestea?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Euripide"
+   },
+   {
+    "id": "b",
+    "text": "Omero"
+   },
+   {
+    "id": "c",
+    "text": "Sofocle"
+   },
+   {
+    "id": "d",
+    "text": "Eschilo"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Eschilo."
+ },
+ {
+  "id_question": "805",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teatro",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Roma e il Medioevo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 8.2"
+  },
+  "text": "Quale di questi è un autore di commedie latine?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Sofocle"
+   },
+   {
+    "id": "b",
+    "text": "Goldoni"
+   },
+   {
+    "id": "c",
+    "text": "Plauto"
+   },
+   {
+    "id": "d",
+    "text": "Molière"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Plauto, insieme a Terenzio."
+ },
+ {
+  "id_question": "806",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teatro",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Roma e il Medioevo",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 8.2"
+  },
+  "text": "Che cosa sono le sacre rappresentazioni medievali?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Gare sportive"
+   },
+   {
+    "id": "b",
+    "text": "Episodi religiosi messi in scena"
+   },
+   {
+    "id": "c",
+    "text": "Opere liriche"
+   },
+   {
+    "id": "d",
+    "text": "Commedie di Goldoni"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Storie della Bibbia e dei santi recitate per i fedeli."
+ },
+ {
+  "id_question": "807",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teatro",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "La commedia dell'arte",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 8.3"
+  },
+  "text": "Su che cosa improvvisavano gli attori della commedia dell'arte?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Uno spartito"
+   },
+   {
+    "id": "b",
+    "text": "Un libretto"
+   },
+   {
+    "id": "c",
+    "text": "Un canovaccio"
+   },
+   {
+    "id": "d",
+    "text": "Un copione completo"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Il canovaccio era una traccia della trama."
+ },
+ {
+  "id_question": "808",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teatro",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "La commedia dell'arte",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 8.3"
+  },
+  "text": "Di quale città è la maschera di Pulcinella?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Venezia"
+   },
+   {
+    "id": "b",
+    "text": "Bologna"
+   },
+   {
+    "id": "c",
+    "text": "Napoli"
+   },
+   {
+    "id": "d",
+    "text": "Bergamo"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Pulcinella è napoletano."
+ },
+ {
+  "id_question": "809",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teatro",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "La commedia dell'arte",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 8.3"
+  },
+  "text": "Quale maschera rappresenta un vecchio mercante veneziano avaro?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Brighella"
+   },
+   {
+    "id": "b",
+    "text": "Balanzone"
+   },
+   {
+    "id": "c",
+    "text": "Pantalone"
+   },
+   {
+    "id": "d",
+    "text": "Arlecchino"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Pantalone."
+ },
+ {
+  "id_question": "810",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teatro",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Shakespeare",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 8.4"
+  },
+  "text": "In quale teatro londinese andavano in scena molte opere di Shakespeare?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Royal Albert Hall"
+   },
+   {
+    "id": "b",
+    "text": "Covent Garden"
+   },
+   {
+    "id": "c",
+    "text": "Globe Theatre"
+   },
+   {
+    "id": "d",
+    "text": "Old Vic"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Il Globe, teatro rotondo in legno."
+ },
+ {
+  "id_question": "811",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teatro",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Shakespeare",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 8.4"
+  },
+  "text": "In quale città è ambientata Romeo e Giulietta?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Mantova"
+   },
+   {
+    "id": "b",
+    "text": "Verona"
+   },
+   {
+    "id": "c",
+    "text": "Venezia"
+   },
+   {
+    "id": "d",
+    "text": "Padova"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Verona."
+ },
+ {
+  "id_question": "812",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teatro",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Shakespeare",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 8.4"
+  },
+  "text": "Quale di queste opere è una tragedia di Shakespeare?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Macbeth"
+   },
+   {
+    "id": "b",
+    "text": "Il malato immaginario"
+   },
+   {
+    "id": "c",
+    "text": "Medea"
+   },
+   {
+    "id": "d",
+    "text": "La locandiera"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Macbeth, come Amleto, Otello e Re Lear."
+ },
+ {
+  "id_question": "813",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teatro",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il Seicento in Spagna e Francia",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 8.5"
+  },
+  "text": "Chi scrisse Il malato immaginario?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Goldoni"
+   },
+   {
+    "id": "b",
+    "text": "Molière"
+   },
+   {
+    "id": "c",
+    "text": "Corneille"
+   },
+   {
+    "id": "d",
+    "text": "Racine"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Molière, autore anche di Tartufo e L'avaro."
+ },
+ {
+  "id_question": "814",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teatro",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il Seicento in Spagna e Francia",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 8.5"
+  },
+  "text": "Chi scrisse La vita è sogno?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Shakespeare"
+   },
+   {
+    "id": "b",
+    "text": "Lope de Vega"
+   },
+   {
+    "id": "c",
+    "text": "Calderón de la Barca"
+   },
+   {
+    "id": "d",
+    "text": "Cervantes"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Calderón de la Barca, Siglo de Oro spagnolo."
+ },
+ {
+  "id_question": "815",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teatro",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il Seicento in Spagna e Francia",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 8.5"
+  },
+  "text": "Quali sono le unità aristoteliche della tragedia classica francese?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Tempo, luogo e azione"
+   },
+   {
+    "id": "b",
+    "text": "Coro, attori e pubblico"
+   },
+   {
+    "id": "c",
+    "text": "Atto, scena e battuta"
+   },
+   {
+    "id": "d",
+    "text": "Prologo, dramma ed epilogo"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Un solo giorno, un solo luogo, una sola vicenda."
+ },
+ {
+  "id_question": "816",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teatro",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Goldoni e il Settecento",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 8.6"
+  },
+  "text": "In che cosa consiste la riforma teatrale di Goldoni?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Recitare solo in latino"
+   },
+   {
+    "id": "b",
+    "text": "Commedie scritte per intero con personaggi realistici"
+   },
+   {
+    "id": "c",
+    "text": "Introdurre le maschere"
+   },
+   {
+    "id": "d",
+    "text": "Eliminare le donne dalla scena"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Dal canovaccio al testo scritto, dalle maschere ai caratteri."
+ },
+ {
+  "id_question": "817",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teatro",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Goldoni e il Settecento",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 8.6"
+  },
+  "text": "Chi è la protagonista de La locandiera?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Colombina"
+   },
+   {
+    "id": "b",
+    "text": "Filumena"
+   },
+   {
+    "id": "c",
+    "text": "Mirra"
+   },
+   {
+    "id": "d",
+    "text": "Mirandolina"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Mirandolina, padrona della locanda."
+ },
+ {
+  "id_question": "818",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teatro",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il teatro moderno",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 8.7"
+  },
+  "text": "Chi scrisse Casa di bambola (1879)?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Anton Čechov"
+   },
+   {
+    "id": "b",
+    "text": "Henrik Ibsen"
+   },
+   {
+    "id": "c",
+    "text": "August Strindberg"
+   },
+   {
+    "id": "d",
+    "text": "Oscar Wilde"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Il norvegese Henrik Ibsen."
+ },
+ {
+  "id_question": "819",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teatro",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il teatro moderno",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 8.7"
+  },
+  "text": "Chi scrisse Il giardino dei ciliegi?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Čechov"
+   },
+   {
+    "id": "b",
+    "text": "Gogol"
+   },
+   {
+    "id": "c",
+    "text": "Tolstoj"
+   },
+   {
+    "id": "d",
+    "text": "Dostoevskij"
+   }
+  ],
+  "id_correct": "a",
+  "formal_explanation": "Anton Čechov."
+ },
+ {
+  "id_question": "820",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teatro",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Pirandello e il Novecento",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 8.8"
+  },
+  "text": "Chi scrisse Sei personaggi in cerca d'autore?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Gabriele D'Annunzio"
+   },
+   {
+    "id": "b",
+    "text": "Italo Svevo"
+   },
+   {
+    "id": "c",
+    "text": "Eduardo De Filippo"
+   },
+   {
+    "id": "d",
+    "text": "Luigi Pirandello"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Pirandello, 1921; Nobel nel 1934."
+ },
+ {
+  "id_question": "821",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teatro",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Pirandello e il Novecento",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 8.8"
+  },
+  "text": "Quale autore è legato al teatro epico e allo straniamento?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Samuel Beckett"
+   },
+   {
+    "id": "b",
+    "text": "Henrik Ibsen"
+   },
+   {
+    "id": "c",
+    "text": "Bertolt Brecht"
+   },
+   {
+    "id": "d",
+    "text": "Eugène Ionesco"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Brecht, autore de L'opera da tre soldi."
+ },
+ {
+  "id_question": "822",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teatro",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Pirandello e il Novecento",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 8.8"
+  },
+  "text": "Chi scrisse Aspettando Godot?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Bertolt Brecht"
+   },
+   {
+    "id": "b",
+    "text": "Luigi Pirandello"
+   },
+   {
+    "id": "c",
+    "text": "Harold Pinter"
+   },
+   {
+    "id": "d",
+    "text": "Samuel Beckett"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Beckett, teatro dell'assurdo."
+ },
+ {
+  "id_question": "823",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teatro",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il teatro italiano del Novecento",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 8.9"
+  },
+  "text": "Chi scrisse Natale in casa Cupiello?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Totò"
+   },
+   {
+    "id": "b",
+    "text": "Eduardo De Filippo"
+   },
+   {
+    "id": "c",
+    "text": "Luigi Pirandello"
+   },
+   {
+    "id": "d",
+    "text": "Dario Fo"
+   }
+  ],
+  "id_correct": "b",
+  "formal_explanation": "Eduardo De Filippo."
+ },
+ {
+  "id_question": "824",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teatro",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Il teatro italiano del Novecento",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 8.9"
+  },
+  "text": "Quale autore e attore italiano vinse il Nobel per la letteratura nel 1997?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Vittorio Gassman"
+   },
+   {
+    "id": "b",
+    "text": "Eduardo De Filippo"
+   },
+   {
+    "id": "c",
+    "text": "Giorgio Strehler"
+   },
+   {
+    "id": "d",
+    "text": "Dario Fo"
+   }
+  ],
+  "id_correct": "d",
+  "formal_explanation": "Dario Fo, autore di Mistero buffo."
+ },
+ {
+  "id_question": "825",
+  "estimed_time": "20",
+  "metadata": {
+   "city": "studentlab",
+   "department": "CULTURA",
+   "course": "SUPERIORI",
+   "sub": "Teatro",
+   "teacher": "StudentLab",
+   "year_of_validity": "attuale",
+   "argoment": "Le parole del teatro",
+   "estimed_time": "20",
+   "source": "Libro «Cultura generale», § 8.10"
+  },
+  "text": "Come si chiama la galleria più alta del teatro, con i posti più economici?",
+  "option": [
+   {
+    "id": "a",
+    "text": "Proscenio"
+   },
+   {
+    "id": "b",
+    "text": "Quinta"
+   },
+   {
+    "id": "c",
+    "text": "Loggione"
+   },
+   {
+    "id": "d",
+    "text": "Platea"
+   }
+  ],
+  "id_correct": "c",
+  "formal_explanation": "Il loggione."
+ }
+]

@@ -2633,6 +2633,16 @@ class ApiService {
         .toList();
   }
 
+  /// Materie di cultura generale per le sfide: [{subject, questions}].
+  Future<List<Map<String, dynamic>>> getChallengeCultureSubjects() async {
+    final Map<String, dynamic> data = _decodeMapResponse(
+        await http.get(_apiUri('/game/challenges/culture'), headers: _jsonHeaders), 'Materie non disponibili');
+    return (data['subjects'] as List? ?? const <dynamic>[])
+        .whereType<Map>()
+        .map((Map item) => Map<String, dynamic>.from(item))
+        .toList();
+  }
+
   Future<List<Map<String, dynamic>>> searchChallengeOpponents(String query) async {
     final Uri url = _apiUri('/game/challenges/opponents', queryParameters: <String, dynamic>{'q': query.trim()});
     return _decodeListResponse(await http.get(url, headers: _jsonHeaders), 'Ricerca non riuscita');

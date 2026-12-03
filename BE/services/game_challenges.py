@@ -23,6 +23,7 @@ from services.notification import create_notification
 from services.quiz_attempt_service import _create_quiz_attempt
 from services.quiz_service import shuffle_filter
 from services.quiz_service import subjects as quiz_subjects
+from services import culture_path as cp
 from services.user_block import is_block_relationship_present
 
 log = logging.getLogger(__name__)
@@ -107,8 +108,14 @@ def subject_options(db, user: User) -> list[dict]:
 
 def resolve_subject(db, user: User, department: str | None, course: str | None, subject: str | None,
                     rng: random.Random | None = None) -> dict:
-    """Materia scelta o, se manca, una a caso tra quelle dei percorsi dell'utente (o del corso indicato)."""
+    """Materia scelta o, se manca, una a caso tra quelle dei percorsi dell'utente (o del corso indicato).
+    Cultura generale «casuale»: domande di materie diverse mescolate, con il peso medio delle materie. Chi non ha
+    un percorso gioca cultura generale «casuale»."""
     rng = rng or random.Random()
+    if cp.is_mix(department, course, subject):
+        weight = cp.mix_weight(db)
+        return {'department': cp.DEPARTMENT, 'course': cp.COURSE, 'subject': cp.MIX_LABEL, 'cfu': None,
+                'weight': weight, 'questions': question_count_for(weight), 'mix': True}
     if department and course and subject:
         if subject.strip().lower() not in {s.lower() for s in quiz_subjects(department, course)}:
             raise ValueError('Questa materia non ha domande a risposta multipla.')
@@ -122,14 +129,20 @@ def resolve_subject(db, user: User, department: str | None, course: str | None, 
                    and o['course'].lower() == course.lower()] or [
             {'department': department, 'course': course, 'subject': s} for s in quiz_subjects(department, course)]
     if not options:
+        if not department and cp.materie():
+            return resolve_subject(db, user, cp.DEPARTMENT, cp.COURSE, cp.RANDOM, rng)
         raise ValueError('Non ci sono materie con domande nel tuo percorso.')
     picked = rng.choice(options)
     return resolve_subject(db, user, picked['department'], picked['course'], picked['subject'])
 
 
 def _new_attempt(db, user: User, chosen: dict) -> dict:
-    questions = shuffle_filter(department=chosen['department'], course=chosen['course'], subject=chosen['subject'],
-                               selected_arguments=[], number_of_questions=chosen['questions'])
+    if chosen.get('mix'):
+        questions = cp.mixed_questions(chosen['questions'])
+    else:
+        questions = shuffle_filter(department=chosen['department'], course=chosen['course'],
+                                   subject=chosen['subject'], selected_arguments=[],
+                                   number_of_questions=chosen['questions'])
     if not questions:
         raise ValueError('Non ci sono domande disponibili per questa materia.')
     return _create_quiz_attempt(db, user, department=chosen['department'], course=chosen['course'],
@@ -216,8 +229,12 @@ def _attempt_points(db, attempt: QuizAttempt) -> tuple[int, int, int, float, int
     """(base, bonus velocità, corrette, peso, cfu) del tentativo di una sfida (tutte le corrette valgono)."""
     answers = db.query(QuizAttemptAnswer).filter(QuizAttemptAnswer.attempt_id == attempt.id).all()
     correct = sum(1 for a in answers if a.is_correct)
-    cfu = gs.subject_cfu(db, attempt.department, attempt.course, attempt.subject)
-    weight = gs.weight_for(cfu)
+    if cp.is_mix(attempt.department, attempt.course, attempt.subject):
+        # «Casuale» di cultura generale: peso medio delle materie delle domande uscite.
+        cfu, weight = None, cp.mix_weight(db, attempt.questions_snapshot or [])
+    else:
+        cfu = gs.subject_cfu(db, attempt.department, attempt.course, attempt.subject)
+        weight = gs.weight_for(cfu)
     count = max(1, attempt.question_count or len(answers))
     per_question = (attempt.time_limit_seconds / count) if attempt.time_limit_seconds else gs.DEFAULT_SECONDS_PER_QUESTION
     average = gs.average_seconds(answers, attempt.elapsed_seconds, count)

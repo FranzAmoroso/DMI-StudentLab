@@ -86,6 +86,14 @@ def challenge_subjects(db: Session = Depends(get_db), user: User = Depends(get_c
         return {'subjects': gc.subject_options(db, user)}
 
 
+@router.get('/challenges/culture')
+def challenge_culture(user: User = Depends(get_current_user)):
+    """Materie di cultura generale con il numero di domande (services/culture_path.py)."""
+    _enabled()
+    from services import culture_path
+    return {'subjects': culture_path.materie()}
+
+
 @router.get('/challenges/opponents')
 def opponents(q: str = Query(min_length=2, max_length=80), db: Session = Depends(get_db),
               user: User = Depends(get_current_user)):
