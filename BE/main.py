@@ -5082,8 +5082,10 @@ app.include_router(game_router)
 
 # Sfide con avversario offline, badge e Richieste (le conversazioni nate da «Contatta»).
 from routes.game_challenges import router as game_challenges_router  # noqa: E402
+from routes.game_challenge_modes import router as game_challenge_modes_router  # noqa: E402
 from routes.contact_threads import router as contact_threads_router  # noqa: E402
 app.include_router(game_challenges_router)
+app.include_router(game_challenge_modes_router)
 app.include_router(contact_threads_router)
 
 # Medaglie per argomento (profilo e Catalogo → Medaglie).

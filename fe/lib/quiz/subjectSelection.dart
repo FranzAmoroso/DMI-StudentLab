@@ -14,6 +14,7 @@ import 'assigned_quizzes_page.dart';
 import 'game/game_score_card.dart';
 import 'game/game_widgets.dart' show WiggleComingSoonBadge;
 import 'game/launch_challenge_page.dart';
+import 'game/challenge_setup_page.dart';
 import 'game/my_challenges_page.dart';
 
 import 'quiz.dart';
@@ -905,7 +906,7 @@ class _SubjectSelectionState extends State<SubjectSelection> {
 
   Future<void> _openLaunchChallenge() async {
     await Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => LaunchChallengePage(initialSubject: _challengeSubject)),
+      MaterialPageRoute<void>(builder: (_) => ChallengeSetupPage(initialSubject: _challengeSubject)),
     );
   }
 
@@ -1723,19 +1724,23 @@ class _HubCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final Widget card = _card(context);
     if (badge == null) return card;
-    return Stack(children: [card, Positioned(top: 12, right: 12, child: badge!)]);
+    // Lo Stack dà al riquadro vincoli larghi: senza la larghezza piena si stringeva sul testo e il badge
+    // finiva fuori dal bordo.
+    return Stack(children: [SizedBox(width: double.infinity, child: card), Positioned(top: 10, right: 10, child: badge!)]);
   }
 
   Widget _card(BuildContext context) {
     final ColorScheme colors = Theme.of(context).colorScheme;
+    // Il riquadro intero anche quando è «In arrivo»: il badge resta dentro e il testo si legge.
     return Opacity(
-      opacity: onTap == null ? 0.5 : 1,
+      opacity: onTap == null ? 0.78 : 1,
       child: Material(
         color: Colors.transparent,
         child: InkWell(
           onTap: onTap,
           borderRadius: BorderRadius.circular(14),
           child: Ink(
+            width: double.infinity,
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
               color: colors.secondaryContainer.withOpacity(0.25),

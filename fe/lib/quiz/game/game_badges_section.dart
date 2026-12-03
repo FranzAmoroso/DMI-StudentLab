@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 import '../../services/api_service.dart';
 import '../../theme/nightTheme.dart';
 import 'game_widgets.dart';
-import 'launch_challenge_page.dart';
+import 'challenge_setup_page.dart';
 
 class GameBadgesSection extends StatefulWidget {
   const GameBadgesSection({super.key, required this.userId});
@@ -77,7 +77,7 @@ class ChallengeUserButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return OutlinedButton.icon(
       onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
-        builder: (_) => LaunchChallengePage(opponentId: userId, opponentName: userName, opponentRole: userRole),
+        builder: (_) => ChallengeSetupPage(opponentId: userId, opponentName: userName, opponentRole: userRole),
       )),
       icon: const Icon(Icons.sports_kabaddi_outlined),
       label: const Text('Sfida'),

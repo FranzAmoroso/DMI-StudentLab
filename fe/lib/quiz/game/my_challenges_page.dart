@@ -7,6 +7,8 @@ import '../../services/api_service.dart';
 import '../../social/news/widgets/private_news_widgets.dart' show PrivateNewsStateView;
 import '../../theme/nightTheme.dart';
 import 'game_widgets.dart';
+import 'challenge_result_page.dart';
+import 'challenge_setup_page.dart';
 import 'launch_challenge_page.dart';
 
 class MyChallengesPage extends StatefulWidget {
@@ -84,7 +86,7 @@ class _MyChallengesPageState extends State<MyChallengesPage> {
 
   Future<void> _launch() async {
     await Navigator.of(context).push(MaterialPageRoute<void>(
-      builder: (_) => LaunchChallengePage(initialSubject: widget.initialSubject),
+      builder: (_) => ChallengeSetupPage(initialSubject: widget.initialSubject),
     ));
     if (mounted) _load();
   }
@@ -356,12 +358,162 @@ class _ChallengeDetailPageState extends State<ChallengeDetailPage> {
       if (!mounted) return;
       await openChallengeAttempt(context, Map<String, dynamic>.from(result['attempt'] as Map? ?? const <String, dynamic>{}));
       if (mounted) await _load();
+      if (mounted) await _review();
     } catch (error) {
       _show(gameError(error, 'Sfida non disponibile'));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
   }
+
+  /// Esito da rivedere, con i punti che compaiono uno alla volta.
+  Future<void> _review() async {
+    await Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => ChallengeResultPage(challengeId: widget.challengeId),
+    ));
+    if (mounted) await _load();
+  }
+
+  String _proposalText(Map config) {
+    final String mode = config['mode'] == 'materia' ? 'Materia' : 'Casuale';
+    final String scope = config['scope'] == 'universita' ? 'Università' : 'Cultura generale';
+    final List<String> parts = <String>[mode, scope];
+    if (config['mode'] != 'materia') {
+      parts.add(config['pick'] == 'pari_peso' ? 'Pari peso' : 'Stesse domande');
+    } else {
+      final List<String> subjects = (config['selections'] as List? ?? const <dynamic>[])
+          .whereType<Map>()
+          .map((Map s) => subjectLabel(s['subject']))
+          .where((String s) => s.isNotEmpty)
+          .toList();
+      if (subjects.isNotEmpty) parts.add(subjects.join(', '));
+    }
+    return parts.join(' · ');
+  }
+
+  Future<void> _startProposal(Future<Map<String, dynamic>> Function() call) async {
+    setState(() => _busy = true);
+    try {
+      final Map<String, dynamic> result = await call();
+      if (!mounted) return;
+      await openChallengeAttempt(context, Map<String, dynamic>.from(result['attempt'] as Map? ?? const <String, dynamic>{}));
+      if (mounted) await _load();
+      if (mounted) await _review();
+    } catch (error) {
+      _show(gameError(error, 'Sfida non disponibile'));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _acceptWithMine(Map<String, dynamic> data) async {
+    final Map config = data['config'] as Map;
+    final int? otherId = int.tryParse('${(data['other'] as Map?)?['id']}');
+    if (otherId == null) return;
+    List<Map<String, dynamic>> materie;
+    try {
+      final Map<String, dynamic> setup = await _api.getChallengeSetup(otherId);
+      materie = ((config['scope'] == 'universita' ? setup['university_materie'] : setup['culture_materie']) as List? ??
+              const <dynamic>[])
+          .whereType<Map>()
+          .map((Map item) => Map<String, dynamic>.from(item))
+          .toList();
+    } catch (error) {
+      _show(gameError(error, 'Materie non disponibili'));
+      return;
+    }
+    if (!mounted) return;
+    if (materie.isEmpty) {
+      _show('Non hai materie con domande per questo ambito.');
+      return;
+    }
+    final List<Map<String, dynamic>>? selections = await pickChallengeSelections(context, materie);
+    if (selections == null || selections.isEmpty || !mounted) return;
+    await _startProposal(() => _api.acceptChallengeProposal(widget.challengeId, selections: selections));
+  }
+
+  Future<void> _counter(Map<String, dynamic> data) async {
+    final Map other = data['other'] as Map? ?? const <String, dynamic>{};
+    final int? otherId = int.tryParse('${other['id']}');
+    if (otherId == null) return;
+    await Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => ChallengeSetupPage(
+        opponentId: otherId,
+        opponentName: other['name']?.toString(),
+        opponentRole: other['role']?.toString(),
+        counterChallengeId: widget.challengeId,
+      ),
+    ));
+    if (mounted) await _load();
+  }
+
+  /// Sfida ricevuta con una proposta: accetta, accetta con le tue materie, cambia proposta o rifiuta.
+  List<Widget> _proposalActions(Map<String, dynamic> data) {
+    final Map config = data['config'] as Map;
+    final ButtonStyle filled = FilledButton.styleFrom(
+      backgroundColor: AppColors.greenAccent.withValues(alpha: 0.18),
+      foregroundColor: AppColors.greenAccent,
+      padding: const EdgeInsets.symmetric(vertical: 14),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13)),
+    );
+    final ButtonStyle outlined = OutlinedButton.styleFrom(
+      foregroundColor: AppColors.skyBlue,
+      side: BorderSide(color: AppColors.skyBlue.withValues(alpha: 0.5)),
+      padding: const EdgeInsets.symmetric(vertical: 14),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13)),
+    );
+    return <Widget>[
+      Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: AppColors.eleganceMidnight,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: AppColors.skyBlue.withValues(alpha: 0.35)),
+        ),
+        child: Row(children: <Widget>[
+          Icon(config['mode'] == 'materia' ? Icons.menu_book_rounded : Icons.casino_outlined, color: AppColors.skyBlue),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text('${_proposalText(config)} · 12 domande',
+                style: TextStyle(color: AppColors.pureWhite, fontWeight: FontWeight.w700, fontSize: 13.5)),
+          ),
+        ]),
+      ),
+      const SizedBox(height: 12),
+      FilledButton.icon(
+          onPressed: _busy ? null : () => _startProposal(() => _api.acceptChallengeProposal(widget.challengeId)),
+          style: filled,
+          icon: const Icon(Icons.play_arrow_rounded),
+          label: const Text('Accetta')),
+      if (config['mode'] == 'materia') ...<Widget>[
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+            onPressed: _busy ? null : () => _acceptWithMine(data),
+            style: outlined,
+            icon: const Icon(Icons.library_books_outlined),
+            label: const Text('Accetta con le mie materie')),
+      ],
+      const SizedBox(height: 8),
+      OutlinedButton.icon(
+          onPressed: _busy ? null : () => _counter(data),
+          style: outlined,
+          icon: const Icon(Icons.swap_horiz_rounded),
+          label: const Text('Cambia proposta')),
+      const SizedBox(height: 8),
+      OutlinedButton.icon(
+        onPressed: _busy ? null : _decline,
+        style: OutlinedButton.styleFrom(
+          foregroundColor: AppColors.redAccent,
+          side: BorderSide(color: AppColors.redAccent.withValues(alpha: 0.5)),
+          padding: const EdgeInsets.symmetric(vertical: 14),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13)),
+        ),
+        icon: const Icon(Icons.close_rounded),
+        label: const Text('Rifiuta'),
+      ),
+    ];
+  }
+
 
   Future<void> _decline() async {
     final bool? ok = await showDialog<bool>(
@@ -429,6 +581,7 @@ class _ChallengeDetailPageState extends State<ChallengeDetailPage> {
       'completed' || 'expired' => result == 'win' ? 'Hai vinto' : result == 'loss' ? 'Hai perso' : 'Pareggio',
       'declined' => 'Sfida rifiutata',
       'cancelled' => 'Sfida annullata',
+      'countered' => 'Proposta cambiata',
       _ => data['to_play'] == true ? 'Tocca a te' : 'In attesa di ${name.split(' ').first}',
     };
     final Color color = result == 'win'
@@ -497,8 +650,24 @@ class _ChallengeDetailPageState extends State<ChallengeDetailPage> {
   }
 
   List<Widget> _actions(Map<String, dynamic> data) {
-    if (data['to_play'] != true) return const <Widget>[];
+    if (data['to_play'] != true) {
+      return <Widget>[
+        if (data['can_review'] == true)
+          OutlinedButton.icon(
+            onPressed: _review,
+            style: OutlinedButton.styleFrom(
+              foregroundColor: AppColors.skyBlue,
+              side: BorderSide(color: AppColors.skyBlue.withValues(alpha: 0.5)),
+              padding: const EdgeInsets.symmetric(vertical: 14),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13)),
+            ),
+            icon: const Icon(Icons.fact_check_outlined),
+            label: const Text('Rivedi l\'esito'),
+          ),
+      ];
+    }
     final bool opponentTurn = data['role'] == 'opponent' && data['my_attempt_id'] == null;
+    if (opponentTurn && data['config'] is Map) return _proposalActions(data);
     final ButtonStyle green = FilledButton.styleFrom(
       backgroundColor: AppColors.greenAccent.withValues(alpha: 0.18),
       foregroundColor: AppColors.greenAccent,

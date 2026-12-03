@@ -24,6 +24,7 @@ from services.quiz_attempt_service import _create_quiz_attempt
 from services.quiz_service import shuffle_filter
 from services.quiz_service import subjects as quiz_subjects
 from services import culture_path as cp
+from services import challenge_modes as cm
 from services.user_block import is_block_relationship_present
 
 log = logging.getLogger(__name__)
@@ -44,8 +45,8 @@ def _aware(value: datetime | None) -> datetime | None:
 
 
 def question_count_for(weight: float) -> int:
-    """Stesso punteggio massimo per tutti: 12 domande a ×1, 8 a ×1,5, 6 a ×2."""
-    return max(4, min(20, round(gs.BASE_QUESTIONS / max(0.5, weight))))
+    """Sempre 12 domande: il peso cambia i punti, non il numero di domande."""
+    return gs.BASE_QUESTIONS
 
 
 def outcome(points_a: int, points_b: int) -> tuple[int, int, str]:
@@ -136,6 +137,62 @@ def resolve_subject(db, user: User, department: str | None, course: str | None, 
     return resolve_subject(db, user, picked['department'], picked['course'], picked['subject'])
 
 
+def _label_for(questions: list[dict], scope: str) -> tuple[str, str, str]:
+    """(materia, dipartimento, corso) del tentativo: una materia sola o l'etichetta del mix."""
+    sources = sorted({(q['challenge_source']['department'], q['challenge_source']['course'],
+                       q['challenge_source']['subject']) for q in questions if q.get('challenge_source')})
+    if len(sources) == 1:
+        department, course, subject = sources[0]
+        return subject, department, course
+    if scope == 'cultura':
+        return cp.MIX_LABEL, cp.DEPARTMENT, cp.COURSE
+    department, course, _ = sources[0] if sources else ('', '', '')
+    return cm.UNIVERSITY_LABEL, department, course
+
+
+def _attempt_with(db, user: User, questions: list[dict], scope: str) -> tuple[dict, dict]:
+    """Tentativo da 12 domande già pesate (services/challenge_modes.py)."""
+    if not questions:
+        raise ValueError('Non ci sono domande disponibili per questa modalità.')
+    label, department, course = _label_for(questions, scope)
+    weights = [float(q.get('challenge_weight') or 1) for q in questions]
+    weight = round(sum(weights) / len(weights), 2)
+    attempt = _create_quiz_attempt(db, user, department=department, course=course, subject=label,
+                                   questions=questions,
+                                   time_limit_seconds=len(questions) * gs.DEFAULT_SECONDS_PER_QUESTION,
+                                   execution_mode='simulation', external_activity_policy='disabled')
+    chosen = {'department': department, 'course': course, 'subject': label, 'cfu': None, 'weight': weight,
+              'questions': len(questions), 'scope': scope}
+    return chosen, attempt
+
+
+def _attempt_for_config(db, user: User, config: dict) -> tuple[dict, dict]:
+    """Domande di chi propone la sfida."""
+    if config['mode'] == 'casuale':
+        questions = cm.draw_casual(db, user, config['scope'])
+    else:
+        questions = cm.draw_selected(db, config['selections'])
+    return _attempt_with(db, user, questions, config['scope'])
+
+
+def _attempt_for_reply(db, challenge: GameChallenge, user: User, selections: list[dict] | None) -> tuple[dict, dict]:
+    """Domande di chi accetta: stesse, a pari peso, oppure le materie scelte (le sue o quelle proposte)."""
+    config = challenge.config or {}
+    scope = config.get('scope', 'cultura')
+    source = db.get(QuizAttempt, challenge.challenger_attempt_id) if challenge.challenger_attempt_id else None
+    snapshot = (source.questions_snapshot or []) if source is not None else []
+    if config.get('mode') == 'casuale':
+        if config.get('pick') == 'pari_peso':
+            challenger = db.get(User, challenge.challenger_id)
+            questions = cm.draw_matched(db, user, snapshot, cm.relation(db, challenger, user))
+        else:
+            questions = cm.draw_same(snapshot)
+    else:
+        chosen = cm.normalize_selections(selections, scope) if selections else (config.get('selections') or [])
+        questions = cm.draw_selected(db, chosen)
+    return _attempt_with(db, user, questions, scope)
+
+
 def _new_attempt(db, user: User, chosen: dict) -> dict:
     if chosen.get('mix'):
         questions = cp.mixed_questions(chosen['questions'])
@@ -154,7 +211,8 @@ def _new_attempt(db, user: User, chosen: dict) -> dict:
 # ---------------------------------------------------------------- creazione e risposta
 
 def create_challenge(db, challenger: User, opponent_id: int, department: str | None, course: str | None,
-                     subject: str | None) -> tuple[GameChallenge, dict]:
+                     subject: str | None, config: dict | None = None,
+                     reply_to_id: int | None = None) -> tuple[GameChallenge, dict]:
     if opponent_id == challenger.id:
         raise ValueError('Non puoi sfidare te stesso.')
     opponent = db.query(User).filter(User.id == opponent_id, User.is_active.is_(True),
@@ -175,13 +233,19 @@ def create_challenge(db, challenger: User, opponent_id: int, department: str | N
                                                             GameChallenge.status == 'pending').scalar() or 0
     if waiting >= MAX_PENDING_RECEIVED:
         raise PermissionError('Questo utente ha già molte sfide da giocare: riprova più tardi.')
-    chosen = resolve_subject(db, challenger, department, course, subject)
-    attempt = _new_attempt(db, challenger, chosen)
+    if config is not None:
+        config = cm.normalize(config)
+        if config.get('pick') == 'pari_peso' and not cm.pari_peso_possible(db, challenger, opponent):
+            config['pick'] = 'stesse'          # nessuna materia con lo stesso peso: stesse domande
+        chosen, attempt = _attempt_for_config(db, challenger, config)
+    else:
+        chosen = resolve_subject(db, challenger, department, course, subject)
+        attempt = _new_attempt(db, challenger, chosen)
     challenge = GameChallenge(mode='async', challenger_id=challenger.id, opponent_id=opponent.id,
                               subjects=[{'player': 'challenger', **chosen}], weight=chosen['weight'],
                               question_ids=[], question_count=chosen['questions'],
                               seconds_per_question=gs.DEFAULT_SECONDS_PER_QUESTION, status='playing',
-                              challenger_attempt_id=attempt['attempt_id'])
+                              challenger_attempt_id=attempt['attempt_id'], config=config, reply_to_id=reply_to_id)
     db.add(challenge)
     db.commit()
     log.info('Sfide: %s sfida %s (%s, sfida %s)', challenger.id, opponent.id, chosen['subject'], challenge.id)
@@ -189,7 +253,7 @@ def create_challenge(db, challenger: User, opponent_id: int, department: str | N
 
 
 def accept_challenge(db, challenge: GameChallenge, user: User, department: str | None, course: str | None,
-                     subject: str | None) -> dict:
+                     subject: str | None, selections: list[dict] | None = None) -> dict:
     if challenge.opponent_id != user.id or challenge.status != 'pending':
         raise ValueError('Questa sfida non è da giocare.')
     if challenge.opponent_attempt_id:
@@ -200,13 +264,32 @@ def accept_challenge(db, challenge: GameChallenge, user: User, department: str |
         raise ValueError('Hai già giocato questa sfida.')
     if gs.is_expired(challenge.expires_at):
         raise ValueError('La sfida è scaduta.')
-    chosen = resolve_subject(db, user, department, course, subject)
-    attempt = _new_attempt(db, user, chosen)
+    if challenge.config:
+        chosen, attempt = _attempt_for_reply(db, challenge, user, selections)
+    else:
+        chosen = resolve_subject(db, user, department, course, subject)
+        attempt = _new_attempt(db, user, chosen)
     challenge.subjects = [s for s in (challenge.subjects or []) if s.get('player') != 'opponent'] + [
         {'player': 'opponent', **chosen}]
     challenge.opponent_attempt_id = attempt['attempt_id']
     db.commit()
     return attempt
+
+
+def counter_challenge(db, challenge: GameChallenge, user: User, config: dict) -> tuple[GameChallenge, dict]:
+    """Cambia proposta: la sfida si chiude senza penalità e ne parte una nuova verso chi aveva sfidato, con la
+    modalità proposta; chi la propone gioca per primo."""
+    if challenge.opponent_id != user.id or challenge.status != 'pending' or challenge.opponent_attempt_id:
+        raise ValueError('Questa sfida non si può più cambiare.')
+    if gs.is_expired(challenge.expires_at):
+        raise ValueError('La sfida è scaduta.')
+    challenge.status = 'countered'
+    challenge.completed_at = now_utc()
+    _notify(db, challenge.challenger_id, 'Nuova proposta di sfida',
+            f'{_name(user)} ha proposto un\'altra modalità.', user.id)
+    db.flush()
+    return create_challenge(db, user, challenge.challenger_id, None, None, None, config=config,
+                            reply_to_id=challenge.id)
 
 
 def decline_challenge(db, challenge: GameChallenge, user: User) -> None:
@@ -229,6 +312,15 @@ def _attempt_points(db, attempt: QuizAttempt) -> tuple[int, int, int, float, int
     """(base, bonus velocità, corrette, peso, cfu) del tentativo di una sfida (tutte le corrette valgono)."""
     answers = db.query(QuizAttemptAnswer).filter(QuizAttemptAnswer.attempt_id == attempt.id).all()
     correct = sum(1 for a in answers if a.is_correct)
+    weighted = cm.points(attempt.questions_snapshot or [], answers)
+    if weighted is not None:
+        # Modalità nuove: ogni domanda vale il suo peso (materia × difficoltà).
+        base_value, correct, weight = weighted
+        count = max(1, attempt.question_count or len(answers))
+        per_question = (attempt.time_limit_seconds / count) if attempt.time_limit_seconds else gs.DEFAULT_SECONDS_PER_QUESTION
+        speed = gs.speed_fraction(gs.average_seconds(answers, attempt.elapsed_seconds, count), per_question)
+        base = round(base_value)
+        return base, round(base * gs.MAX_SPEED_BONUS * max(0.0, min(1.0, speed))), correct, weight, None
     if cp.is_mix(attempt.department, attempt.course, attempt.subject):
         # «Casuale» di cultura generale: peso medio delle materie delle domande uscite.
         cfu, weight = None, cp.mix_weight(db, attempt.questions_snapshot or [])
@@ -403,6 +495,8 @@ def challenge_data(db, challenge: GameChallenge, viewer_id: int, users: dict[int
         'my_correct': mine.correct if mine and mine.source == 'challenge' else None,
         'other_correct': theirs.correct if theirs and theirs.source == 'challenge' else None,
         'my_attempt_id': challenge.challenger_attempt_id if mine_is_challenger else challenge.opponent_attempt_id,
+        'config': challenge.config, 'reply_to_id': challenge.reply_to_id,
+        'can_review': mine is not None,
         'expires_at': challenge.expires_at.isoformat() if challenge.expires_at else None,
         'created_at': challenge.created_at.isoformat() if challenge.created_at else None,
         'completed_at': challenge.completed_at.isoformat() if challenge.completed_at else None,
@@ -418,3 +512,67 @@ def list_challenges(db, user: User, limit: int = 100) -> list[dict]:
     ids = {r.challenger_id for r in rows} | {r.opponent_id for r in rows}
     users = {u.id: u for u in db.query(User).filter(User.id.in_(ids)).all()} if ids else {}
     return [challenge_data(db, r, user.id, users) for r in rows]
+
+
+# ---------------------------------------------------------------- esito da rivedere
+
+def _answers_for(db, attempt_id: int | None, fallback_weight: float) -> list[dict] | None:
+    """Le domande di un tentativo concluso, nell'ordine in cui sono state date, con peso, punti e spiegazioni."""
+    attempt = db.get(QuizAttempt, attempt_id) if attempt_id else None
+    if attempt is None or attempt.status != 'completed':
+        return None
+    snapshot = [q for q in (attempt.questions_snapshot or []) if isinstance(q, dict)]
+    rows = {str(a.question_id): a for a in
+            db.query(QuizAttemptAnswer).filter(QuizAttemptAnswer.attempt_id == attempt.id).all()}
+    items = []
+    for q in snapshot:
+        qid = str(q.get('id_question'))
+        a = rows.get(qid)
+        source = q.get('challenge_source') or {}
+        weight = float(q.get('challenge_weight') or fallback_weight or 1)
+        correct = bool(a is not None and a.is_correct)
+        items.append({
+            'question_id': qid,
+            'text': (a.question_text if a is not None else q.get('text')) or '',
+            'subject': source.get('subject') or attempt.subject,
+            'argument': (a.argument if a is not None else None) or cm.argument_of(q),
+            'weight': weight,
+            'points': round(gs.POINTS_PER_CORRECT * weight) if correct else 0,
+            'answered': bool(a is not None and a.is_answered),
+            'correct': correct,
+            'selected': a.selected_option_text if a is not None else None,
+            'right': a.correct_option_text if a is not None else None,
+            'formal_explanation': a.formal_explanation if a is not None else None,
+            'informal_explanation': a.informal_explanation if a is not None else None,
+            'selected_explanation': a.selected_answer_explanation if a is not None else None,
+            'correct_explanation': a.correct_answer_explanation if a is not None else None,
+            'response_explanation': q.get('question_response_explanation'),
+        })
+    return items
+
+
+def challenge_result(db, challenge: GameChallenge, viewer: User) -> dict:
+    """Esito da rivedere. Le domande dell'altro si vedono solo dopo aver giocato la propria parte."""
+    mine_is_challenger = challenge.challenger_id == viewer.id
+    other_id = challenge.opponent_id if mine_is_challenger else challenge.challenger_id
+    my_attempt = challenge.challenger_attempt_id if mine_is_challenger else challenge.opponent_attempt_id
+    their_attempt = challenge.opponent_attempt_id if mine_is_challenger else challenge.challenger_attempt_id
+    mine = _answers_for(db, my_attempt, challenge.weight)
+    if mine is None:
+        raise ValueError('Gioca la sfida per vedere l\'esito.')
+    theirs = _answers_for(db, their_attempt, challenge.weight)
+    users = {u.id: u for u in db.query(User).filter(User.id.in_([challenge.challenger_id, challenge.opponent_id])).all()}
+    rows = {r.user_id: r for r in db.query(GameScore).filter(GameScore.challenge_id == challenge.id,
+                                                            GameScore.source == 'challenge').all()}
+
+    def score(user_id: int) -> dict | None:
+        row = rows.get(user_id)
+        if row is None:
+            return None
+        return {'base': row.base_points, 'speed_bonus': row.speed_bonus, 'win_bonus': row.win_bonus,
+                'total': row.total, 'correct': row.correct}
+
+    pairs = [{'index': i + 1, 'mine': item, 'theirs': theirs[i] if theirs and i < len(theirs) else None}
+             for i, item in enumerate(mine)]
+    return {'challenge': challenge_data(db, challenge, viewer.id, users), 'pairs': pairs,
+            'my_score': score(viewer.id), 'other_score': score(other_id), 'other_played': theirs is not None}

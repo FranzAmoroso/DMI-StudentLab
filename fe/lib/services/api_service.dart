@@ -2681,6 +2681,67 @@ class ApiService {
         await http.post(_apiUri('/game/challenges/$challengeId/decline'), headers: _jsonHeaders), 'Sfida non rifiutata');
   }
 
+  // ------------------------------------------------ sfide con le modalità
+  // Server: BE/routes/game_challenge_modes.py (prefisso /game/challenge-modes).
+
+  /// Giocatori della tua categoria (categorie piccole unite alla precedente); con [query], filtrati per nome.
+  Future<List<Map<String, dynamic>>> getChallengePlayers({String query = ''}) async {
+    final Map<String, dynamic> data = _decodeMapResponse(
+        await http.get(_apiUri('/game/challenge-modes/players', queryParameters: <String, dynamic>{'q': query.trim()}),
+            headers: _jsonHeaders),
+        'Giocatori non disponibili');
+    return (data['players'] as List? ?? const <dynamic>[])
+        .whereType<Map>()
+        .map((Map item) => Map<String, dynamic>.from(item))
+        .toList();
+  }
+
+  Future<Map<String, dynamic>> getRandomChallengePlayer() async {
+    return _decodeMapResponse(
+        await http.get(_apiUri('/game/challenge-modes/players/random'), headers: _jsonHeaders),
+        'Nessun avversario disponibile');
+  }
+
+  /// Che cosa si può proporre all'avversario: ambiti, pari peso, materie con gli argomenti.
+  Future<Map<String, dynamic>> getChallengeSetup(int opponentId) async {
+    return _decodeMapResponse(
+        await http.get(_apiUri('/game/challenge-modes/setup', queryParameters: <String, dynamic>{'opponent_id': '$opponentId'}),
+            headers: _jsonHeaders),
+        'Sfida non disponibile');
+  }
+
+  /// Crea la sfida con la modalità: risponde con `challenge` e `attempt` (il quiz da giocare subito).
+  Future<Map<String, dynamic>> createChallengeWithConfig(int opponentId, Map<String, dynamic> config) async {
+    return _decodeMapResponse(
+        await http.post(_apiUri('/game/challenge-modes/challenges'),
+            headers: _jsonHeaders, body: jsonEncode(<String, dynamic>{'opponent_id': opponentId, 'config': config})),
+        'Sfida non inviata');
+  }
+
+  /// Accetta la proposta; con «materia» si possono mandare le proprie materie e argomenti.
+  Future<Map<String, dynamic>> acceptChallengeProposal(int challengeId,
+      {List<Map<String, dynamic>> selections = const <Map<String, dynamic>>[]}) async {
+    return _decodeMapResponse(
+        await http.post(_apiUri('/game/challenge-modes/challenges/$challengeId/accept'),
+            headers: _jsonHeaders, body: jsonEncode(<String, dynamic>{'selections': selections})),
+        'Sfida non disponibile');
+  }
+
+  /// Cambia proposta: parte una nuova sfida verso chi aveva sfidato, e si gioca per primi.
+  Future<Map<String, dynamic>> counterChallenge(int challengeId, Map<String, dynamic> config) async {
+    return _decodeMapResponse(
+        await http.post(_apiUri('/game/challenge-modes/challenges/$challengeId/counter'),
+            headers: _jsonHeaders, body: jsonEncode(<String, dynamic>{'config': config})),
+        'Proposta non inviata');
+  }
+
+  /// Esito da rivedere: domande a coppie con peso, punti e spiegazioni.
+  Future<Map<String, dynamic>> getChallengeResult(int challengeId) async {
+    return _decodeMapResponse(
+        await http.get(_apiUri('/game/challenge-modes/challenges/$challengeId/result'), headers: _jsonHeaders),
+        'Esito non disponibile');
+  }
+
   Future<bool> getAcceptChallenges() async {
     final Map<String, dynamic> data =
         _decodeMapResponse(await http.get(_apiUri('/game/settings'), headers: _jsonHeaders), 'Impostazioni non disponibili');

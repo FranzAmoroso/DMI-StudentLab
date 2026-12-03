@@ -31,6 +31,8 @@ class GameChallenge(Base):
     reminders_sent = Column(Integer, nullable=False, default=0)   # promemoria a 24 h e a 2 h
     created_at = Column(DateTime(timezone=True), nullable=False, default=utc_now)
     completed_at = Column(DateTime(timezone=True))
+    config = Column(JSON)                                     # modalità (services/challenge_modes.py)
+    reply_to_id = Column(Integer, ForeignKey('game_challenges.id', ondelete='SET NULL'))   # controproposta
 
 
 class GameScore(Base):

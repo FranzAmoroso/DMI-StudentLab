@@ -5,14 +5,11 @@ from services import game_challenges as gc
 from services import game_scoring as gs
 
 
-def test_question_count_same_max_points():
-    assert gc.question_count_for(1.0) == 12
-    assert gc.question_count_for(1.5) == 8
-    assert gc.question_count_for(2.0) == 6
-    assert gc.question_count_for(3.0) == 4 and gc.question_count_for(0.5) == 20
-    for weight in (1.0, 1.5, 2.0):
-        base, _ = gs.points_for(gc.question_count_for(weight), weight, 0)
-        assert base == 120
+def test_always_twelve_questions():
+    """Sempre 12 domande: il peso cambia i punti (una materia da 9 CFU vale di più di una da 6)."""
+    for weight in (0.5, 1.0, 1.5, 2.0, 3.0):
+        assert gc.question_count_for(weight) == 12
+    assert gs.points_for(12, 1.5, 0)[0] > gs.points_for(12, 1.0, 0)[0]
 
 
 def test_outcome_bonus():
