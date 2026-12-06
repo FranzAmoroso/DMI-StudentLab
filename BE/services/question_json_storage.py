@@ -1,10 +1,22 @@
 """Durable JSON question files for Vercel's read-only function filesystem."""
 import json
+from time import monotonic
+from threading import RLock
+from copy import deepcopy
+from collections import OrderedDict
 from pathlib import Path
 
 from core.config import settings
 
 MAX_BANK_BYTES = 8 * 1024 * 1024
+
+CACHE_TTL = 60
+NEGATIVE_CACHE_TTL = 300
+CACHE_MAX_ENTRIES = 32
+
+_question_cache = OrderedDict()
+_cache_lock = RLock()
+
 
 
 def _pathname(path: Path) -> str:
@@ -14,7 +26,7 @@ def _pathname(path: Path) -> str:
     return 'quiz-question-banks/v1/' + '/'.join(parts[1:])
 
 
-def read_question_json(path: Path):
+def _read_question_json_uncached(path: Path):
     """Return None only when no saved JSON exists; do not hide storage errors."""
     if not settings.is_vercel or not settings.blob_read_write_token:
         return None
@@ -41,6 +53,46 @@ def read_question_json(path: Path):
     return data
 
 
+def read_question_json(path: Path):
+    if not settings.is_vercel or not settings.blob_read_write_token:
+        return None
+
+    key = _pathname(path)
+
+    with _cache_lock:
+        now = monotonic()
+        entry = _question_cache.get(key)
+
+        if entry is not None:
+            expires_at, data = entry
+
+            if now < expires_at:
+                _question_cache.move_to_end(key)
+                return deepcopy(data)
+
+            _question_cache.pop(key, None)
+
+        data = _read_question_json_uncached(path)
+
+        ttl = (
+            NEGATIVE_CACHE_TTL
+            if data is None
+            else CACHE_TTL
+        )
+
+        _question_cache[key] = (
+            monotonic() + ttl,
+            deepcopy(data),
+        )
+
+        _question_cache.move_to_end(key)
+
+        while len(_question_cache) > CACHE_MAX_ENTRIES:
+            _question_cache.popitem(last=False)
+
+        return data
+
+
 def write_question_json(path: Path, questions: list[dict]) -> bool:
     """Store the *entire JSON file* under a stable, private Blob pathname."""
     if not settings.is_vercel:
@@ -58,4 +110,7 @@ def write_question_json(path: Path, questions: list[dict]) -> bool:
                        overwrite=True, cache_control_max_age=60)
     except Exception as exc:
         raise ValueError('Impossibile salvare le domande nello storage in questo momento.') from exc
+    with _cache_lock:
+        _question_cache.pop(_pathname(path), None)
+
     return True
