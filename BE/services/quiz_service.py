@@ -465,7 +465,18 @@ def subjects(
 
         # Un JSON vuoto o con sole domande nascoste non è un quiz disponibile.
         # La lettura passa dallo storage usato anche dagli altri endpoint quiz.
-        if subject and get_available_questions(department, course, subject):
+        # Consultazione del catalogo tramite JSON locali.
+        # Nessuna verifica automatica su Vercel Blob.
+        try:
+            with file_path.open("r", encoding="utf-8") as file:
+                questions = json.load(file)
+        except (OSError, json.JSONDecodeError):
+            continue
+
+        if subject and isinstance(questions, list) and any(
+            isinstance(q, dict) and _is_question_available(q)
+            for q in questions
+        ):
             result.append(subject)
 
     return sorted(
