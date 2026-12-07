@@ -10,6 +10,11 @@ from core.config import settings
 
 MAX_BANK_BYTES = 8 * 1024 * 1024
 
+# Spento dal 6/12/2026 (piano Vercel limitato): domande ed esercizi si leggono SOLO dai file del repository
+# (BE/data/...). Su Vercel le modifiche dall'app (admin, moderazione) non si salvano: si cambiano i file e si
+# pubblica. Per riaccendere lo storage online: True (servono BLOB_READ_WRITE_TOKEN e quota su Vercel).
+BLOB_STORAGE = False
+
 CACHE_TTL = 60
 NEGATIVE_CACHE_TTL = 300
 CACHE_MAX_ENTRIES = 32
@@ -54,7 +59,7 @@ def _read_question_json_uncached(path: Path):
 
 
 def read_question_json(path: Path):
-    if not settings.is_vercel or not settings.blob_read_write_token:
+    if not BLOB_STORAGE or not settings.is_vercel or not settings.blob_read_write_token:
         return None
 
     key = _pathname(path)
@@ -126,6 +131,8 @@ def write_question_json(path: Path, questions: list[dict]) -> bool:
     """Store the *entire JSON file* under a stable, private Blob pathname."""
     if not settings.is_vercel:
         return False
+    if not BLOB_STORAGE:
+        raise ValueError('Online le domande non si modificano dall\'app: cambia il JSON in BE/data e pubblica.')
     if not settings.blob_read_write_token:
         raise ValueError('Lo storage delle domande non è configurato.')
     content = json.dumps(questions, ensure_ascii=False, indent=2).encode('utf-8')
