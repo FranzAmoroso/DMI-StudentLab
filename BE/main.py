@@ -5155,6 +5155,8 @@ from routes.game_challenge_modes import router as game_challenge_modes_router  #
 from routes.contact_threads import router as contact_threads_router  # noqa: E402
 app.include_router(game_challenges_router)
 app.include_router(game_challenge_modes_router)
+from routes.game_guest_challenges import router as game_guest_challenges_router  # noqa: E402
+app.include_router(game_guest_challenges_router)
 app.include_router(contact_threads_router)
 
 # Medaglie per argomento (profilo e Catalogo → Medaglie).

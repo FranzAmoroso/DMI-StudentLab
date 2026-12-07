@@ -13,6 +13,7 @@ import '../social/social_models.dart';
 import 'assigned_quizzes_page.dart';
 import 'game/game_score_card.dart';
 import 'game/game_widgets.dart' show WiggleComingSoonBadge, gameError, openChallengeAttempt;
+import 'game/guest_challenges_page.dart';
 import 'game/launch_challenge_page.dart';
 import 'game/challenge_result_page.dart';
 import 'game/challenge_setup_page.dart';
@@ -43,10 +44,13 @@ const bool kExerciseCatalogEnabled = false;
 /// materia con gli argomenti (12 domande uguali per tutti e due), oppure senza materia «Casuale» con l'ambito
 /// Università, Cultura generale o Tutti. Con [counterChallengeId] è una controproposta.
 class SubjectSelection extends StatefulWidget {
-  const SubjectSelection({super.key, this.challengeOpponent, this.counterChallengeId});
+  const SubjectSelection({super.key, this.challengeOpponent, this.counterChallengeId, this.guestNickname});
 
   final Map<String, dynamic>? challengeOpponent;
   final int? counterChallengeId;
+
+  /// Sfida lanciata da un ospite (guest_challenges_page.dart): niente punti, solo Cultura generale per «Casuale».
+  final String? guestNickname;
 
   @override
   State<SubjectSelection> createState() => _SubjectSelectionState();
@@ -164,6 +168,12 @@ class _SubjectSelectionState extends State<SubjectSelection> {
   Future<void> _loadChallengeSetup() async {
     final int? id = int.tryParse('${widget.challengeOpponent?['id']}');
     if (id == null) return;
+    if (widget.guestNickname != null) {
+      setState(() => _challengeSetup = <String, dynamic>{
+            'scopes': <String, bool>{'cultura': true, 'universita': false},
+          });
+      return;
+    }
     try {
       final Map<String, dynamic> setup = await _apiService.getChallengeSetup(id);
       if (!mounted) return;
@@ -208,6 +218,11 @@ class _SubjectSelectionState extends State<SubjectSelection> {
     final int? opponentId = int.tryParse('${widget.challengeOpponent?['id']}');
     if (opponentId == null || _sendingChallenge) return;
     setState(() => _sendingChallenge = true);
+    final String? nickname = widget.guestNickname;
+    if (nickname != null) {
+      await _launchGuestChallenge(nickname, opponentId, config);
+      return;
+    }
     try {
       final Map<String, dynamic> data = widget.counterChallengeId != null
           ? await _apiService.counterChallenge(widget.counterChallengeId!, config)
@@ -1098,6 +1113,55 @@ class _SubjectSelectionState extends State<SubjectSelection> {
     ).showSnackBar(SnackBar(content: Text(message)));
   }
 
+  Future<void> _launchGuestChallenge(String nickname, int opponentId, Map<String, dynamic> config) async {
+    try {
+      final Map<String, dynamic> data =
+          await GuestChallengeApi.create(nickname: nickname, opponentId: opponentId, config: config);
+      final int? id = int.tryParse('${data['id']}');
+      final String token = '${data['token'] ?? ''}';
+      if (id == null || token.isEmpty) throw Exception('Sfida non inviata.');
+      final String opponent = '${data['opponent'] ?? widget.challengeOpponent?['name'] ?? ''}';
+      await GuestChallengeStore.add(<String, dynamic>{
+        'id': id,
+        'token': token,
+        'opponent': opponent,
+        'created_at': DateTime.now().toIso8601String(),
+      });
+      if (!mounted) return;
+      await Navigator.of(context).pushReplacement(MaterialPageRoute<void>(
+        builder: (_) => GuestChallengePlayPage(
+          challengeId: id,
+          token: token,
+          questions: (data['questions'] as List? ?? const <dynamic>[])
+              .whereType<Map>()
+              .map((Map item) => Map<String, dynamic>.from(item))
+              .toList(),
+          opponent: opponent,
+        ),
+      ));
+    } catch (error) {
+      _showMessage(gameError(error, 'Sfida non inviata'));
+    } finally {
+      if (mounted) setState(() => _sendingChallenge = false);
+    }
+  }
+
+  Future<void> _openGuestLaunch() async {
+    String? nickname = await GuestChallengeStore.nickname();
+    if (!mounted) return;
+    nickname ??= await askGuestNickname(context);
+    if (nickname == null || !mounted) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => ChallengeSetupPage(guestNickname: nickname)),
+    );
+  }
+
+  Future<void> _openGuestChallenges() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const GuestMyChallengesPage()),
+    );
+  }
+
   List<Widget> _hubChildren() {
     return <Widget>[
       if (_isAuthenticated) ...[
@@ -1126,20 +1190,18 @@ class _SubjectSelectionState extends State<SubjectSelection> {
               description: 'Ricevuti dai docenti o da StudentLab.',
               onTap: _openAssignedQuizzes,
             ),
-          if (_isAuthenticated)
-            _HubCard(
-              icon: Icons.sports_kabaddi_outlined,
-              title: 'Lancia una sfida',
-              description: "L'altro gioca entro 48 ore.",
-              onTap: _openLaunchChallenge,
-            ),
-          if (_isAuthenticated)
-            _HubCard(
-              icon: Icons.history_rounded,
-              title: 'Le mie sfide',
-              description: 'Da giocare, in attesa e storico.',
-              onTap: _openMyChallenges,
-            ),
+          _HubCard(
+            icon: Icons.sports_kabaddi_outlined,
+            title: 'Lancia una sfida',
+            description: "L'altro gioca entro 48 ore.",
+            onTap: _isAuthenticated ? _openLaunchChallenge : _openGuestLaunch,
+          ),
+          _HubCard(
+            icon: Icons.history_rounded,
+            title: 'Le mie sfide',
+            description: 'Da giocare, in attesa e storico.',
+            onTap: _isAuthenticated ? _openMyChallenges : _openGuestChallenges,
+          ),
           if (_isAuthenticated)
             _HubCard(
               icon: Icons.add_comment_outlined,

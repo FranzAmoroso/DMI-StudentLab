@@ -1,6 +1,8 @@
 // Le mie sfide (stile chess.com): da giocare, in attesa e storico con esito e punti.
 // Tocca una sfida per il dettaglio: giocarla (con la tua materia o «Casuale») o rifiutarla.
 // Server: GET /game/challenges, /game/challenges/{id}, /play, /decline, /game/settings.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../../services/api_service.dart';
@@ -9,6 +11,7 @@ import '../../theme/nightTheme.dart';
 import 'game_widgets.dart';
 import 'challenge_result_page.dart';
 import 'challenge_setup_page.dart';
+import 'guest_challenges_page.dart';
 import 'launch_challenge_page.dart';
 
 
@@ -27,6 +30,7 @@ class _MyChallengesPageState extends State<MyChallengesPage> {
   bool _loading = true;
   String? _error;
   String _filter = 'all';
+  int _guestToPlay = 0;
 
   @override
   void initState() {
@@ -41,6 +45,7 @@ class _MyChallengesPageState extends State<MyChallengesPage> {
     });
     try {
       final Map<String, dynamic> data = await _api.getMyChallenges();
+      unawaited(_loadGuests());
       if (!mounted) return;
       setState(() {
         _items = (data['challenges'] as List? ?? const <dynamic>[])
@@ -56,6 +61,20 @@ class _MyChallengesPageState extends State<MyChallengesPage> {
         _loading = false;
       });
     }
+  }
+
+  Future<void> _loadGuests() async {
+    try {
+      final List<Map<String, dynamic>> items = await GuestChallengeApi.received();
+      if (mounted) setState(() => _guestToPlay = items.where((Map<String, dynamic> c) => c['to_play'] == true).length);
+    } catch (_) {}
+  }
+
+  Future<void> _openGuests() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const GuestChallengesReceivedPage()),
+    );
+    if (mounted) _load();
   }
 
   bool _toPlay(Map<String, dynamic> c) => c['to_play'] == true;
@@ -170,6 +189,14 @@ class _MyChallengesPageState extends State<MyChallengesPage> {
               _chip('waiting', waiting > 0 ? 'In attesa · $waiting' : 'In attesa'),
               _chip('won', 'Vinte'),
               _chip('lost', 'Perse'),
+              Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: ActionChip(
+                  avatar: const Icon(Icons.person_outline_rounded, size: 18),
+                  label: Text(_guestToPlay > 0 ? 'Ospiti · $_guestToPlay' : 'Ospiti'),
+                  onPressed: _openGuests,
+                ),
+              ),
             ]),
           ),
           Expanded(child: _body()),

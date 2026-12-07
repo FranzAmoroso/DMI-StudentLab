@@ -12,6 +12,7 @@ import '../../social/widgets/social_user_profile_page.dart';
 import '../../theme/nightTheme.dart';
 import '../subjectSelection.dart';
 import 'game_widgets.dart';
+import 'guest_challenges_page.dart' show GuestChallengeApi;
 import 'launch_challenge_page.dart' show ChallengeSubject;
 
 class ChallengeSetupPage extends StatefulWidget {
@@ -22,6 +23,7 @@ class ChallengeSetupPage extends StatefulWidget {
     this.opponentRole,
     this.initialSubject,
     this.counterChallengeId,
+    this.guestNickname,
   });
 
   final int? opponentId;
@@ -29,6 +31,9 @@ class ChallengeSetupPage extends StatefulWidget {
   final String? opponentRole;
   final ChallengeSubject? initialSubject;
   final int? counterChallengeId;
+
+  /// Ospite: giocatori dall'elenco per ospiti; la riga sceglie l'avversario (gli ospiti non aprono i profili).
+  final String? guestNickname;
 
   @override
   State<ChallengeSetupPage> createState() => _ChallengeSetupPageState();
@@ -67,7 +72,9 @@ class _ChallengeSetupPageState extends State<ChallengeSetupPage> {
   Future<void> _loadPlayers([String query = '']) async {
     setState(() => _loadingPlayers = true);
     try {
-      final List<Map<String, dynamic>> rows = await _api.getChallengePlayers(query: query);
+      final List<Map<String, dynamic>> rows = widget.guestNickname != null
+          ? await GuestChallengeApi.players(query: query)
+          : await _api.getChallengePlayers(query: query);
       if (mounted && _query.text.trim() == query.trim()) setState(() => _players = rows);
     } catch (error) {
       _show(gameError(error, 'Giocatori non disponibili'));
@@ -83,7 +90,9 @@ class _ChallengeSetupPageState extends State<ChallengeSetupPage> {
 
   Future<void> _randomOpponent() async {
     try {
-      final Map<String, dynamic> player = await _api.getRandomChallengePlayer();
+      final Map<String, dynamic> player = widget.guestNickname != null
+          ? await GuestChallengeApi.randomPlayer()
+          : await _api.getRandomChallengePlayer();
       if (mounted) _choose(player);
     } catch (error) {
       _show(gameError(error, 'Nessun avversario disponibile'));
@@ -94,7 +103,11 @@ class _ChallengeSetupPageState extends State<ChallengeSetupPage> {
   void _choose(Map<String, dynamic> player) {
     if (int.tryParse('${player['id']}') == null) return;
     Navigator.of(context).pushReplacement(MaterialPageRoute<void>(
-      builder: (_) => SubjectSelection(challengeOpponent: player, counterChallengeId: widget.counterChallengeId),
+      builder: (_) => SubjectSelection(
+        challengeOpponent: player,
+        counterChallengeId: widget.counterChallengeId,
+        guestNickname: widget.guestNickname,
+      ),
     ));
   }
 
@@ -165,7 +178,10 @@ class _ChallengeSetupPageState extends State<ChallengeSetupPage> {
         const Padding(padding: EdgeInsets.all(24), child: Center(child: CircularProgressIndicator()))
       else
         for (final Map<String, dynamic> player in _players)
-          _PlayerTile(player: player, onTap: () => _openProfile(player)),
+          _PlayerTile(
+            player: player,
+            onTap: widget.guestNickname != null ? () => _choose(player) : () => _openProfile(player),
+          ),
     ]);
   }
 }
