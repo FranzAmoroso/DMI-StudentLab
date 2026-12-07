@@ -193,6 +193,46 @@ def api_answer_question(
     return {**result, "selected_option_id": choice}
 
 
+class _BookIn(BaseModel):
+    question_id: str = Field(min_length=1, max_length=100)
+
+
+@router.post("/{attempt_id}/explanation")
+def api_question_explanation(
+    attempt_id: int,
+    data: _BookIn,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Il libro del quiz: definizione formale e spiegazione informale della domanda. Aperto prima di rispondere,
+    la domanda vale 0 punti (services/answer_guard.open_book); dopo la risposta non cambia nulla."""
+    from models.quiz_attempt import QuizAttempt
+    from services.answer_guard import open_book
+    from services.quiz_service import find_question
+    attempt = db.get(QuizAttempt, attempt_id)
+    if attempt is None or attempt.user_id != current_user.id or attempt.is_deleted:
+        raise HTTPException(status_code=404, detail="Tentativo non trovato.")
+    if attempt.execution_mode != "practice":
+        raise HTTPException(status_code=403, detail="In questa modalità le spiegazioni si vedono alla consegna.")
+    qid = str(data.question_id)
+    if qid not in {str(q) for q in (attempt.question_ids or [])}:
+        raise HTTPException(status_code=404, detail="La domanda non fa parte del quiz.")
+    question = next((q for q in (attempt.questions_snapshot or [])
+                     if isinstance(q, dict) and str(q.get("id_question")) == qid), None)
+    if question is None or not (question.get("formal_explanation") or question.get("informal_explanation")):
+        question = find_question(id_question=qid, department=attempt.department, course=attempt.course,
+                                 subject=attempt.subject) or question or {}
+    counts = True
+    if attempt.status == "in_progress":
+        counts = open_book(db, attempt.id, qid)
+    return {
+        "question_id": qid,
+        "formal_explanation": question.get("formal_explanation") or question.get("explanation") or "",
+        "informal_explanation": question.get("informal_explanation") or "",
+        "counts_for_points": counts,
+    }
+
+
 @router.get("/me", response_model=QuizAttemptHistoryResponse)
 def api_my_quiz_history(
     include_hidden: bool = Query(False),

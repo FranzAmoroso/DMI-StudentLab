@@ -817,6 +817,51 @@ def api_validate_answer(
     return result
 
 
+from pydantic import BaseModel as _BookBase, Field as _BookField
+
+
+class BookRequest(_BookBase):
+    id_question: str = _BookField(min_length=1, max_length=100)
+    department: str = _BookField(min_length=1, max_length=100)
+    course: str = _BookField(min_length=1, max_length=100)
+    subject: str = _BookField(min_length=1, max_length=255)
+    quiz_session: str | None = _BookField(default=None, max_length=4000)
+
+
+@app.post(
+    "/question_explanation",
+)
+def api_question_explanation(
+    request: BookRequest,
+):
+    """Il libro del quiz da ospite: spiegazioni di una domanda della sessione (gli ospiti non prendono punti)."""
+    from services.answer_guard import read_session
+    from services.quiz_service import find_question
+    data = read_session(request.quiz_session)
+    same = data is not None and (
+        data.get("d") == request.department.strip().lower()
+        and data.get("c") == request.course.strip().lower()
+        and data.get("s") == request.subject.strip().lower()
+        and str(request.id_question) in {str(q) for q in data.get("q", [])}
+    )
+    if not same:
+        raise HTTPException(status_code=403, detail="Questa domanda non fa parte del quiz.")
+    question = find_question(
+        id_question=request.id_question,
+        department=request.department,
+        course=request.course,
+        subject=request.subject,
+    )
+    if question is None:
+        raise HTTPException(status_code=404, detail="Domanda non trovata.")
+    return {
+        "question_id": str(request.id_question),
+        "formal_explanation": question.get("formal_explanation") or question.get("explanation") or "",
+        "informal_explanation": question.get("informal_explanation") or "",
+        "counts_for_points": False,
+    }
+
+
 @app.post(
     "/arguments",
 )

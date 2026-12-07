@@ -134,4 +134,17 @@ class QuizAttemptApiService {
     if (decoded is! Map) throw Exception('Risposta di validazione non valida.');
     return FreeQuizAnswerValidation.fromJson(Map<String, dynamic>.from(decoded));
   }
+
+  /// Il libro del quiz: definizione formale e spiegazione informale. Aperto prima di rispondere, la domanda
+  /// vale 0 punti (lo decide il server).
+  Future<Map<String, dynamic>> questionExplanation({required int attemptId, required String questionId}) async {
+    final response = await http.post(
+      _uri('/quiz-attempts/$attemptId/explanation'),
+      headers: _headers,
+      body: jsonEncode({'question_id': questionId}),
+    );
+    final dynamic decoded = _decode(response, 'Spiegazione non disponibile.');
+    if (decoded is! Map) throw Exception('Spiegazione non disponibile.');
+    return Map<String, dynamic>.from(decoded);
+  }
 }

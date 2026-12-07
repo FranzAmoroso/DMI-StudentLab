@@ -84,6 +84,7 @@ class _QuizPageState extends State<QuizPage> {
   String? _loadError;
   bool isLocked = false;
   bool modalIsOpen = false;
+  final Map<String, (String, String)> _bookCache = <String, (String, String)>{};
   bool _completing = false;
   bool _reportingQuestion = false;
   int idx = 0;
@@ -619,6 +620,38 @@ class _QuizPageState extends State<QuizPage> {
       modalIsOpen = true;
     });
 
+    // Dal 2/12 le domande arrivano senza spiegazioni (contengono la risposta): il libro le chiede al server.
+    // Aperto prima di rispondere, con l'account la domanda vale 0 punti (BE: answer_guard.open_book).
+    String formalText = currentQuestion.formalExplanation;
+    String informalText = currentQuestion.informalExplanation;
+    if (formalText.trim().isEmpty && informalText.trim().isEmpty) {
+      final (String, String)? cached = _bookCache[currentQuestion.idQuestion];
+      if (cached != null) {
+        (formalText, informalText) = cached;
+      } else {
+        try {
+          final int? attemptId = _freeAttemptId;
+          final Map<String, dynamic> book = attemptId != null
+              ? await _attemptApiService.questionExplanation(
+                  attemptId: attemptId,
+                  questionId: currentQuestion.idQuestion,
+                )
+              : await _freeQuizApiService.questionExplanation(
+                  questionId: currentQuestion.idQuestion,
+                  department: widget.department,
+                  course: widget.course,
+                  subject: widget.sub,
+                );
+          formalText = book['formal_explanation']?.toString() ?? '';
+          informalText = book['informal_explanation']?.toString() ?? '';
+          _bookCache[currentQuestion.idQuestion] = (formalText, informalText);
+        } catch (_) {
+          // Senza rete restano i testi «Nessuna … disponibile».
+        }
+      }
+      if (!mounted) return;
+    }
+
     await showModalBottomSheet<void>(
       context: context,
       backgroundColor: AppColors.secondaryNightBlue,
@@ -680,8 +713,8 @@ class _QuizPageState extends State<QuizPage> {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    currentQuestion.formalExplanation.isNotEmpty
-                        ? currentQuestion.formalExplanation
+                    formalText.isNotEmpty
+                        ? formalText
                         : 'Nessuna definizione formale disponibile.',
                     style: TextStyle(
                       color: AppColors.pureWhite.withOpacity(0.85),
@@ -700,8 +733,8 @@ class _QuizPageState extends State<QuizPage> {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    currentQuestion.informalExplanation.isNotEmpty
-                        ? currentQuestion.informalExplanation
+                    informalText.isNotEmpty
+                        ? informalText
                         : 'Nessuna spiegazione informale disponibile.',
                     style: TextStyle(
                       color: AppColors.pureWhite.withOpacity(0.70),

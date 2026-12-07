@@ -460,6 +460,29 @@ class FreeQuizApiService {
     return validation;
   }
 
+  /// Il libro del quiz da ospite (gli ospiti non prendono punti).
+  Future<Map<String, dynamic>> questionExplanation({
+    required String questionId,
+    required String department,
+    required String course,
+    required String subject,
+  }) async {
+    final http.Response response = await http.post(
+      _uri('/question_explanation'),
+      headers: _headers,
+      body: jsonEncode(<String, dynamic>{
+        'id_question': questionId,
+        'department': department.trim(),
+        'course': course.trim(),
+        'subject': subject.trim(),
+        if (_quizSession != null) 'quiz_session': _quizSession,
+      }),
+    );
+    final dynamic decoded = _decode(response, 'Spiegazione non disponibile.');
+    if (decoded is! Map) throw Exception('Spiegazione non disponibile.');
+    return Map<String, dynamic>.from(decoded);
+  }
+
   Future<void> _startGuestAttempt({
     required String department,
     required String course,

@@ -167,7 +167,11 @@ def award_practice(db, attempt: QuizAttempt) -> dict | None:
     if not answers:
         return None
     day = today_rome()
-    keys = {a.question_id: question_key(attempt, a.question_id) for a in answers if a.is_correct}
+    # Libro aperto prima di rispondere: la domanda resta giusta nella correzione ma non dà punti.
+    from services.answer_guard import book_questions
+    helped = book_questions(db, attempt.id)
+    keys = {a.question_id: question_key(attempt, a.question_id) for a in answers
+            if a.is_correct and str(a.question_id) not in helped}
     already = set()
     if keys:
         already = {r[0] for r in db.query(GameQuestionAward.question_key)

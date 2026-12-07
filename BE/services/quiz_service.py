@@ -4,7 +4,7 @@ import re
 from copy import deepcopy
 from pathlib import Path
 from typing import Any
-from services.question_json_storage import read_question_json
+from services.question_json_storage import fill_from_local, read_question_json
 
 
 DATA_ROOT = Path("data")
@@ -65,7 +65,7 @@ def load_questions(
 
     archived = read_question_json(path)
     if archived is not None:
-        return archived
+        return fill_from_local(archived, path)
 
     if not path.is_file():
         return []

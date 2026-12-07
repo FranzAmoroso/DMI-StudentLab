@@ -93,6 +93,35 @@ def read_question_json(path: Path):
         return data
 
 
+# Campi che i JSON del repository possono avere più aggiornati della copia su Blob (es. le spiegazioni
+# aggiunte dopo che una copia era già stata salvata da una modifica dell'admin).
+LOCAL_FILL_FIELDS = ('formal_explanation', 'informal_explanation', 'question_response_explanation',
+                     'explanation', 'difficulty')
+
+
+def fill_from_local(archived: list[dict], path: Path) -> list[dict]:
+    """Completa la copia su Blob con i campi mancanti presi dal JSON locale (stessa domanda: stesso id e testo).
+    Non aggiunge né toglie domande: quelle restano come le ha salvate l'admin."""
+    if not archived or not path.is_file():
+        return archived
+    try:
+        with path.open('r', encoding='utf-8') as file:
+            local = json.load(file)
+    except (OSError, json.JSONDecodeError):
+        return archived
+    if not isinstance(local, list):
+        return archived
+    by_id = {str(q.get('id_question')): q for q in local if isinstance(q, dict)}
+    for question in archived:
+        source = by_id.get(str(question.get('id_question')))
+        if source is None or str(source.get('text', '')).strip() != str(question.get('text', '')).strip():
+            continue
+        for field in LOCAL_FILL_FIELDS:
+            if not question.get(field) and source.get(field):
+                question[field] = deepcopy(source[field])
+    return archived
+
+
 def write_question_json(path: Path, questions: list[dict]) -> bool:
     """Store the *entire JSON file* under a stable, private Blob pathname."""
     if not settings.is_vercel:

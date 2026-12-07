@@ -2,7 +2,7 @@
 
 Proposta (`GameChallenge.config`), decisa da chi sfida e accettata o cambiata dall'avversario:
     {"mode": "casuale" | "materia",
-     "scope": "cultura" | "universita",
+     "scope": "cultura" | "universita" | "tutti",          # «tutti» solo con «casuale»
      "pick": "stesse" | "pari_peso",                 # solo con «casuale»; «pari_peso» solo con «universita»
      "selections": [{"department", "course", "subject", "arguments": [...]}]}   # solo con «materia»
 
@@ -27,9 +27,10 @@ from services.quiz_service import subjects as quiz_subjects
 
 QUESTIONS = 12
 MODES = ('casuale', 'materia')
-SCOPES = ('cultura', 'universita')
+SCOPES = ('cultura', 'universita', 'tutti')
 PICKS = ('stesse', 'pari_peso')
 UNIVERSITY_LABEL = 'Materie universitarie'
+ALL_LABEL = 'Cultura generale e università'
 MAX_SELECTIONS = 8
 
 # Quanto pesa un argomento diverso rispetto a un peso diverso (il peso deve restare uguale quando si può).
@@ -130,7 +131,7 @@ def normalize(config: dict | None) -> dict:
     data = dict(config or {})
     mode = str(data.get('mode') or 'casuale').strip().lower()
     scope = str(data.get('scope') or 'cultura').strip().lower()
-    if mode not in MODES or scope not in SCOPES:
+    if mode not in MODES or scope not in SCOPES or (mode == 'materia' and scope == 'tutti'):
         raise ValueError('Modalità della sfida non valida.')
     result = {'mode': mode, 'scope': scope}
     if mode == 'casuale':
@@ -200,7 +201,10 @@ def _pool(db, department: str, course: str, subject: str, arguments: list[str] |
 def draw_casual(db, user: User | None, scope: str, rng: random.Random | None = None) -> list[dict]:
     rng = rng or random.Random()
     cache: dict = {}
-    sources = culture_materie() if scope == 'cultura' else university_materie(db, user)
+    if scope == 'tutti':
+        sources = culture_materie() + university_materie(db, user)
+    else:
+        sources = culture_materie() if scope == 'cultura' else university_materie(db, user)
     if not sources:
         raise ValueError('Non ci sono materie universitarie nel tuo percorso: scegli Cultura generale.'
                          if scope == 'universita' else 'Non ci sono domande di cultura generale.')

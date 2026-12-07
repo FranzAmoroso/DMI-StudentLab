@@ -94,6 +94,27 @@ def attempt_locks(db: Session, attempt_id: int) -> dict[str, QuizAnswerLock]:
             db.query(QuizAnswerLock).filter(QuizAnswerLock.scope == f'a:{attempt_id}').all()}
 
 
+def book_scope(attempt_id: int) -> str:
+    """Domande per cui il libro (spiegazioni) è stato aperto prima di rispondere: valgono 0 punti.
+    Inizia con 'a:' così cleanup() non la toglie, ed è diversa da 'a:<id>' delle risposte."""
+    return f'a:{attempt_id}:libro'
+
+
+def open_book(db: Session, attempt_id: int, question_id: str) -> bool:
+    """Registra il libro aperto; True se la domanda conta ancora per i punti (già risposta prima del libro)."""
+    answered = db.query(QuizAnswerLock).filter(QuizAnswerLock.scope == f'a:{attempt_id}',
+                                               QuizAnswerLock.question_id == str(question_id)).first()
+    if answered is not None:
+        return True
+    lock_answer(db, book_scope(attempt_id), question_id, None)
+    return False
+
+
+def book_questions(db: Session, attempt_id: int) -> set[str]:
+    return {row.question_id for row in
+            db.query(QuizAnswerLock).filter(QuizAnswerLock.scope == book_scope(attempt_id)).all()}
+
+
 def find_practice_attempt(db: Session, user, department: str, course: str, subject: str, question_id: str):
     """Il tentativo «Quiz» in corso dell'utente che contiene quella domanda (per le app che usano /validate_answer)."""
     from models.quiz_attempt import QuizAttempt

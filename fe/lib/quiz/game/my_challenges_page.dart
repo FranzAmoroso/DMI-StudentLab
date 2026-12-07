@@ -11,6 +11,7 @@ import 'challenge_result_page.dart';
 import 'challenge_setup_page.dart';
 import 'launch_challenge_page.dart';
 
+
 class MyChallengesPage extends StatefulWidget {
   const MyChallengesPage({super.key, this.initialSubject});
 
@@ -376,10 +377,14 @@ class _ChallengeDetailPageState extends State<ChallengeDetailPage> {
 
   String _proposalText(Map config) {
     final String mode = config['mode'] == 'materia' ? 'Materia' : 'Casuale';
-    final String scope = config['scope'] == 'universita' ? 'Università' : 'Cultura generale';
+    final String scope = switch (config['scope']) {
+      'universita' => 'Università',
+      'tutti' => 'Cultura generale e università',
+      _ => 'Cultura generale',
+    };
     final List<String> parts = <String>[mode, scope];
     if (config['mode'] != 'materia') {
-      parts.add(config['pick'] == 'pari_peso' ? 'Pari peso' : 'Stesse domande');
+      if (config['pick'] == 'pari_peso') parts.add('Pari peso');
     } else {
       final List<String> subjects = (config['selections'] as List? ?? const <dynamic>[])
           .whereType<Map>()
@@ -406,32 +411,6 @@ class _ChallengeDetailPageState extends State<ChallengeDetailPage> {
     }
   }
 
-  Future<void> _acceptWithMine(Map<String, dynamic> data) async {
-    final Map config = data['config'] as Map;
-    final int? otherId = int.tryParse('${(data['other'] as Map?)?['id']}');
-    if (otherId == null) return;
-    List<Map<String, dynamic>> materie;
-    try {
-      final Map<String, dynamic> setup = await _api.getChallengeSetup(otherId);
-      materie = ((config['scope'] == 'universita' ? setup['university_materie'] : setup['culture_materie']) as List? ??
-              const <dynamic>[])
-          .whereType<Map>()
-          .map((Map item) => Map<String, dynamic>.from(item))
-          .toList();
-    } catch (error) {
-      _show(gameError(error, 'Materie non disponibili'));
-      return;
-    }
-    if (!mounted) return;
-    if (materie.isEmpty) {
-      _show('Non hai materie con domande per questo ambito.');
-      return;
-    }
-    final List<Map<String, dynamic>>? selections = await pickChallengeSelections(context, materie);
-    if (selections == null || selections.isEmpty || !mounted) return;
-    await _startProposal(() => _api.acceptChallengeProposal(widget.challengeId, selections: selections));
-  }
-
   Future<void> _counter(Map<String, dynamic> data) async {
     final Map other = data['other'] as Map? ?? const <String, dynamic>{};
     final int? otherId = int.tryParse('${other['id']}');
@@ -447,7 +426,7 @@ class _ChallengeDetailPageState extends State<ChallengeDetailPage> {
     if (mounted) await _load();
   }
 
-  /// Sfida ricevuta con una proposta: accetta, accetta con le tue materie, cambia proposta o rifiuta.
+  /// Sfida ricevuta con una proposta: accetta (stesse domande), cambia proposta o rifiuta.
   List<Widget> _proposalActions(Map<String, dynamic> data) {
     final Map config = data['config'] as Map;
     final ButtonStyle filled = FilledButton.styleFrom(
@@ -485,14 +464,6 @@ class _ChallengeDetailPageState extends State<ChallengeDetailPage> {
           style: filled,
           icon: const Icon(Icons.play_arrow_rounded),
           label: const Text('Accetta')),
-      if (config['mode'] == 'materia') ...<Widget>[
-        const SizedBox(height: 8),
-        OutlinedButton.icon(
-            onPressed: _busy ? null : () => _acceptWithMine(data),
-            style: outlined,
-            icon: const Icon(Icons.library_books_outlined),
-            label: const Text('Accetta con le mie materie')),
-      ],
       const SizedBox(height: 8),
       OutlinedButton.icon(
           onPressed: _busy ? null : () => _counter(data),

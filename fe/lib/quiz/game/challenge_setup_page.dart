@@ -1,6 +1,7 @@
-// Lancia una sfida con le modalità: avversario (della tua categoria, cercato o casuale), poi Casuale o Materia,
-// Cultura generale o Università, Stesse domande o Pari peso, oppure le materie e gli argomenti. Sempre 12 domande.
-// Con [counterChallengeId] la stessa pagina manda una controproposta.
+// Lancia una sfida: avversario della tua categoria (cercato o casuale). La riga apre il profilo di sempre, da cui
+// «Sfida» sceglie l'avversario. Scelto l'avversario si passa a SubjectSelection: percorso e materia con gli
+// argomenti come nel Quiz, oppure «Casuale» (Università, Cultura generale o Tutti). 12 domande uguali per tutti e
+// due. Con [counterChallengeId] è una controproposta. Pari peso resta nel server ma l'app non lo propone.
 // Server: BE/routes/game_challenge_modes.py.
 import 'dart:async';
 
@@ -9,7 +10,7 @@ import 'package:flutter/material.dart';
 import '../../services/api_service.dart';
 import '../../social/widgets/social_user_profile_page.dart';
 import '../../theme/nightTheme.dart';
-import 'challenge_result_page.dart';
+import '../subjectSelection.dart';
 import 'game_widgets.dart';
 import 'launch_challenge_page.dart' show ChallengeSubject;
 
@@ -39,14 +40,6 @@ class _ChallengeSetupPageState extends State<ChallengeSetupPage> {
   Timer? _debounce;
   List<Map<String, dynamic>> _players = <Map<String, dynamic>>[];
   bool _loadingPlayers = true;
-  Map<String, dynamic>? _opponent;
-  Map<String, dynamic>? _setup;
-  bool _loadingSetup = false;
-  String _mode = 'casuale';
-  String _scope = 'cultura';
-  String _pick = 'stesse';
-  final Map<String, Set<String>> _chosen = <String, Set<String>>{};
-  bool _sending = false;
 
   @override
   void initState() {
@@ -58,6 +51,7 @@ class _ChallengeSetupPageState extends State<ChallengeSetupPage> {
           'name': widget.opponentName ?? '',
           'role': widget.opponentRole,
         });
+        return;
       }
       _loadPlayers();
     });
@@ -96,31 +90,15 @@ class _ChallengeSetupPageState extends State<ChallengeSetupPage> {
     }
   }
 
-  Future<void> _choose(Map<String, dynamic> player) async {
-    final int? id = int.tryParse('${player['id']}');
-    if (id == null) return;
-    setState(() {
-      _opponent = player;
-      _setup = null;
-      _loadingSetup = true;
-      _chosen.clear();
-    });
-    try {
-      final Map<String, dynamic> setup = await _api.getChallengeSetup(id);
-      if (!mounted) return;
-      setState(() {
-        _setup = setup;
-        final bool university = (setup['scopes'] as Map?)?['universita'] == true;
-        if (!university) _scope = 'cultura';
-        if (setup['pari_peso'] != true && _pick == 'pari_peso') _pick = 'stesse';
-      });
-    } catch (error) {
-      _show(gameError(error, 'Sfida non disponibile'));
-    } finally {
-      if (mounted) setState(() => _loadingSetup = false);
-    }
+  /// Avversario scelto: percorso, materia e argomenti si scelgono come nel Quiz (SubjectSelection).
+  void _choose(Map<String, dynamic> player) {
+    if (int.tryParse('${player['id']}') == null) return;
+    Navigator.of(context).pushReplacement(MaterialPageRoute<void>(
+      builder: (_) => SubjectSelection(challengeOpponent: player, counterChallengeId: widget.counterChallengeId),
+    ));
   }
 
+  /// La riga apre il profilo di sempre: da lì «Sfida» sceglie l'avversario.
   Future<void> _openProfile(Map<String, dynamic> player) async {
     final int? id = int.tryParse('${player['id']}');
     if (id == null) return;
@@ -133,67 +111,6 @@ class _ChallengeSetupPageState extends State<ChallengeSetupPage> {
     }
   }
 
-  bool get _universityAllowed => (_setup?['scopes'] as Map?)?['universita'] == true;
-  bool get _pariPesoAllowed => _scope == 'universita' && _setup?['pari_peso'] == true;
-
-  List<Map<String, dynamic>> get _materie {
-    final Map<String, dynamic>? setup = _setup;
-    final String key = _scope == 'cultura' ? 'culture_materie' : 'university_materie';
-    final Object? raw = setup == null ? null : setup[key];
-    return ((raw as List?) ?? const <dynamic>[])
-        .whereType<Map>()
-        .map((Map item) => Map<String, dynamic>.from(item))
-        .toList();
-  }
-
-  String _key(Map<String, dynamic> m) => ChallengeSubjectsPicker.keyOf(m);
-
-  Map<String, dynamic> get _config => <String, dynamic>{
-        'mode': _mode,
-        'scope': _scope,
-        if (_mode == 'casuale') 'pick': _pariPesoAllowed ? _pick : 'stesse',
-        if (_mode == 'materia')
-          'selections': <Map<String, dynamic>>[
-            for (final Map<String, dynamic> m in _materie)
-              if (_chosen.containsKey(_key(m)))
-                <String, dynamic>{
-                  'department': m['department'],
-                  'course': m['course'],
-                  'subject': m['subject'],
-                  'arguments': _chosen[_key(m)]!.toList(),
-                },
-          ],
-      };
-
-  bool get _ready =>
-      _opponent != null && _setup != null && !_sending && (_mode == 'casuale' || _chosen.isNotEmpty);
-
-  Future<void> _launch() async {
-    final int? opponentId = int.tryParse('${_opponent?['id']}');
-    if (opponentId == null) return;
-    setState(() => _sending = true);
-    try {
-      final Map<String, dynamic> data = widget.counterChallengeId != null
-          ? await _api.counterChallenge(widget.counterChallengeId!, _config)
-          : await _api.createChallengeWithConfig(opponentId, _config);
-      final Map<String, dynamic> attempt = Map<String, dynamic>.from(data['attempt'] as Map? ?? const <String, dynamic>{});
-      final int? challengeId = int.tryParse('${(data['challenge'] as Map?)?['id']}');
-      if (!mounted) return;
-      await openChallengeAttempt(context, attempt);
-      if (!mounted) return;
-      if (challengeId != null) {
-        await Navigator.of(context).pushReplacement(
-            MaterialPageRoute<void>(builder: (_) => ChallengeResultPage(challengeId: challengeId)));
-      } else {
-        Navigator.of(context).pop();
-      }
-    } catch (error) {
-      _show(gameError(error, 'Sfida non inviata'));
-    } finally {
-      if (mounted) setState(() => _sending = false);
-    }
-  }
-
   void _show(String message) {
     if (!mounted) return;
     ScaffoldMessenger.of(context)
@@ -202,29 +119,24 @@ class _ChallengeSetupPageState extends State<ChallengeSetupPage> {
 
   @override
   Widget build(BuildContext context) {
-    final String title = widget.counterChallengeId != null
-        ? 'Cambia proposta'
-        : _opponent == null
-            ? 'Lancia una sfida'
-            : 'Sfida a ${_opponent!['name'] ?? ''}';
     return Scaffold(
       backgroundColor: AppColors.darkElegance,
       appBar: AppBar(
         backgroundColor: AppColors.brandNightBlue,
         foregroundColor: AppColors.pureWhite,
         elevation: 0,
-        title: Text(title),
+        title: Text(widget.counterChallengeId != null ? 'Cambia proposta' : 'Lancia una sfida'),
       ),
       body: SafeArea(
         child: gameBody(
-          _opponent == null ? _playersView() : _modeView(),
+          widget.opponentId != null
+              ? const Center(child: CircularProgressIndicator())
+              : _playersView(),
           maxWidth: 760,
         ),
       ),
     );
   }
-
-  // ---------------------------------------------------------------- avversario
 
   Widget _playersView() {
     return ListView(padding: const EdgeInsets.fromLTRB(16, 16, 16, 24), children: <Widget>[
@@ -253,116 +165,7 @@ class _ChallengeSetupPageState extends State<ChallengeSetupPage> {
         const Padding(padding: EdgeInsets.all(24), child: Center(child: CircularProgressIndicator()))
       else
         for (final Map<String, dynamic> player in _players)
-          _PlayerTile(
-            player: player,
-            onTap: () => _choose(player),
-            onProfile: () => _openProfile(player),
-          ),
-    ]);
-  }
-
-  // ---------------------------------------------------------------- modalità
-
-  Widget _modeView() {
-    final Map<String, dynamic> opponent = _opponent!;
-    return ListView(padding: const EdgeInsets.fromLTRB(16, 16, 16, 24), children: <Widget>[
-      _PlayerTile(
-        player: opponent,
-        onTap: widget.opponentId != null || widget.counterChallengeId != null
-            ? null
-            : () => setState(() {
-                  _opponent = null;
-                  _setup = null;
-                }),
-        onProfile: () => _openProfile(opponent),
-        trailing: widget.opponentId != null || widget.counterChallengeId != null
-            ? null
-            : Icon(Icons.swap_horiz_rounded, color: AppColors.skyBlue),
-      ),
-      if (_loadingSetup)
-        const Padding(padding: EdgeInsets.all(24), child: Center(child: CircularProgressIndicator()))
-      else if (_setup != null) ...<Widget>[
-        _step(1, 'Modalità'),
-        _segmented(<(String, IconData, String)>[
-          ('casuale', Icons.casino_outlined, 'Casuale'),
-          ('materia', Icons.menu_book_rounded, 'Materia'),
-        ], _mode, (String value) => setState(() => _mode = value)),
-        _step(2, 'Ambito'),
-        _segmented(<(String, IconData, String)>[
-          ('cultura', Icons.public_rounded, 'Cultura generale'),
-          if (_universityAllowed) ('universita', Icons.school_outlined, 'Università'),
-        ], _scope, (String value) => setState(() {
-              _scope = value;
-              _chosen.clear();
-            })),
-        if (_mode == 'casuale') ...<Widget>[
-          _step(3, 'Domande'),
-          _OptionTile(
-            icon: Icons.drag_handle_rounded,
-            title: 'Stesse domande',
-            selected: !_pariPesoAllowed || _pick == 'stesse',
-            onTap: () => setState(() => _pick = 'stesse'),
-          ),
-          if (_pariPesoAllowed)
-            _OptionTile(
-              icon: Icons.balance_rounded,
-              title: 'Pari peso',
-              selected: _pick == 'pari_peso',
-              onTap: () => setState(() => _pick = 'pari_peso'),
-            ),
-        ] else ...<Widget>[
-          _step(3, 'Materie e argomenti'),
-          ChallengeSubjectsPicker(
-            materie: _materie,
-            chosen: _chosen,
-            onChanged: () => setState(() {}),
-          ),
-        ],
-        const SizedBox(height: 18),
-        FilledButton.icon(
-          onPressed: _ready ? _launch : null,
-          style: FilledButton.styleFrom(
-            backgroundColor: AppColors.socialBlue,
-            foregroundColor: AppColors.pureWhite,
-            padding: const EdgeInsets.symmetric(vertical: 14),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13)),
-          ),
-          icon: _sending
-              ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-              : const Icon(Icons.play_arrow_rounded),
-          label: Text(widget.counterChallengeId != null ? 'Proponi e gioca' : 'Lancia e gioca'),
-        ),
-      ],
-    ]);
-  }
-
-  Widget _step(int number, String label) => Padding(
-        padding: const EdgeInsets.fromLTRB(2, 18, 2, 10),
-        child: Row(children: <Widget>[
-          CircleAvatar(
-            radius: 11,
-            backgroundColor: AppColors.skyBlue.withValues(alpha: 0.18),
-            child: Text('$number', style: TextStyle(color: AppColors.skyBlue, fontSize: 11, fontWeight: FontWeight.w800)),
-          ),
-          const SizedBox(width: 8),
-          Text(label, style: TextStyle(color: AppColors.pureWhite, fontSize: 15, fontWeight: FontWeight.w700)),
-        ]),
-      );
-
-  Widget _segmented(List<(String, IconData, String)> items, String value, ValueChanged<String> onChanged) {
-    return Row(children: <Widget>[
-      for (int i = 0; i < items.length; i++) ...<Widget>[
-        if (i > 0) const SizedBox(width: 8),
-        Expanded(
-          child: _OptionTile(
-            icon: items[i].$2,
-            title: items[i].$3,
-            selected: value == items[i].$1,
-            onTap: () => onChanged(items[i].$1),
-            centered: true,
-          ),
-        ),
-      ],
+          _PlayerTile(player: player, onTap: () => _openProfile(player)),
     ]);
   }
 }
@@ -491,14 +294,12 @@ Future<List<Map<String, dynamic>>?> pickChallengeSelections(
 }
 
 class _OptionTile extends StatelessWidget {
-  const _OptionTile(
-      {required this.icon, required this.title, required this.selected, required this.onTap, this.centered = false});
+  const _OptionTile({required this.icon, required this.title, required this.selected, required this.onTap});
 
   final IconData icon;
   final String title;
   final bool selected;
   final VoidCallback? onTap;
-  final bool centered;
 
   @override
   Widget build(BuildContext context) {
@@ -517,7 +318,6 @@ class _OptionTile extends StatelessWidget {
                 width: selected ? 2 : 1),
           ),
           child: Row(
-            mainAxisAlignment: centered ? MainAxisAlignment.center : MainAxisAlignment.start,
             children: <Widget>[
               Icon(icon, size: 20, color: AppColors.skyBlue),
               const SizedBox(width: 10),
@@ -538,12 +338,10 @@ class _OptionTile extends StatelessWidget {
 }
 
 class _PlayerTile extends StatelessWidget {
-  const _PlayerTile({required this.player, required this.onTap, required this.onProfile, this.trailing});
+  const _PlayerTile({required this.player, required this.onTap});
 
   final Map<String, dynamic> player;
   final VoidCallback? onTap;
-  final VoidCallback onProfile;
-  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
@@ -562,11 +360,7 @@ class _PlayerTile extends StatelessWidget {
             border: Border.all(color: AppColors.skyBlue.withValues(alpha: 0.12)),
           ),
           child: Row(children: <Widget>[
-            InkWell(
-              onTap: onProfile,
-              customBorder: const CircleBorder(),
-              child: userAvatar(player['role'], radius: 21),
-            ),
+            userAvatar(player['role'], radius: 21),
             const SizedBox(width: 12),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
@@ -581,11 +375,7 @@ class _PlayerTile extends StatelessWidget {
                       style: TextStyle(color: AppColors.pureWhite.withValues(alpha: 0.55), fontSize: 11.5)),
               ]),
             ),
-            IconButton(
-              onPressed: onProfile,
-              icon: Icon(Icons.person_outline_rounded, color: AppColors.skyBlue),
-            ),
-            if (trailing != null) trailing!,
+            Icon(Icons.chevron_right_rounded, color: AppColors.pureWhite.withValues(alpha: 0.35)),
           ]),
         ),
       ),

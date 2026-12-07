@@ -146,6 +146,8 @@ def _label_for(questions: list[dict], scope: str) -> tuple[str, str, str]:
         return subject, department, course
     if scope == 'cultura':
         return cp.MIX_LABEL, cp.DEPARTMENT, cp.COURSE
+    if scope == 'tutti':
+        return cm.ALL_LABEL, cp.DEPARTMENT, cp.COURSE
     department, course, _ = sources[0] if sources else ('', '', '')
     return cm.UNIVERSITY_LABEL, department, course
 
@@ -176,7 +178,8 @@ def _attempt_for_config(db, user: User, config: dict) -> tuple[dict, dict]:
 
 
 def _attempt_for_reply(db, challenge: GameChallenge, user: User, selections: list[dict] | None) -> tuple[dict, dict]:
-    """Domande di chi accetta: stesse, a pari peso, oppure le materie scelte (le sue o quelle proposte)."""
+    """Domande di chi accetta: le stesse di chi ha sfidato (anche con «materia»: dal 7/12 le domande sono uguali
+    per tutti e due). Resta il pari peso, che l'app per ora non propone."""
     config = challenge.config or {}
     scope = config.get('scope', 'cultura')
     source = db.get(QuizAttempt, challenge.challenger_attempt_id) if challenge.challenger_attempt_id else None
@@ -188,8 +191,10 @@ def _attempt_for_reply(db, challenge: GameChallenge, user: User, selections: lis
         else:
             questions = cm.draw_same(snapshot)
     else:
-        chosen = cm.normalize_selections(selections, scope) if selections else (config.get('selections') or [])
-        questions = cm.draw_selected(db, chosen)
+        questions = cm.draw_same(snapshot)
+    if not questions:                    # tentativo di chi sfida non trovato: si estrae come proposto
+        chosen = config.get('selections') or []
+        questions = cm.draw_selected(db, chosen) if chosen else cm.draw_casual(db, user, scope)
     return _attempt_with(db, user, questions, scope)
 
 
