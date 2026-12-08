@@ -5101,6 +5101,10 @@ app.include_router(public_catalog_router)
 from routes.admin_catalog_tree import router as admin_catalog_tree_router  # noqa: E402
 app.include_router(admin_catalog_tree_router)
 
+# File degli utenti su Google Drive al posto di Blob (api/blob-upload.ts inoltra qui).
+from routes.drive_uploads import router as drive_uploads_router  # noqa: E402
+app.include_router(drive_uploads_router)
+
 # Promozione a docente: richiesta dello studente dal profilo, decisione dell'admin.
 from routes.teacher_promotion import router as teacher_promotion_router  # noqa: E402
 app.include_router(teacher_promotion_router)
