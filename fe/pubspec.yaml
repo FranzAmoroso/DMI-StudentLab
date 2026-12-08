@@ -55,6 +55,8 @@ dependencies:
   device_info_plus: ^12.4.0
   # v26: trascinamento di file e cartelle dal computer (Windows, macOS, Linux, web).
   desktop_drop: ^0.7.0
+  # Struttura Drive: «Zip come cartella» apre lo zip nell'app e carica i file su Drive.
+  archive: ^4.0.0
 
 dev_dependencies:
   flutter_test:

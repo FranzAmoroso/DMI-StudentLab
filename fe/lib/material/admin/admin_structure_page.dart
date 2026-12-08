@@ -1,10 +1,14 @@
+import 'dart:typed_data';
+
+import 'package:archive/archive.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 
 import '../../services/user_facing_error.dart';
 import '../../social/admin/admin_material_storage_api_service.dart';
 import '../../theme/app_palette.dart';
 import '../../widgets/studentlab_ui/studentlab_ui.dart';
-import 'admin_material_upload_page.dart';
+import '../drive_direct_upload.dart';
 import 'structure_api_service.dart';
 
 /// Admin › Materiali e storage › Struttura Drive: ateneo › dipartimento › corso › materia › cartelle › file.
@@ -290,6 +294,8 @@ class _AdminStructurePageState extends State<AdminStructurePage> {
       if (n.kind == _Kind.subject || n.kind == _Kind.folder)
         (Icons.upload_file_rounded, 'File', () => _uploadFile(n), false),
       if (n.kind == _Kind.subject || n.kind == _Kind.folder)
+        (Icons.folder_zip_outlined, 'Zip come cartella', () => _uploadZip(n), false),
+      if (n.kind == _Kind.subject || n.kind == _Kind.folder)
         (Icons.add_to_drive_rounded, 'Cartella da Drive o MEGA', () => _importFromDrive(n), false),
       if (n.kind == _Kind.folder || n.kind == _Kind.file) (Icons.edit_outlined, 'Rinomina', () => _rename(n), false),
       if (n.kind == _Kind.folder || n.kind == _Kind.file)
@@ -400,21 +406,204 @@ class _AdminStructurePageState extends State<AdminStructurePage> {
     );
   }
 
+  /// Barra di avanzamento con «Ferma», per caricamenti e importazioni lunghe.
+  _Progress _progress(String title) {
+    final _Progress pr = _Progress();
+    showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (BuildContext ctx) => AlertDialog(
+        title: Text(title),
+        content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
+          ValueListenableBuilder<double?>(
+            valueListenable: pr.value,
+            builder: (_, double? v, _) => LinearProgressIndicator(value: v),
+          ),
+          const SizedBox(height: 12),
+          ValueListenableBuilder<String>(valueListenable: pr.status, builder: (_, String v, _) => Text(v)),
+        ]),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () {
+              pr.stop = true;
+              pr.status.value = 'Mi fermo dopo questo file…';
+            },
+            child: const Text('Ferma'),
+          ),
+        ],
+      ),
+    );
+    return pr;
+  }
+
+  Future<void> _report(_Progress pr, String title, {required int done, int skipped = 0, required List<String> errors,
+      int failed = 0}) async {
+    if (!mounted) return;
+    Navigator.of(context, rootNavigator: true).pop();
+    await showDialog<void>(
+      context: context,
+      builder: (BuildContext ctx) => AlertDialog(
+        title: Text(pr.stop ? '$title: fermato' : title),
+        content: Text(<String>[
+          'Caricati: $done',
+          if (skipped > 0) 'Saltati: $skipped',
+          if (failed > 0) 'Non caricati: $failed',
+          ...errors,
+        ].join('\n')),
+        actions: <Widget>[FilledButton(onPressed: () => Navigator.of(ctx).pop(), child: const Text('OK'))],
+      ),
+    );
+    pr.dispose();
+    await _load();
+  }
+
+  /// Carica [files] (percorso relativo, nome, byte) dentro [dest], direttamente su Drive.
+  Future<void> _sendFiles(_Node dest, List<(List<String>, String, Uint8List)> files, String title) async {
+    final DriveDirectUpload drive = DriveDirectUpload();
+    final _Progress pr = _progress(title);
+    int done = 0, failed = 0;
+    final List<String> errors = <String>[];
+    final Set<String> made = <String>{};
+    for (int i = 0; i < files.length; i++) {
+      if (pr.stop) break;
+      final (List<String> rel, String name, Uint8List bytes) = files[i];
+      final List<String> path = <String>[...dest.path, ...rel];
+      for (int k = dest.path.length + 1; k <= path.length; k++) {
+        final String key = path.sublist(0, k).join('/');
+        if (made.add(key)) {
+          try {
+            await _api.createFolder(dest.subjectId!, path.sublist(0, k));
+          } catch (_) {
+            // esiste già
+          }
+        }
+      }
+      pr.status.value = '${i + 1} di ${files.length} · $name';
+      try {
+        await drive.uploadTo(
+          sessionPath: '/admin/material-storage/structure/upload/session',
+          completePath: '/admin/material-storage/structure/upload/complete',
+          extra: <String, dynamic>{'subject_id': dest.subjectId, 'path_segments': path},
+          filename: name,
+          bytes: bytes,
+          onProgress: (double v) => pr.value.value = (i + v) / files.length,
+        );
+        done++;
+      } catch (e) {
+        failed++;
+        if (errors.length < 5) errors.add('$name: ${friendlyError(e, 'errore')}');
+      }
+      pr.value.value = (i + 1) / files.length;
+    }
+    await _report(pr, title, done: done, failed: failed, errors: errors);
+  }
+
   Future<void> _uploadFile(_Node here) async {
     if (here.subjectId == null) return;
-    await Navigator.of(context).push(MaterialPageRoute<void>(
-      builder: (_) => AdminMaterialUploadPage(initialSubjectId: here.subjectId, initialFolder: here.path),
-    ));
-    if (mounted) await _load();
+    final FilePickerResult? picked = await FilePicker.pickFiles(allowMultiple: true, withData: true);
+    if (picked == null || picked.files.isEmpty || !mounted) return;
+    final List<(List<String>, String, Uint8List)> files = <(List<String>, String, Uint8List)>[
+      for (final PlatformFile f in picked.files)
+        if (f.bytes != null && f.bytes!.isNotEmpty) (const <String>[], f.name, f.bytes!),
+    ];
+    if (files.isEmpty) return;
+    await _sendFiles(here, files, 'Carica file');
+  }
+
+  static bool _skipZipEntry(String path) {
+    final List<String> parts = path.split('/');
+    return parts.any((String p) => p == '__MACOSX' || p.startsWith('._') || p == '.DS_Store' || p == 'Thumbs.db');
+  }
+
+  Future<void> _uploadZip(_Node here) async {
+    if (here.subjectId == null) return;
+    final FilePickerResult? picked = await FilePicker.pickFiles(
+      withData: true,
+      type: FileType.custom,
+      allowedExtensions: const <String>['zip'],
+    );
+    if (picked == null || picked.files.isEmpty) return;
+    final PlatformFile zip = picked.files.first;
+    final Uint8List? zipBytes = zip.bytes;
+    if (zipBytes == null || !mounted) return;
+    final List<(List<String>, String, Uint8List)> entries = <(List<String>, String, Uint8List)>[];
+    try {
+      final Archive archive = ZipDecoder().decodeBytes(zipBytes);
+      for (final ArchiveFile f in archive.files) {
+        final String name = f.name.replaceAll('\\', '/');
+        if (!f.isFile || _skipZipEntry(name)) continue;
+        final List<String> parts = name.split('/').where((String p) => p.trim().isNotEmpty).toList();
+        if (parts.isEmpty || parts.any((String p) => p == '..' || p == '.')) continue;
+        final dynamic content = f.content;
+        final Uint8List bytes = content is Uint8List ? content : Uint8List.fromList(List<int>.from(content as List));
+        if (bytes.isEmpty) continue;
+        entries.add((parts.sublist(0, parts.length - 1), parts.last, bytes));
+      }
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Zip non leggibile: ${friendlyError(e, 'errore')}')));
+      return;
+    }
+    if (entries.isEmpty || !mounted) return;
+    // Se tutto lo zip sta in una sola cartella, quella è la radice: niente doppione.
+    final Set<String> tops = entries.map((e) => e.$1.isEmpty ? '' : e.$1.first).toSet();
+    final bool single = tops.length == 1 && tops.first.isNotEmpty;
+    final String base = single ? tops.first : zip.name.replaceAll(RegExp(r'\.zip$', caseSensitive: false), '');
+    final List<(List<String>, String, Uint8List)> relative = single
+        ? entries.map((e) => (e.$1.sublist(1), e.$2, e.$3)).toList()
+        : entries;
+    final TextEditingController name = TextEditingController(text: base);
+    final Set<String> folders = <String>{for (final e in relative) if (e.$1.isNotEmpty) e.$1.join(' › ')};
+    final bool? ok = await showDialog<bool>(
+      context: context,
+      builder: (BuildContext ctx) => AlertDialog(
+        title: Text(zip.name),
+        content: SizedBox(
+          width: 420,
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
+            TextField(controller: name, maxLength: 80, decoration: const InputDecoration(labelText: 'Nome della cartella')),
+            Text('Dove: ${<String>[..._where(here).split(' › ').where((String x) => x.isNotEmpty), here.label].join(' › ')}'),
+            const SizedBox(height: 8),
+            Text('${relative.length} file · ${folders.length} sottocartelle'),
+            const SizedBox(height: 8),
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxHeight: 200),
+              child: ListView(shrinkWrap: true, children: <Widget>[
+                for (final String f in (folders.toList()..sort()).take(40))
+                  Row(children: <Widget>[
+                    const Icon(Icons.folder_rounded, size: 16),
+                    const SizedBox(width: 6),
+                    Expanded(child: Text(f, overflow: TextOverflow.ellipsis)),
+                  ]),
+                for (final e in relative.where((e) => e.$1.isEmpty).take(20))
+                  Row(children: <Widget>[
+                    const Icon(Icons.description_outlined, size: 16),
+                    const SizedBox(width: 6),
+                    Expanded(child: Text(e.$2, overflow: TextOverflow.ellipsis)),
+                  ]),
+              ]),
+            ),
+          ]),
+        ),
+        actions: <Widget>[
+          TextButton(onPressed: () => Navigator.of(ctx).pop(false), child: const Text('Annulla')),
+          FilledButton(onPressed: () => Navigator.of(ctx).pop(true), child: Text('Carica ${relative.length} file')),
+        ],
+      ),
+    );
+    final String root = name.text.trim();
+    name.dispose();
+    if (ok != true || root.isEmpty || root.contains('/') || root.contains('\\') || !mounted) return;
+    if (here.path.length + 1 + relative.fold<int>(0, (int m, e) => e.$1.length > m ? e.$1.length : m) > 8) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Troppe cartelle una dentro l\'altra: al massimo otto livelli.')));
+      return;
+    }
+    await _sendFiles(here, relative.map((e) => (<String>[root, ...e.$1], e.$2, e.$3)).toList(), 'Zip come cartella');
   }
 
   Future<void> _addMenu(_Node here) async {
     final p = context.palette;
-    Widget soon() => Container(
-          padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-          decoration: BoxDecoration(color: p.adminAmber.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(99)),
-          child: Text('In arrivo', style: TextStyle(color: p.adminAmber, fontSize: 11, fontWeight: FontWeight.w600)),
-        );
     final Future<void> Function()? chosen = await showModalBottomSheet<Future<void> Function()>(
       context: context,
       backgroundColor: p.eleganceMidnight,
@@ -440,10 +629,9 @@ class _AdminStructurePageState extends State<AdminStructurePage> {
             onTap: () => Navigator.of(ctx).pop(() => _uploadFile(here)),
           ),
           ListTile(
-            enabled: false,
-            leading: Icon(Icons.folder_zip_outlined, color: p.pureWhite.withValues(alpha: 0.45)),
-            title: Text('Zip come cartella', style: TextStyle(color: p.pureWhite.withValues(alpha: 0.45))),
-            trailing: soon(),
+            leading: Icon(Icons.folder_zip_outlined, color: p.pureWhite),
+            title: Text('Zip come cartella', style: TextStyle(color: p.pureWhite)),
+            onTap: () => Navigator.of(ctx).pop(() => _uploadZip(here)),
           ),
           ListTile(
             leading: Icon(Icons.add_to_drive_rounded, color: p.pureWhite),
@@ -1135,5 +1323,16 @@ class _DrivePickerState extends State<_DrivePicker> {
                     }
                   }),
     );
+  }
+}
+
+class _Progress {
+  final ValueNotifier<String> status = ValueNotifier<String>('Preparo…');
+  final ValueNotifier<double?> value = ValueNotifier<double?>(null);
+  bool stop = false;
+
+  void dispose() {
+    status.dispose();
+    value.dispose();
   }
 }
