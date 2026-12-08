@@ -111,14 +111,11 @@ def check_file(name: str, content: bytes) -> tuple[str, str]:
 
 
 async def store_file(user_id: int, content: bytes, extension: str, mime: str) -> str:
-    require_blob_storage()
+    """Documento di verifica su Google Drive (cartella dei caricamenti › Verifiche)."""
+    from services.drive_uploads import upload_bytes
     stored = f'verifications/{user_id}/{uuid.uuid4().hex}{extension}'
-    async with AsyncBlobClient(token=settings.blob_read_write_token) as client:
-        try:
-            await client.put(stored, content, access='private', content_type=mime, add_random_suffix=False)
-        except TypeError:
-            await client.put(stored, content, access='private')
-    return stored
+    return await upload_bytes(kind='verification', pathname=stored, content=content, mime_type=mime,
+                              owner_id=user_id)
 
 
 def due_date(days: int | None, now: datetime | None = None) -> datetime:

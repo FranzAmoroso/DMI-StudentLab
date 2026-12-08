@@ -31,6 +31,7 @@ FOLDER_MIME = 'application/vnd.google-apps.folder'
 KIND_FOLDERS = {
     'group_material': 'Gruppi', 'personal_material': 'Personale', 'material_share': 'Condivisi',
     'teacher_material': 'Docenti', 'material_publication': 'Proposte', 'question_attachment': 'Allegati',
+    'faq_answer': 'FAQ', 'verification': 'Verifiche',
 }
 logger = logging.getLogger(__name__)
 _folders: dict[str, str] = {}
@@ -150,6 +151,84 @@ async def create_session(*, kind: str, pathname: str, mime_type: str, size: int,
     finally:
         db.close()
     return url
+
+
+async def upload_bytes(*, kind: str, pathname: str, content: bytes, mime_type: str,
+                       owner_id: int | None = None) -> str:
+    """File piccoli che arrivano già al backend (allegati delle FAQ, documenti di verifica,
+    al massimo pochi MB): li mette su Drive con un solo invio e registra la riga «stored»."""
+    import json as _json
+    import uuid
+
+    key = key_of(pathname)
+    digest = hashlib.sha256(content).hexdigest()
+    base = pathname.rsplit('/', 1)[-1].strip()[:120] or 'file'
+    boundary = f'studentlab-{uuid.uuid4().hex}'
+    metadata = {'name': f'{key[:10]}-{base}', 'mimeType': mime_type,
+                'appProperties': {'slkey': key[:40], 'sha256': digest}}
+    client, headers = await _client_and_headers()
+    try:
+        metadata['parents'] = [await _kind_folder(client, headers, kind)]
+        body = (f'--{boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'
+                f'{_json.dumps(metadata)}\r\n--{boundary}\r\nContent-Type: {mime_type}\r\n\r\n').encode() \
+            + content + f'\r\n--{boundary}--\r\n'.encode()
+        response = await client.post(UPLOAD, headers={**headers, 'Content-Type': f'multipart/related; boundary={boundary}'},
+                                     params={'uploadType': 'multipart', 'supportsAllDrives': 'true',
+                                             'fields': 'id,size'}, content=body)
+        response.raise_for_status()
+        data = response.json()
+    except httpx.HTTPError as exc:
+        raise HTTPException(503, 'Non è stato possibile salvare il file. Riprova tra poco.') from exc
+    finally:
+        await client.aclose()
+    if int(data.get('size') or -1) != len(content):
+        raise HTTPException(503, 'Il file salvato non è integro. Riprova.')
+    db = SessionLocal()
+    try:
+        row = db.query(StoredFile).filter(StoredFile.key == key).first()
+        if row is None:
+            row = StoredFile(key=key)
+            db.add(row)
+        row.pathname, row.kind, row.owner_id = pathname, kind, owner_id
+        row.size, row.sha256, row.mime_type = len(content), digest, mime_type
+        row.status, row.drive_file_id, row.created_at, row.stored_at = 'stored', data['id'], _now(), _now()
+        row.deleted_at = None
+        db.commit()
+    finally:
+        db.close()
+    return pathname
+
+
+async def cleanup_pending(older_than_hours: int = 48, limit: int = 50) -> dict:
+    """Pulizia giornaliera: caricamenti aperti e mai confermati da più di due giorni.
+    Se il file è arrivato su Drive lo toglie; in ogni caso la riga diventa «deleted»."""
+    from datetime import timedelta
+    limit_time = _now() - timedelta(hours=older_than_hours)
+    db = SessionLocal()
+    try:
+        rows = db.query(StoredFile).filter(StoredFile.status == 'pending', StoredFile.created_at < limit_time) \
+            .order_by(StoredFile.id).limit(limit).all()
+        for row in rows:
+            db.expunge(row)
+    finally:
+        db.close()
+    removed = 0
+    if rows:
+        client, headers = await _client_and_headers()
+        try:
+            for row in rows:
+                try:
+                    found = await _locate(client, headers, row)
+                    if found:
+                        await client.delete(f'{API}/files/{found["id"]}', headers=headers,
+                                            params={'supportsAllDrives': 'true'})
+                        removed += 1
+                except httpx.HTTPError:
+                    continue
+                _update(row.key, status='deleted', deleted_at=_now())
+        finally:
+            await client.aclose()
+    return {'pending_checked': len(rows), 'drive_files_removed': removed}
 
 
 async def _locate(client, headers, row: StoredFile) -> dict | None:
