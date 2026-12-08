@@ -62,4 +62,7 @@ class StructureApiService {
 
   Future<Map<String, dynamic>> deleteEmptyFolder(int subjectId, List<String> path) =>
       _post('/folders/delete-empty', {'subject_id': subjectId, 'path_segments': path}, 'Cartella non eliminata');
+
+  Future<Map<String, dynamic>> importDriveFile(String fileId, int subjectId, List<String> path) =>
+      _post('/import', {'file_id': fileId, 'subject_id': subjectId, 'path_segments': path}, 'File non importato');
 }

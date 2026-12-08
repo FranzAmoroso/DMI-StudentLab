@@ -17,10 +17,13 @@ class AdminMaterialUploadPage extends StatefulWidget {
   /// Materia già scelta (es. da Strutture esterne).
   final int? initialSubjectId;
 
+  /// Cartella già scelta dentro la materia (es. da Struttura Drive).
+  final List<String>? initialFolder;
+
   /// Richiesta degli studenti a StudentLab da chiudere con questo file.
   final Map<String, dynamic>? answerRequest;
 
-  const AdminMaterialUploadPage({super.key, this.initialSubjectId, this.answerRequest});
+  const AdminMaterialUploadPage({super.key, this.initialSubjectId, this.initialFolder, this.answerRequest});
 
   @override
   State<AdminMaterialUploadPage> createState() => _AdminMaterialUploadPageState();
@@ -65,6 +68,7 @@ class _AdminMaterialUploadPageState extends State<AdminMaterialUploadPage> {
       _subjectId = int.tryParse('${widget.answerRequest!['subject_id']}');
     }
     _subjectId ??= widget.initialSubjectId;
+    if (widget.initialFolder != null && widget.answerRequest == null) _folder = List<String>.of(widget.initialFolder!);
     _load();
   }
 

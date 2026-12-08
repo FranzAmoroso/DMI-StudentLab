@@ -4,6 +4,7 @@ import '../../services/user_facing_error.dart';
 import '../../social/admin/admin_material_storage_api_service.dart';
 import '../../theme/app_palette.dart';
 import '../../widgets/studentlab_ui/studentlab_ui.dart';
+import 'admin_material_upload_page.dart';
 import 'structure_api_service.dart';
 
 /// Admin › Materiali e storage › Struttura Drive: ateneo › dipartimento › corso › materia › cartelle › file.
@@ -286,6 +287,10 @@ class _AdminStructurePageState extends State<AdminStructurePage> {
     final List<(IconData, String, Future<void> Function(), bool)> items = <(IconData, String, Future<void> Function(), bool)>[
       if (n.kind == _Kind.subject || n.kind == _Kind.folder)
         (Icons.create_new_folder_outlined, 'Nuova cartella', () => _newFolder(n), false),
+      if (n.kind == _Kind.subject || n.kind == _Kind.folder)
+        (Icons.upload_file_rounded, 'File', () => _uploadFile(n), false),
+      if (n.kind == _Kind.subject || n.kind == _Kind.folder)
+        (Icons.add_to_drive_rounded, 'Cartella da Drive o MEGA', () => _importFromDrive(n), false),
       if (n.kind == _Kind.folder || n.kind == _Kind.file) (Icons.edit_outlined, 'Rinomina', () => _rename(n), false),
       if (n.kind == _Kind.folder || n.kind == _Kind.file)
         (Icons.drive_file_move_outline, 'Sposta', () => _move(n), false),
@@ -393,6 +398,197 @@ class _AdminStructurePageState extends State<AdminStructurePage> {
         },
       ),
     );
+  }
+
+  Future<void> _uploadFile(_Node here) async {
+    if (here.subjectId == null) return;
+    await Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => AdminMaterialUploadPage(initialSubjectId: here.subjectId, initialFolder: here.path),
+    ));
+    if (mounted) await _load();
+  }
+
+  Future<void> _addMenu(_Node here) async {
+    final p = context.palette;
+    Widget soon() => Container(
+          padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+          decoration: BoxDecoration(color: p.adminAmber.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(99)),
+          child: Text('In arrivo', style: TextStyle(color: p.adminAmber, fontSize: 11, fontWeight: FontWeight.w600)),
+        );
+    final Future<void> Function()? chosen = await showModalBottomSheet<Future<void> Function()>(
+      context: context,
+      backgroundColor: p.eleganceMidnight,
+      showDragHandle: true,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+      builder: (BuildContext ctx) => SafeArea(
+        child: Column(mainAxisSize: MainAxisSize.min, children: <Widget>[
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Text('Aggiungi', style: TextStyle(color: p.pureWhite, fontSize: 16, fontWeight: FontWeight.w700)),
+            ),
+          ),
+          ListTile(
+            leading: Icon(Icons.create_new_folder_outlined, color: p.pureWhite),
+            title: Text('Nuova cartella', style: TextStyle(color: p.pureWhite)),
+            onTap: () => Navigator.of(ctx).pop(() => _newFolder(here)),
+          ),
+          ListTile(
+            leading: Icon(Icons.upload_file_rounded, color: p.pureWhite),
+            title: Text('File', style: TextStyle(color: p.pureWhite)),
+            onTap: () => Navigator.of(ctx).pop(() => _uploadFile(here)),
+          ),
+          ListTile(
+            enabled: false,
+            leading: Icon(Icons.folder_zip_outlined, color: p.pureWhite.withValues(alpha: 0.45)),
+            title: Text('Zip come cartella', style: TextStyle(color: p.pureWhite.withValues(alpha: 0.45))),
+            trailing: soon(),
+          ),
+          ListTile(
+            leading: Icon(Icons.add_to_drive_rounded, color: p.pureWhite),
+            title: Text('Cartella da Drive o MEGA', style: TextStyle(color: p.pureWhite)),
+            onTap: () => Navigator.of(ctx).pop(() => _importFromDrive(here)),
+          ),
+          const SizedBox(height: 8),
+        ]),
+      ),
+    );
+    if (chosen != null) await chosen();
+  }
+
+  static bool _isDriveFolder(Map<String, dynamic> e) => e['mime_type'] == 'application/vnd.google-apps.folder';
+
+  Future<List<Map<String, dynamic>>> _driveChildren(String? folderId) async {
+    final List<Map<String, dynamic>> out = <Map<String, dynamic>>[];
+    String? token;
+    do {
+      final Map<String, dynamic> page = await _storage.getDriveTree(folderId, token);
+      out.addAll((page['items'] as List? ?? const <dynamic>[])
+          .whereType<Map>()
+          .map((Map m) => Map<String, dynamic>.from(m)));
+      token = page['next_page_token'] as String?;
+    } while (token != null && token.isNotEmpty);
+    return out;
+  }
+
+  /// Sceglie cartelle e file su Drive e li mette in [dest] (materia o cartella), con le sottocartelle.
+  Future<void> _importFromDrive(_Node dest) async {
+    if (dest.subjectId == null) return;
+    final List<Map<String, dynamic>>? picked = await showModalBottomSheet<List<Map<String, dynamic>>>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: context.palette.eleganceMidnight,
+      showDragHandle: true,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+      builder: (BuildContext ctx) => _DrivePicker(load: _driveChildren, isFolder: _isDriveFolder, target: dest.label),
+    );
+    if (picked == null || picked.isEmpty || !mounted) return;
+    final ValueNotifier<String> status = ValueNotifier<String>('Leggo le cartelle…');
+    final ValueNotifier<double?> progress = ValueNotifier<double?>(null);
+    bool stop = false;
+    showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (BuildContext ctx) => AlertDialog(
+        title: const Text('Importa da Drive'),
+        content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
+          ValueListenableBuilder<double?>(
+            valueListenable: progress,
+            builder: (_, double? v, _) => LinearProgressIndicator(value: v),
+          ),
+          const SizedBox(height: 12),
+          ValueListenableBuilder<String>(valueListenable: status, builder: (_, String v, _) => Text(v)),
+        ]),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () {
+              stop = true;
+              status.value = 'Mi fermo dopo questo file…';
+            },
+            child: const Text('Ferma'),
+          ),
+        ],
+      ),
+    );
+    int done = 0, skipped = 0, failed = 0;
+    final List<String> errors = <String>[];
+    try {
+      final List<(Map<String, dynamic>, List<String>)> files = <(Map<String, dynamic>, List<String>)>[];
+      final List<List<String>> folders = <List<String>>[];
+      Future<void> collect(Map<String, dynamic> item, List<String> rel) async {
+        if (stop || files.length >= 3000) return;
+        if (_isDriveFolder(item)) {
+          final List<String> here = <String>[...rel, '${item['name']}'];
+          folders.add(here);
+          status.value = 'Leggo «${item['name']}»…';
+          for (final Map<String, dynamic> c in await _driveChildren('${item['id']}')) {
+            await collect(c, here);
+          }
+        } else {
+          files.add((item, rel));
+        }
+      }
+
+      for (final Map<String, dynamic> item in picked) {
+        await collect(item, const <String>[]);
+      }
+      for (final List<String> f in folders) {
+        if (stop) break;
+        final List<String> path = <String>[...dest.path, ...f];
+        if (path.length > 8) continue;
+        try {
+          await _api.createFolder(dest.subjectId!, path);
+        } catch (_) {
+          // esiste già: va bene così
+        }
+      }
+      for (int i = 0; i < files.length; i++) {
+        if (stop) break;
+        final (Map<String, dynamic> file, List<String> rel) = files[i];
+        progress.value = (i + 1) / files.length;
+        status.value = '${i + 1} di ${files.length} · ${file['name']}';
+        final String mime = '${file['mime_type'] ?? ''}';
+        if (file['indexed'] == true || mime.startsWith('application/vnd.google-apps.')) {
+          skipped++;
+          continue;
+        }
+        try {
+          await _api.importDriveFile('${file['id']}', dest.subjectId!, <String>[...dest.path, ...rel]);
+          done++;
+        } on UserFacingError catch (e) {
+          if (e.status == 409) {
+            skipped++;
+          } else {
+            failed++;
+            if (errors.length < 5) errors.add('${file['name']}: ${e.message}');
+          }
+        } catch (e) {
+          failed++;
+          if (errors.length < 5) errors.add('${file['name']}: ${friendlyError(e, 'errore')}');
+        }
+      }
+    } catch (e) {
+      errors.add(friendlyError(e, 'Drive non raggiungibile'));
+    }
+    if (!mounted) return;
+    Navigator.of(context, rootNavigator: true).pop();
+    await showDialog<void>(
+      context: context,
+      builder: (BuildContext ctx) => AlertDialog(
+        title: Text(stop ? 'Importazione fermata' : 'Importazione finita'),
+        content: Text(<String>[
+          'Importati: $done',
+          if (skipped > 0) 'Già nel catalogo o documenti Google: $skipped',
+          if (failed > 0) 'Non importati: $failed',
+          ...errors,
+        ].join('\n')),
+        actions: <Widget>[FilledButton(onPressed: () => Navigator.of(ctx).pop(), child: const Text('OK'))],
+      ),
+    );
+    status.dispose();
+    progress.dispose();
+    await _load();
   }
 
   // ---------------------------------------------------------------- aspetto
@@ -688,9 +884,9 @@ class _AdminStructurePageState extends State<AdminStructurePage> {
         ),
         floatingActionButton: canAdd && _query.isEmpty
             ? FloatingActionButton(
-                tooltip: 'Nuova cartella',
-                onPressed: _busy ? null : () => _newFolder(here),
-                child: const Icon(Icons.create_new_folder_outlined),
+                tooltip: 'Aggiungi',
+                onPressed: _busy ? null : () => _addMenu(here),
+                child: const Icon(Icons.add_rounded),
               )
             : null,
         body: SafeArea(
@@ -767,6 +963,177 @@ class _Crumbs extends StatelessWidget {
           );
         },
       ),
+    );
+  }
+}
+
+class _DrivePicker extends StatefulWidget {
+  final Future<List<Map<String, dynamic>>> Function(String?) load;
+  final bool Function(Map<String, dynamic>) isFolder;
+  final String target;
+
+  const _DrivePicker({required this.load, required this.isFolder, required this.target});
+
+  @override
+  State<_DrivePicker> createState() => _DrivePickerState();
+}
+
+class _DrivePickerState extends State<_DrivePicker> {
+  final List<(String?, String)> _trail = <(String?, String)>[(null, 'Drive')];
+  final Map<String, Map<String, dynamic>> _selected = <String, Map<String, dynamic>>{};
+  List<Map<String, dynamic>> _items = <Map<String, dynamic>>[];
+  bool _loading = true;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _open();
+  }
+
+  Future<void> _open() async {
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    try {
+      final List<Map<String, dynamic>> items = await widget.load(_trail.last.$1);
+      if (!mounted) return;
+      setState(() {
+        _items = items;
+        _loading = false;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        _error = friendlyError(e, 'Cartella non letta');
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    return SizedBox(
+      height: MediaQuery.of(context).size.height * 0.85,
+      child: Column(children: <Widget>[
+        Padding(
+          padding: const EdgeInsets.fromLTRB(8, 0, 16, 0),
+          child: Row(children: <Widget>[
+            IconButton(
+              onPressed: _trail.length == 1
+                  ? null
+                  : () {
+                      _trail.removeLast();
+                      _open();
+                    },
+              icon: Icon(Icons.arrow_back_rounded, color: p.pureWhite),
+            ),
+            Expanded(
+              child: Text(_trail.last.$2,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(color: p.pureWhite, fontSize: 16, fontWeight: FontWeight.w700)),
+            ),
+            Icon(Icons.arrow_forward_rounded, size: 16, color: p.pureWhite.withValues(alpha: 0.5)),
+            const SizedBox(width: 6),
+            Flexible(
+              child: Text(widget.target,
+                  maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: p.adminGreen)),
+            ),
+          ]),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+          child: Row(children: <Widget>[
+            ChoiceChip(label: const Text('Drive'), selected: true, onSelected: (_) {}),
+            const SizedBox(width: 8),
+            ChoiceChip(label: const Text('MEGA · in arrivo'), selected: false, onSelected: null),
+          ]),
+        ),
+        if (_loading) LinearProgressIndicator(minHeight: 2, color: p.skyBlue),
+        const Divider(height: 1),
+        Expanded(
+          child: _error != null
+              ? Center(child: Text(_error!, style: TextStyle(color: p.pureWhite)))
+              : ListView(children: <Widget>[
+                  for (final Map<String, dynamic> e in _items)
+                    _tile(e, p),
+                ]),
+        ),
+        SafeArea(
+          top: false,
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Row(children: <Widget>[
+              Expanded(
+                child: OutlinedButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Annulla')),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: FilledButton(
+                  onPressed: _selected.isEmpty ? null : () => Navigator.of(context).pop(_selected.values.toList()),
+                  child: Text(_selected.isEmpty ? 'Importa' : 'Importa (${_selected.length})'),
+                ),
+              ),
+            ]),
+          ),
+        ),
+      ]),
+    );
+  }
+
+  Widget _tile(Map<String, dynamic> e, AppPalette p) {
+    final String id = '${e['id']}';
+    final bool folder = widget.isFolder(e);
+    final bool indexed = e['indexed'] == true;
+    final bool google = '${e['mime_type'] ?? ''}'.startsWith('application/vnd.google-apps.') && !folder;
+    final bool disabled = indexed || google;
+    return ListTile(
+      leading: Checkbox(
+        value: _selected.containsKey(id),
+        onChanged: disabled
+            ? null
+            : (bool? v) => setState(() {
+                  if (v == true) {
+                    _selected[id] = e;
+                  } else {
+                    _selected.remove(id);
+                  }
+                }),
+      ),
+      title: Row(children: <Widget>[
+        Icon(folder ? Icons.folder_rounded : Icons.description_outlined,
+            size: 18, color: folder ? p.adminAmber : p.skyBlue),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text('${e['name']}',
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(color: p.pureWhite.withValues(alpha: disabled ? 0.45 : 1))),
+        ),
+      ]),
+      subtitle: indexed
+          ? Text('Già nel catalogo', style: SlText.muted(p))
+          : google
+              ? Text('Documento Google', style: SlText.muted(p))
+              : null,
+      trailing: folder ? Icon(Icons.chevron_right_rounded, color: p.pureWhite.withValues(alpha: 0.5)) : null,
+      onTap: folder
+          ? () {
+              _trail.add((id, '${e['name']}'));
+              _open();
+            }
+          : disabled
+              ? null
+              : () => setState(() {
+                    if (_selected.containsKey(id)) {
+                      _selected.remove(id);
+                    } else {
+                      _selected[id] = e;
+                    }
+                  }),
     );
   }
 }
