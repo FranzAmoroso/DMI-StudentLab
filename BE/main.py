@@ -5097,6 +5097,10 @@ app.include_router(student_temporary_transfers_router)
 from routes.admin_catalog_structure import public_catalog_router  # noqa: E402
 app.include_router(public_catalog_router)
 
+# Struttura del catalogo ad albero (pulsante «Struttura Drive»).
+from routes.admin_catalog_tree import router as admin_catalog_tree_router  # noqa: E402
+app.include_router(admin_catalog_tree_router)
+
 # Promozione a docente: richiesta dello studente dal profilo, decisione dell'admin.
 from routes.teacher_promotion import router as teacher_promotion_router  # noqa: E402
 app.include_router(teacher_promotion_router)
