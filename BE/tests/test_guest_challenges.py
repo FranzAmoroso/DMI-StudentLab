@@ -54,3 +54,15 @@ def test_review_after_delivery():
 def test_token_and_ip_are_hashed():
     assert gg.hash_token('abc') != 'abc' and len(gg.hash_token('abc')) == 64
     assert gg.hash_ip('1.2.3.4') != gg.hash_ip('1.2.3.5')
+
+
+def test_guest_items_like_challenge_result():
+    row = _row()
+    row.weight = 1.0
+    items = gg.guest_items(row)
+    assert items[0]['selected'] == 'B' and items[0]['right'] == 'A' and items[0]['correct'] is False
+    assert items[0]['points'] == 0 and items[0]['weight'] == 2.0 and items[0]['subject'] == 'Storia'
+    assert set(items[0]) >= {'question_id', 'text', 'argument', 'answered', 'formal_explanation',
+                             'informal_explanation', 'correct_explanation', 'response_explanation'}
+    row.guest_answers = {'1': 'a', '2': 'a'}
+    assert gg.points_of(gg.guest_items(row)) > 0

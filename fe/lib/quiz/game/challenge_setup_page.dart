@@ -1,7 +1,7 @@
-// Lancia una sfida: avversario della tua categoria (cercato o casuale). La riga apre il profilo di sempre, da cui
-// «Sfida» sceglie l'avversario. Scelto l'avversario si passa a SubjectSelection: percorso e materia con gli
-// argomenti come nel Quiz, oppure «Casuale» (Università, Cultura generale o Tutti). 12 domande uguali per tutti e
-// due. Con [counterChallengeId] è una controproposta. Pari peso resta nel server ma l'app non lo propone.
+// Lancia una sfida: avversario della tua categoria (cercato o casuale). La riga sceglie l'avversario, l'immagine
+// apre il profilo di sempre. Poi SubjectSelection: Università o Cultura generale, poi Casuale (un pulsante) o
+// Materia (il riquadro del Quiz con percorso, materia e argomenti). 12 domande uguali per tutti e due.
+// Con [counterChallengeId] è una controproposta. Pari peso resta nel server ma l'app non lo propone.
 // Server: BE/routes/game_challenge_modes.py.
 import 'dart:async';
 
@@ -111,7 +111,7 @@ class _ChallengeSetupPageState extends State<ChallengeSetupPage> {
     ));
   }
 
-  /// La riga apre il profilo di sempre: da lì «Sfida» sceglie l'avversario.
+  /// L'immagine della riga apre il profilo di sempre.
   Future<void> _openProfile(Map<String, dynamic> player) async {
     final int? id = int.tryParse('${player['id']}');
     if (id == null) return;
@@ -180,7 +180,8 @@ class _ChallengeSetupPageState extends State<ChallengeSetupPage> {
         for (final Map<String, dynamic> player in _players)
           _PlayerTile(
             player: player,
-            onTap: widget.guestNickname != null ? () => _choose(player) : () => _openProfile(player),
+            onTap: () => _choose(player),
+            onAvatar: widget.guestNickname != null ? null : () => _openProfile(player),
           ),
     ]);
   }
@@ -354,10 +355,13 @@ class _OptionTile extends StatelessWidget {
 }
 
 class _PlayerTile extends StatelessWidget {
-  const _PlayerTile({required this.player, required this.onTap});
+  const _PlayerTile({required this.player, required this.onTap, this.onAvatar});
 
   final Map<String, dynamic> player;
   final VoidCallback? onTap;
+
+  /// L'immagine apre il profilo; il resto della riga sceglie l'avversario.
+  final VoidCallback? onAvatar;
 
   @override
   Widget build(BuildContext context) {
@@ -376,7 +380,11 @@ class _PlayerTile extends StatelessWidget {
             border: Border.all(color: AppColors.skyBlue.withValues(alpha: 0.12)),
           ),
           child: Row(children: <Widget>[
-            userAvatar(player['role'], radius: 21),
+            InkWell(
+              onTap: onAvatar,
+              customBorder: const CircleBorder(),
+              child: userAvatar(player['role'], radius: 21),
+            ),
             const SizedBox(width: 12),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[

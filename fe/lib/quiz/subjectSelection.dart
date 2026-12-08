@@ -120,13 +120,18 @@ class _SubjectSelectionState extends State<SubjectSelection> {
   // Schede prima di tutto: true dopo aver toccato «Quiz».
   bool _quizFlow = false;
   bool get _isChallenge => widget.challengeOpponent != null;
-  bool get _showQuizConfiguration => _selectedSubject != null && (_quizFlow || _isChallenge);
+  bool get _showQuizConfiguration =>
+      _selectedSubject != null && (_quizFlow || (_isChallenge && _challengeMode == 'materia'));
 
   // Sfida: cosa si può proporre a questo avversario (GET /game/challenge-modes/setup).
   Map<String, dynamic>? _challengeSetup;
-  String _casualScope = 'cultura';
   bool _sendingChallenge = false;
-  bool get _universityAllowed => (_challengeSetup?['scopes'] as Map?)?['universita'] == true;
+
+  // Sfida: prima l'ambito (universita | cultura), poi la modalità (casuale | materia).
+  String? _challengeScope;
+  String? _challengeMode;
+  bool get _showPathSection => !_isChallenge || _challengeScope == 'universita';
+  bool get _showSubjectSection => !_isChallenge || _challengeMode == 'materia';
 
   bool get _isAuthenticated => _authSession.isAuthenticated;
 
@@ -208,11 +213,63 @@ class _SubjectSelectionState extends State<SubjectSelection> {
     };
   }
 
-  Map<String, dynamic> _casualChallengeConfig() => <String, dynamic>{
-        'mode': 'casuale',
-        'scope': _universityAllowed ? _casualScope : 'cultura',
-        'pick': 'stesse',
-      };
+  /// Casuale: Cultura generale mescolata, oppure le materie del percorso scelto (fino a 8, a caso).
+  Map<String, dynamic> _casualChallengeConfig() {
+    if (_challengeScope != 'universita') {
+      return <String, dynamic>{'mode': 'casuale', 'scope': 'cultura', 'pick': 'stesse'};
+    }
+    final List<String> subjects = List<String>.from(_subjects)..shuffle();
+    return <String, dynamic>{
+      'mode': 'materia',
+      'scope': 'universita',
+      'selections': <Map<String, dynamic>>[
+        for (final String subject in subjects.take(8))
+          <String, dynamic>{
+            'department': _selectedDepartment!.code,
+            'course': _selectedCourse!.code,
+            'subject': subject,
+            'arguments': <String>[],
+          },
+      ],
+    };
+  }
+
+  bool get _canLaunchCasual =>
+      !_sendingChallenge &&
+      _challengeSetup != null &&
+      (_challengeScope == 'cultura' ||
+          (_challengeScope == 'universita' &&
+              !_isCultureSelected &&
+              _selectedDepartment != null &&
+              _selectedCourse != null &&
+              _subjects.isNotEmpty));
+
+  Future<void> _chooseChallengeScope(String scope) async {
+    if (_challengeScope == scope) return;
+    setState(() {
+      _challengeScope = scope;
+      _selectedSubject = null;
+      _selectedArguments.clear();
+    });
+    if (scope == 'cultura') {
+      await _openCulture();
+      return;
+    }
+    if (_isCultureSelected || _selectedCourse == null) {
+      final List<SocialAcademicPath> profile = _profilePaths;
+      if (profile.isNotEmpty) {
+        final SocialAcademicPath path = profile.first;
+        await _applyPath(
+          universityCode: path.universityCode,
+          departmentCode: path.departmentCode,
+          courseCode: path.courseCode,
+          courseName: path.course,
+        );
+      } else if (mounted) {
+        setState(() => _editingPath = true);
+      }
+    }
+  }
 
   Future<void> _launchChallenge(Map<String, dynamic> config) async {
     final int? opponentId = int.tryParse('${widget.challengeOpponent?['id']}');
@@ -1128,17 +1185,17 @@ class _SubjectSelectionState extends State<SubjectSelection> {
         'created_at': DateTime.now().toIso8601String(),
       });
       if (!mounted) return;
-      await Navigator.of(context).pushReplacement(MaterialPageRoute<void>(
-        builder: (_) => GuestChallengePlayPage(
-          challengeId: id,
-          token: token,
-          questions: (data['questions'] as List? ?? const <dynamic>[])
-              .whereType<Map>()
-              .map((Map item) => Map<String, dynamic>.from(item))
-              .toList(),
-          opponent: opponent,
-        ),
-      ));
+      await playGuestChallenge(
+        context,
+        challengeId: id,
+        token: token,
+        questions: (data['questions'] as List? ?? const <dynamic>[])
+            .whereType<Map>()
+            .map((Map item) => Map<String, dynamic>.from(item))
+            .toList(),
+        opponent: opponent,
+        replace: true,
+      );
     } catch (error) {
       _showMessage(gameError(error, 'Sfida non inviata'));
     } finally {
@@ -1221,35 +1278,49 @@ class _SubjectSelectionState extends State<SubjectSelection> {
     ];
   }
 
-  List<Widget> _casualChallengeChildren() {
-    final List<(String, String)> scopes = <(String, String)>[
-      if (_universityAllowed) ('universita', 'Università'),
-      ('cultura', 'Cultura generale'),
-      if (_universityAllowed) ('tutti', 'Tutti'),
-    ];
-    final String current = _universityAllowed ? _casualScope : 'cultura';
+  Widget _choiceRow(List<(String, String)> items, String? value, ValueChanged<String>? onSelected) {
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        for (final (String, String) item in items)
+          ChoiceChip(
+            label: Text(item.$2),
+            selected: value == item.$1,
+            onSelected: onSelected == null ? null : (_) => onSelected(item.$1),
+          ),
+      ],
+    );
+  }
+
+  /// Sfida: Università o Cultura generale, poi Casuale o Materia.
+  List<Widget> _challengeChoiceChildren() {
     return <Widget>[
-      const _StepTitle(number: 3, title: 'Casuale'),
+      const _StepTitle(number: 1, title: 'Ambito'),
       const SizedBox(height: 10),
-      Wrap(
-        spacing: 8,
-        runSpacing: 8,
-        children: [
-          for (final (String, String) item in scopes)
-            ChoiceChip(
-              label: Text(item.$2),
-              selected: current == item.$1,
-              onSelected: (_) => setState(() => _casualScope = item.$1),
-            ),
-        ],
+      _choiceRow(
+        const <(String, String)>[('universita', 'Università'), ('cultura', 'Cultura generale')],
+        _challengeScope,
+        _applyingPath ? null : _chooseChallengeScope,
       ),
-      const SizedBox(height: 16),
+      const SizedBox(height: 20),
+      const _StepTitle(number: 2, title: 'Casuale o materia'),
+      const SizedBox(height: 10),
+      _choiceRow(
+        const <(String, String)>[('casuale', 'Casuale'), ('materia', 'Materia')],
+        _challengeMode,
+        _challengeScope == null ? null : (String value) => setState(() => _challengeMode = value),
+      ),
+      const SizedBox(height: 20),
+    ];
+  }
+
+  List<Widget> _casualChallengeChildren() {
+    return <Widget>[
       SizedBox(
         height: 52,
         child: ElevatedButton.icon(
-          onPressed: _sendingChallenge || _challengeSetup == null
-              ? null
-              : () => _launchChallenge(_casualChallengeConfig()),
+          onPressed: _canLaunchCasual ? () => _launchChallenge(_casualChallengeConfig()) : null,
           icon: _sendingChallenge
               ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
               : const Icon(Icons.casino_outlined),
@@ -1288,12 +1359,15 @@ class _SubjectSelectionState extends State<SubjectSelection> {
               padding: const EdgeInsets.all(20),
 
               children: hub ? _hubChildren() : [
+                if (_isChallenge) ..._challengeChoiceChildren(),
+
                 if (_applyingPath) ...[
                   const LinearProgressIndicator(),
                   const SizedBox(height: 12),
                 ],
 
-                if (_hasCulture && !_isCultureSelected) ...[
+                if (_showPathSection) ...[
+                if (!_isChallenge && _hasCulture && !_isCultureSelected) ...[
                   Card(
                     margin: EdgeInsets.zero,
                     child: ListTile(
@@ -1316,7 +1390,7 @@ class _SubjectSelectionState extends State<SubjectSelection> {
                 else ...[
                   Row(
                     children: [
-                      const Expanded(child: _StepTitle(number: 1, title: 'Il tuo percorso')),
+                      Expanded(child: _StepTitle(number: _isChallenge ? 3 : 1, title: 'Il tuo percorso')),
                       if (_editingPath && _selectedCourse != null)
                         TextButton(
                           onPressed: () => setState(() => _editingPath = false),
@@ -1411,10 +1485,15 @@ class _SubjectSelectionState extends State<SubjectSelection> {
                     },
                   ),
                 ],
+                ], // percorso
 
+                if (_showSubjectSection) ...[
                 const SizedBox(height: 20),
 
-                const _StepTitle(number: 2, title: 'Materia'),
+                _StepTitle(
+                  number: !_isChallenge ? 2 : (_challengeScope == 'universita' ? 4 : 3),
+                  title: 'Materia',
+                ),
 
                 const SizedBox(height: 10),
 
@@ -1435,8 +1514,9 @@ class _SubjectSelectionState extends State<SubjectSelection> {
                 ),
 
                 const SizedBox(height: 20),
+                ], // materia
 
-                if (_isChallenge && _selectedSubject == null) ..._casualChallengeChildren(),
+                if (_isChallenge && _challengeMode == 'casuale') ..._casualChallengeChildren(),
 
                 if (_showQuizConfiguration) ...[
                 SizedBox(key: _quizSectionKey, height: 0),

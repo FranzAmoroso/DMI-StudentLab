@@ -89,6 +89,16 @@ def view(challenge_id: int, db: Session = Depends(get_db),
         return gg.guest_view(db, row)
 
 
+@router.get('/challenges/{challenge_id}/result')
+def guest_result(challenge_id: int, db: Session = Depends(get_db),
+                 x_guest_token: str | None = Header(default=None, max_length=200)):
+    """Esito per l'ospite, nella stessa forma dell'esito delle sfide tra utenti."""
+    _enabled()
+    row = _guest_row(db, challenge_id, x_guest_token)
+    with _guard(db, 'esito da ospite'):
+        return gg.guest_result(db, row)
+
+
 # ---------------------------------------------------------------- utente sfidato
 
 def _own(db: Session, challenge_id: int, user: User):
@@ -128,3 +138,11 @@ def received_one(challenge_id: int, db: Session = Depends(get_db), user: User = 
     row = _own(db, challenge_id, user)
     with _guard(db, 'sfida da ospite'):
         return gg.user_view(db, row)
+
+
+@router.get('/received/{challenge_id}/result')
+def received_result(challenge_id: int, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    _enabled()
+    row = _own(db, challenge_id, user)
+    with _guard(db, 'esito sfida da ospite'):
+        return gg.user_result(db, row)

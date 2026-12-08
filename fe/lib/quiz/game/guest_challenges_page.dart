@@ -1,6 +1,7 @@
 // Sfide degli ospiti (BE: routes/game_guest_challenges.py, services/guest_challenges.py).
-// Ospite: nickname (salvato sul dispositivo) → avversario (lista o casuale) → percorso e materia o Casuale
-// (SubjectSelection) → 12 domande qui sotto → esito. Ogni sfida ha un codice segreto che resta solo su questo
+// Ospite: nickname (salvato sul dispositivo) → avversario (lista o casuale) → ambito, Casuale o Materia
+// (SubjectSelection) → 12 domande con il quiz di sempre (QuizPage) → risultato del quiz → esito della sfida
+// con la stessa pagina degli utenti (ChallengeResultPage). Ogni sfida ha un codice segreto che resta solo su questo
 // dispositivo, mandato nell'intestazione X-Guest-Token. L'ospite non prende punti; l'utente sì.
 // Utente: «Le mie sfide → Ospiti» con Accetta (stesse 12 domande) e Rifiuta.
 import 'dart:convert';
@@ -11,6 +12,8 @@ import 'package:http/http.dart' as http;
 
 import '../../services/auth_session.dart';
 import '../../theme/nightTheme.dart';
+import '../quiz.dart';
+import 'challenge_result_page.dart';
 import 'game_widgets.dart';
 
 const String _guestBase = 'https://dmi-student-lab.vercel.app/game/guest-challenges';
@@ -94,6 +97,19 @@ class GuestChallengeApi {
     final http.Response response =
         await http.get(Uri.parse('$_guestBase/challenges/$id'), headers: _headers(guestToken: token));
     return Map<String, dynamic>.from(_decode(response, 'Sfida non disponibile.') as Map);
+  }
+
+  static Future<Map<String, dynamic>> result(int id, String token) async {
+    final http.Response response =
+        await http.get(Uri.parse('$_guestBase/challenges/$id/result'), headers: _headers(guestToken: token));
+    return Map<String, dynamic>.from(_decode(response, 'Esito non disponibile.') as Map);
+  }
+
+  static Future<Map<String, dynamic>> receivedResult(int id) async {
+    final dynamic data = _decode(
+        await http.get(Uri.parse('$_guestBase/received/$id/result'), headers: _headers(auth: true)),
+        'Esito non disponibile.');
+    return Map<String, dynamic>.from(data as Map);
   }
 
   static Future<List<Map<String, dynamic>>> received() async {
@@ -205,260 +221,68 @@ String _scopeLabel(Map? config) {
 
 // ---------------------------------------------------------------- l'ospite gioca
 
-class GuestChallengePlayPage extends StatefulWidget {
-  const GuestChallengePlayPage({
-    super.key,
-    required this.challengeId,
-    required this.token,
-    required this.questions,
-    required this.opponent,
-  });
-
-  final int challengeId;
-  final String token;
-  final List<Map<String, dynamic>> questions;
-  final String opponent;
-
-  @override
-  State<GuestChallengePlayPage> createState() => _GuestChallengePlayPageState();
-}
-
-class _GuestChallengePlayPageState extends State<GuestChallengePlayPage> {
-  int _index = 0;
-  final Map<String, String?> _answers = <String, String?>{};
-  bool _sending = false;
-
-  Map<String, dynamic> get _question => widget.questions[_index];
-  String get _qid => '${_question['id_question']}';
-
-  Future<void> _next() async {
-    if (_index < widget.questions.length - 1) {
-      setState(() => _index++);
-      return;
-    }
-    setState(() => _sending = true);
-    try {
-      final Map<String, String?> answers = <String, String?>{
-        for (final Map<String, dynamic> q in widget.questions) '${q['id_question']}': _answers['${q['id_question']}'],
-      };
-      final Map<String, dynamic> data = await GuestChallengeApi.complete(widget.challengeId, widget.token, answers);
-      if (!mounted) return;
-      await Navigator.of(context).pushReplacement(MaterialPageRoute<void>(
-        builder: (_) => GuestChallengeResultPage(challengeId: widget.challengeId, token: widget.token, initial: data),
-      ));
-    } catch (error) {
-      if (!mounted) return;
-      setState(() => _sending = false);
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(gameError(error, 'Consegna non riuscita'))));
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final List<Map<String, dynamic>> options = _maps(_question['option']);
-    final String? selected = _answers[_qid];
-    final bool last = _index == widget.questions.length - 1;
-    return Scaffold(
-      backgroundColor: AppColors.darkElegance,
-      appBar: AppBar(
-        backgroundColor: AppColors.brandNightBlue,
-        foregroundColor: AppColors.pureWhite,
-        elevation: 0,
-        title: Text('Sfida a ${widget.opponent} · ${_index + 1}/${widget.questions.length}'),
-      ),
-      body: SafeArea(
-        child: gameBody(ListView(padding: const EdgeInsets.fromLTRB(16, 16, 16, 24), children: <Widget>[
-          LinearProgressIndicator(
-            value: (_index + 1) / widget.questions.length,
-            backgroundColor: AppColors.skyBlue.withValues(alpha: 0.12),
-          ),
-          const SizedBox(height: 18),
-          Text('${_question['text'] ?? ''}',
-              style: TextStyle(color: AppColors.pureWhite, fontSize: 17, fontWeight: FontWeight.w700, height: 1.35)),
-          const SizedBox(height: 16),
-          for (final Map<String, dynamic> option in options)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: InkWell(
-                onTap: _sending ? null : () => setState(() => _answers[_qid] = '${option['id']}'),
-                borderRadius: BorderRadius.circular(14),
-                child: Container(
-                  padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
-                    color: selected == '${option['id']}'
-                        ? AppColors.skyBlue.withValues(alpha: 0.16)
-                        : AppColors.eleganceMidnight,
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(
-                      color: selected == '${option['id']}'
-                          ? AppColors.skyBlue
-                          : AppColors.skyBlue.withValues(alpha: 0.12),
-                      width: selected == '${option['id']}' ? 2 : 1,
-                    ),
-                  ),
-                  child: Text('${option['text'] ?? ''}', style: TextStyle(color: AppColors.pureWhite, fontSize: 14.5)),
-                ),
-              ),
-            ),
-          const SizedBox(height: 14),
-          FilledButton.icon(
-            onPressed: _sending ? null : _next,
-            style: FilledButton.styleFrom(
-              backgroundColor: AppColors.socialBlue,
-              foregroundColor: AppColors.pureWhite,
-              padding: const EdgeInsets.symmetric(vertical: 14),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13)),
-            ),
-            icon: _sending
-                ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                : Icon(last ? Icons.flag_rounded : Icons.arrow_forward_rounded),
-            label: Text(last ? 'Consegna' : 'Avanti'),
-          ),
-        ])),
-      ),
-    );
-  }
-}
-
-// ---------------------------------------------------------------- esito per l'ospite
-
-class GuestChallengeResultPage extends StatefulWidget {
-  const GuestChallengeResultPage({super.key, required this.challengeId, required this.token, this.initial});
-
-  final int challengeId;
-  final String token;
-  final Map<String, dynamic>? initial;
-
-  @override
-  State<GuestChallengeResultPage> createState() => _GuestChallengeResultPageState();
-}
-
-class _GuestChallengeResultPageState extends State<GuestChallengeResultPage> {
-  Map<String, dynamic>? _data;
-  String? _error;
-
-  @override
-  void initState() {
-    super.initState();
-    _data = widget.initial;
-    if (_data == null) _load();
-  }
-
-  Future<void> _load() async {
-    try {
-      final Map<String, dynamic> data = await GuestChallengeApi.view(widget.challengeId, widget.token);
-      if (mounted) setState(() => _data = data);
-    } catch (error) {
-      if (mounted) setState(() => _error = gameError(error, 'Sfida non disponibile'));
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final Map<String, dynamic>? data = _data;
-    return Scaffold(
-      backgroundColor: AppColors.darkElegance,
-      appBar: AppBar(
-        backgroundColor: AppColors.brandNightBlue,
-        foregroundColor: AppColors.pureWhite,
-        elevation: 0,
-        title: const Text('Esito'),
-        actions: <Widget>[IconButton(onPressed: _load, icon: const Icon(Icons.refresh_rounded))],
-      ),
-      body: SafeArea(
-        child: gameBody(data == null
-            ? Center(
-                child: _error == null
-                    ? const CircularProgressIndicator()
-                    : Text(_error!, style: TextStyle(color: AppColors.pureWhite)))
-            : _content(data)),
-      ),
-    );
-  }
-
-  Widget _content(Map<String, dynamic> data) {
-    final int total = int.tryParse('${data['questions']}') ?? 12;
-    final String status = '${data['status']}';
-    final String other = switch (status) {
-      'completed' => '${data['opponent_correct'] ?? 0}/$total',
-      'declined' => 'ha rifiutato',
-      'expired' => 'non ha giocato',
-      _ => 'deve giocare',
+/// Risposte dell'ospite nella forma di /quiz-attempts/{id}/complete, per il risultato del quiz di sempre.
+Map<String, dynamic> _asCompletedAttempt(Map<String, dynamic> view) => <String, dynamic>{
+      'answers': <Map<String, dynamic>>[
+        for (final Map<String, dynamic> item in _maps(view['review']))
+          <String, dynamic>{
+            'question_text': item['text'],
+            'selected_option_text': item['selected_option_text'],
+            'correct_option_text': item['correct_option_text'],
+            'formal_explanation': item['formal_explanation'],
+            'informal_explanation': item['informal_explanation'],
+            'correct_answer_explanation': item['correct_answer_explanation'],
+            'is_correct': item['is_correct'] == true,
+          },
+      ],
     };
-    final String? result = data['result']?.toString();
-    final List<Map<String, dynamic>> review = _maps(data['review']);
-    return ListView(padding: const EdgeInsets.fromLTRB(16, 16, 16, 24), children: <Widget>[
-      Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: AppColors.eleganceMidnight,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppColors.skyBlue.withValues(alpha: 0.2)),
-        ),
-        child: Column(children: <Widget>[
-          if (result != null)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: Text(
-                switch (result) { 'win' => 'Hai vinto', 'loss' => 'Hai perso', _ => 'Pareggio' },
-                style: TextStyle(color: AppColors.amber, fontSize: 18, fontWeight: FontWeight.w800),
-              ),
-            ),
-          Row(children: <Widget>[
-            Expanded(child: _side('${data['nickname'] ?? ''}', '${data['guest_correct'] ?? 0}/$total')),
-            Expanded(child: _side('${data['opponent'] ?? ''}', other)),
-          ]),
-          if (status == 'pending' || status == 'accepted')
-            Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: Text(hoursLeft(data['expires_at']?.toString()),
-                  style: TextStyle(color: AppColors.pureWhite.withValues(alpha: 0.55), fontSize: 12)),
-            ),
-        ]),
-      ),
-      const SizedBox(height: 14),
-      for (final Map<String, dynamic> item in review)
-        Card(
-          color: AppColors.eleganceMidnight,
-          margin: const EdgeInsets.only(bottom: 8),
-          child: ExpansionTile(
-            leading: Icon(item['is_correct'] == true ? Icons.check_circle_rounded : Icons.cancel_rounded,
-                color: item['is_correct'] == true ? AppColors.greenAccent : AppColors.redAccent),
-            title: Text('${item['text'] ?? ''}', style: TextStyle(color: AppColors.pureWhite, fontSize: 14)),
-            childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
-            expandedCrossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              _line('Tua risposta', item['selected_option_text']?.toString() ?? '—'),
-              _line('Risposta giusta', item['correct_option_text']?.toString() ?? ''),
-              if ((item['formal_explanation'] ?? '').toString().isNotEmpty)
-                _line('Definizione formale', '${item['formal_explanation']}'),
-              if ((item['informal_explanation'] ?? '').toString().isNotEmpty)
-                _line('Spiegazione informale', '${item['informal_explanation']}'),
-              if ((item['correct_answer_explanation'] ?? '').toString().isNotEmpty)
-                _line('Perché', '${item['correct_answer_explanation']}'),
-            ],
-          ),
-        ),
-    ]);
+
+/// Esito della sfida per l'ospite: la stessa pagina degli utenti.
+Future<void> openGuestChallengeResult(BuildContext context, int id, String token) {
+  return Navigator.of(context).push(MaterialPageRoute<void>(
+    builder: (_) => ChallengeResultPage(challengeId: id, loader: () => GuestChallengeApi.result(id, token)),
+  ));
+}
+
+/// L'ospite gioca le 12 domande con il quiz di sempre; poi risultato del quiz ed esito della sfida.
+Future<void> playGuestChallenge(
+  BuildContext context, {
+  required int challengeId,
+  required String token,
+  required List<Map<String, dynamic>> questions,
+  required String opponent,
+  bool replace = false,
+}) async {
+  bool delivered = false;
+  final MaterialPageRoute<void> route = MaterialPageRoute<void>(
+    builder: (_) => QuizPage.assigned(
+      attemptId: challengeId,
+      department: '',
+      course: '',
+      sub: 'Sfida a $opponent',
+      assignedQuestions: questions,
+      executionMode: 'simulation',
+      submitAnswers: (List<Map<String, dynamic>> answers, int elapsed) async {
+        final Map<String, dynamic> view = await GuestChallengeApi.complete(challengeId, token, <String, String?>{
+          for (final Map<String, dynamic> a in answers) '${a['question_id']}': a['selected_option_id']?.toString(),
+        });
+        delivered = true;
+        return _asCompletedAttempt(view);
+      },
+    ),
+  );
+  final NavigatorState navigator = Navigator.of(context);
+  if (replace) {
+    await navigator.pushReplacement(route);
+  } else {
+    await navigator.push(route);
   }
-
-  Widget _side(String name, String value) => Column(children: <Widget>[
-        Text(name,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(color: AppColors.pureWhite.withValues(alpha: 0.7), fontSize: 13)),
-        const SizedBox(height: 4),
-        Text(value, style: TextStyle(color: AppColors.pureWhite, fontSize: 22, fontWeight: FontWeight.w800)),
-      ]);
-
-  Widget _line(String label, String text) => Padding(
-        padding: const EdgeInsets.only(top: 8),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
-          Text(label, style: TextStyle(color: AppColors.skyBlue, fontSize: 12, fontWeight: FontWeight.w700)),
-          const SizedBox(height: 2),
-          Text(text, style: TextStyle(color: AppColors.pureWhite.withValues(alpha: 0.85), fontSize: 13.5, height: 1.4)),
-        ]),
-      );
+  if (delivered) {
+    await navigator.push(MaterialPageRoute<void>(
+      builder: (_) =>
+          ChallengeResultPage(challengeId: challengeId, loader: () => GuestChallengeApi.result(challengeId, token)),
+    ));
+  }
 }
 
 // ---------------------------------------------------------------- «Le mie sfide» dell'ospite
@@ -511,12 +335,12 @@ class _GuestMyChallengesPageState extends State<GuestMyChallengesPage> {
     final Map<String, dynamic>? view = _views['$id'];
     final String token = '${item['token']}';
     final List<Map<String, dynamic>> toPlay = _maps(view?['play_questions']);
-    await Navigator.of(context).push(MaterialPageRoute<void>(
-      builder: (_) => view?['status'] == 'playing' && toPlay.isNotEmpty
-          ? GuestChallengePlayPage(
-              challengeId: id, token: token, questions: toPlay, opponent: '${view?['opponent'] ?? ''}')
-          : GuestChallengeResultPage(challengeId: id, token: token, initial: view),
-    ));
+    if (view?['status'] == 'playing' && toPlay.isNotEmpty) {
+      await playGuestChallenge(context,
+          challengeId: id, token: token, questions: toPlay, opponent: '${view?['opponent'] ?? ''}');
+    } else {
+      await openGuestChallengeResult(context, id, token);
+    }
     if (mounted) _load();
   }
 
@@ -620,6 +444,8 @@ class _GuestChallengesReceivedPageState extends State<GuestChallengesReceivedPag
       final Map<String, dynamic> attempt = await GuestChallengeApi.accept(id);
       if (!mounted) return;
       await openChallengeAttempt(context, attempt);
+      if (!mounted) return;
+      await _review(id);
     } catch (error) {
       _show(gameError(error, 'Sfida non disponibile'));
     } finally {
@@ -628,6 +454,12 @@ class _GuestChallengesReceivedPageState extends State<GuestChallengesReceivedPag
         await _load();
       }
     }
+  }
+
+  Future<void> _review(int id) {
+    return Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => ChallengeResultPage(challengeId: id, loader: () => GuestChallengeApi.receivedResult(id)),
+    ));
   }
 
   Future<void> _decline(Map<String, dynamic> item) async {
@@ -724,6 +556,14 @@ class _GuestChallengesReceivedPageState extends State<GuestChallengesReceivedPag
               label: const Text('Rifiuta'),
             ),
           ],
+        ],
+        if (!toPlay && item['opponent_attempt_id'] != null && item['status'] != 'declined') ...<Widget>[
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            onPressed: () => _review(int.parse('${item['id']}')),
+            icon: const Icon(Icons.fact_check_outlined),
+            label: const Text("Rivedi l'esito"),
+          ),
         ],
       ]),
     );

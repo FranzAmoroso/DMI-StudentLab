@@ -24,6 +24,7 @@ from models.quiz_attempt import QuizAttempt
 from models.user import User
 from services import challenge_modes as cm
 from services import game_challenges as gc
+from services import game_scoring as gs
 from services.answer_guard import public_question
 
 QUESTIONS = cm.QUESTIONS
@@ -165,8 +166,9 @@ def refresh(db, row: GameGuestChallenge) -> GameGuestChallenge:
         if attempt is not None and attempt.status == 'completed':
             row.opponent_correct = int(attempt.correct_count or 0)
             row.opponent_elapsed_seconds = int(attempt.elapsed_seconds or 0)
-            row.winner = winner(row.guest_correct or 0, row.guest_elapsed_seconds,
-                                row.opponent_correct, row.opponent_elapsed_seconds)
+            # Vince chi ha più punti (risposte giuste × peso, come nell'esito), a parità il più veloce.
+            row.winner = winner(points_of(guest_items(row)), row.guest_elapsed_seconds,
+                                points_of(opponent_items(db, row) or []), row.opponent_elapsed_seconds)
             row.status = 'completed'
             row.completed_at = now_utc()
             changed = True
@@ -177,6 +179,79 @@ def refresh(db, row: GameGuestChallenge) -> GameGuestChallenge:
     if changed:
         db.commit()
     return row
+
+
+def guest_items(row: GameGuestChallenge) -> list[dict]:
+    """Le domande dell'ospite nella stessa forma dell'esito delle sfide (game_challenges._answers_for)."""
+    answers = row.guest_answers or {}
+    items = []
+    for q in row.questions_snapshot or []:
+        if not isinstance(q, dict):
+            continue
+        qid = str(q.get('id_question'))
+        mine = answers.get(qid)
+        text_of = {str(o.get('id')): o.get('text') for o in q.get('option') or [] if isinstance(o, dict)}
+        explanations = q.get('question_response_explanation') or {}
+        if not isinstance(explanations, dict):
+            explanations = {}
+        weight = float(q.get('challenge_weight') or row.weight or 1)
+        correct = mine is not None and str(mine) == str(q.get('id_correct'))
+        source = q.get('challenge_source') or {}
+        items.append({
+            'question_id': qid, 'text': q.get('text') or '', 'subject': source.get('subject') or '',
+            'argument': cm.argument_of(q), 'weight': weight,
+            'points': round(gs.POINTS_PER_CORRECT * weight) if correct else 0,
+            'answered': mine is not None, 'correct': correct,
+            'selected': text_of.get(str(mine)) if mine is not None else None,
+            'right': text_of.get(str(q.get('id_correct'))),
+            'formal_explanation': q.get('formal_explanation'), 'informal_explanation': q.get('informal_explanation'),
+            'selected_explanation': explanations.get(str(mine)) if mine is not None else None,
+            'correct_explanation': explanations.get(str(q.get('id_correct'))),
+            'response_explanation': q.get('question_response_explanation'),
+        })
+    return items
+
+
+def opponent_items(db, row: GameGuestChallenge) -> list[dict] | None:
+    return gc._answers_for(db, row.opponent_attempt_id, row.weight) if row.opponent_attempt_id else None
+
+
+def points_of(items: list[dict]) -> int:
+    return int(sum(int(i.get('points') or 0) for i in items))
+
+
+def _result_payload(row: GameGuestChallenge, side: str, other: dict, mine: list[dict],
+                    theirs: list[dict] | None) -> dict:
+    """Stessa forma di GET /game/challenge-modes/challenges/{id}/result: l'app usa la stessa pagina d'esito."""
+    pairs = [{'index': i + 1, 'mine': item, 'theirs': theirs[i] if theirs and i < len(theirs) else None}
+             for i, item in enumerate(mine)]
+    return {
+        'challenge': {'id': row.id, 'status': row.status, 'config': row.config, 'other': other,
+                      'result': _result_for(side, row.winner) if row.status == 'completed' else None,
+                      'expires_at': _aware(row.expires_at).isoformat() if row.expires_at else None},
+        'pairs': pairs, 'my_score': None, 'other_score': None,
+        'other_played': theirs is not None and row.status == 'completed',
+    }
+
+
+def guest_result(db, row: GameGuestChallenge) -> dict:
+    refresh(db, row)
+    if row.guest_completed_at is None:
+        raise ValueError('Consegna la sfida per vedere l\'esito.')
+    opponent = db.get(User, row.opponent_id)
+    other = {'id': row.opponent_id, 'name': short_name(opponent),
+             'role': 'teacher' if (getattr(opponent, 'role', '') or '') == 'teacher' else 'student'}
+    theirs = opponent_items(db, row) if row.status == 'completed' else None
+    return _result_payload(row, 'guest', other, guest_items(row), theirs)
+
+
+def user_result(db, row: GameGuestChallenge) -> dict:
+    refresh(db, row)
+    mine = opponent_items(db, row)
+    if mine is None:
+        raise ValueError('Gioca la sfida per vedere l\'esito.')
+    other = {'id': None, 'name': f'{row.nickname} (ospite)', 'role': 'student'}
+    return _result_payload(row, 'opponent', other, mine, guest_items(row))
 
 
 def winner(guest_correct: int, guest_seconds: int | None, opponent_correct: int, opponent_seconds: int | None) -> str:

@@ -29,6 +29,11 @@ class QuizPage extends StatefulWidget {
   final String executionMode;
   final String externalActivityPolicy;
 
+  /// Consegna fatta da altri (sfide degli ospiti): riceve le risposte e torna {'answers': [...]} nella forma di
+  /// /quiz-attempts/{id}/complete, così il risultato è lo stesso del quiz di sempre.
+  final Future<Map<String, dynamic>> Function(List<Map<String, dynamic>> answers, int elapsedSeconds)?
+      submitAnswers;
+
   const QuizPage({
     super.key,
     required this.department,
@@ -42,7 +47,8 @@ class QuizPage extends StatefulWidget {
        timeLimitSeconds = null,
        assignedStartedAt = null,
        executionMode = 'practice',
-       externalActivityPolicy = 'disabled';
+       externalActivityPolicy = 'disabled',
+       submitAnswers = null;
 
   const QuizPage.assigned({
     super.key,
@@ -55,6 +61,7 @@ class QuizPage extends StatefulWidget {
     this.assignedStartedAt,
     this.executionMode = 'practice',
     this.externalActivityPolicy = 'disabled',
+    this.submitAnswers,
   }) : arguments = const <String>[],
        numberOfQuestions = 0,
        reviewQuestionIds = const <String>[];
@@ -443,14 +450,15 @@ class _QuizPageState extends State<QuizPage> {
     try {
       final int elapsed = DateTime.now().difference(_quizStartedAt).inSeconds;
 
-      final Map<String, dynamic> completed = await _attemptApiService
-          .completeAttempt(
-            attemptId: widget.attemptId!,
-            answers: _assignedAnswers,
-            elapsedSeconds: elapsed,
-            completionReason: reason,
-            interruptionCount: 0,
-          );
+      final Map<String, dynamic> completed = widget.submitAnswers != null
+          ? await widget.submitAnswers!(_assignedAnswers, elapsed)
+          : await _attemptApiService.completeAttempt(
+              attemptId: widget.attemptId!,
+              answers: _assignedAnswers,
+              elapsedSeconds: elapsed,
+              completionReason: reason,
+              interruptionCount: 0,
+            );
 
       if (!mounted) return;
 

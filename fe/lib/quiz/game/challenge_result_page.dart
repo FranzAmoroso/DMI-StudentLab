@@ -12,9 +12,12 @@ import '../../theme/nightTheme.dart';
 import 'game_widgets.dart';
 
 class ChallengeResultPage extends StatefulWidget {
-  const ChallengeResultPage({super.key, required this.challengeId});
+  const ChallengeResultPage({super.key, required this.challengeId, this.loader});
 
   final int challengeId;
+
+  /// Esito letto da un'altra rotta con la stessa forma (sfide degli ospiti: guest_challenges_page.dart).
+  final Future<Map<String, dynamic>> Function()? loader;
 
   @override
   State<ChallengeResultPage> createState() => _ChallengeResultPageState();
@@ -48,7 +51,8 @@ class _ChallengeResultPageState extends State<ChallengeResultPage> {
 
   Future<void> _load() async {
     try {
-      final Map<String, dynamic> data = await _api.getChallengeResult(widget.challengeId);
+      final Map<String, dynamic> data =
+          widget.loader != null ? await widget.loader!() : await _api.getChallengeResult(widget.challengeId);
       if (!mounted) return;
       setState(() {
         _data = data;
