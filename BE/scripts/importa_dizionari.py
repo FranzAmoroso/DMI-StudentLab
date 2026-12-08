@@ -1,7 +1,9 @@
 """Importa nel Dizionario della Home tutti i dizionari JSON del repository (bozze, oppure pubblicate con --pubblica).
 
 Legge BE/data/*/*/dictionary/*.json (i dizionari scritti a mano, per esempio Reti e Strutture discrete) e
-BE/data/*/*/dictionary/argomenti/*.json (le voci per argomento create da scripts/crea_voci_argomenti.py).
+BE/data/*/*/dictionary/argomenti/*.json (le voci per argomento create da scripts/crea_voci_argomenti.py) e
+BE/data/*/*/dictionary/libro/*.json (i termini dei glossari dei libri StudentLab).
+Con --solo si importano solo i file indicati (percorsi dentro BE/data, anche con *).
 Per ogni file trova la materia nel database (codice del corso e del dipartimento, poi il nome) e usa la
 stessa importazione del pulsante «Importa» dell'admin (services/dictionary.import_dictionary): le voci
 diventano bozze in Moderazione, collegate al file di domande da cui vengono. Le voci già pubblicate e uguali
@@ -40,8 +42,12 @@ from services.dictionary import (DATA_ROOT, SCHEMA, current_academic_year, impor
 from services.dictionary_moderation import ModerationError, approve_draft  # noqa: E402
 
 
-def files() -> list[Path]:
-    found = sorted(DATA_ROOT.glob('*/*/dictionary/*.json')) + sorted(DATA_ROOT.glob('*/*/dictionary/argomenti/*.json'))
+def files(only: list[str] | None = None) -> list[Path]:
+    found = []
+    for pattern in ('*/*/dictionary/*.json', '*/*/dictionary/argomenti/*.json', '*/*/dictionary/libro/*.json'):
+        found += sorted(DATA_ROOT.glob(pattern))
+    if only:
+        found = [f for f in found if any(f.relative_to(DATA_ROOT).match(p) for p in only)]
     return [f for f in found if f.is_file()]
 
 
@@ -73,6 +79,7 @@ def main() -> int:
     parser.add_argument('--email', required=True, help="email dell'admin che firma le bozze")
     parser.add_argument('--prova', action='store_true', help='mostra cosa farebbe, senza scrivere')
     parser.add_argument('--pubblica', action='store_true', help='approva subito le voci importate')
+    parser.add_argument('--solo', nargs='+', metavar='FILE', help='solo questi file (es. */*/dictionary/libro/*.json)')
     args = parser.parse_args()
 
     db = SessionLocal()
@@ -84,7 +91,7 @@ def main() -> int:
         totals = {'created': 0, 'updated': 0, 'unchanged': 0, 'already_published': 0, 'rejected_before': 0,
                   'skipped': 0, 'published': 0, 'failed': 0}
         missing = []
-        for path in files():
+        for path in files(args.solo):
             rel = path.relative_to(DATA_ROOT)
             try:
                 data = json.loads(path.read_text(encoding='utf-8'))
