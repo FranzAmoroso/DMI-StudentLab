@@ -174,6 +174,10 @@ async def find_private_blob(stored_name: str):
     normalized = stored_name.strip()
     if not normalized:
         return None
+    row = _drive_row(normalized)
+    if row is not None:
+        from services import drive_uploads
+        return None if row.status == 'deleted' else await drive_uploads.probe(row)
 
     blobs = await list_private_blobs(prefix=normalized)
     for blob in blobs:
@@ -190,7 +194,7 @@ async def delete_private_blob(stored_name: str) -> bool:
     row = _drive_row(stored_name)
     if row is not None:
         from services import drive_uploads
-        return await drive_uploads.delete(row)
+        return await drive_uploads.delete_located(row)
     require_blob_storage()
     blob = await find_private_blob(stored_name)
     if blob is None:

@@ -31,7 +31,7 @@ FOLDER_MIME = 'application/vnd.google-apps.folder'
 KIND_FOLDERS = {
     'group_material': 'Gruppi', 'personal_material': 'Personale', 'material_share': 'Condivisi',
     'teacher_material': 'Docenti', 'material_publication': 'Proposte', 'question_attachment': 'Allegati',
-    'faq_answer': 'FAQ', 'verification': 'Verifiche',
+    'faq_answer': 'FAQ', 'verification': 'Verifiche', 'temporary_transfer': 'Trasferimenti',
 }
 logger = logging.getLogger(__name__)
 _folders: dict[str, str] = {}
@@ -206,7 +206,9 @@ async def cleanup_pending(older_than_hours: int = 48, limit: int = 50) -> dict:
     limit_time = _now() - timedelta(hours=older_than_hours)
     db = SessionLocal()
     try:
-        rows = db.query(StoredFile).filter(StoredFile.status == 'pending', StoredFile.created_at < limit_time) \
+        # I trasferimenti temporanei li pulisce il loro programma (GitHub Actions), con le loro scadenze.
+        rows = db.query(StoredFile).filter(StoredFile.status == 'pending', StoredFile.created_at < limit_time,
+                                           StoredFile.kind != 'temporary_transfer') \
             .order_by(StoredFile.id).limit(limit).all()
         for row in rows:
             db.expunge(row)
@@ -229,6 +231,37 @@ async def cleanup_pending(older_than_hours: int = 48, limit: int = 50) -> dict:
         finally:
             await client.aclose()
     return {'pending_checked': len(rows), 'drive_files_removed': removed}
+
+
+async def probe(row: StoredFile):
+    """Il file c'è su Drive (anche se non ancora confermato)? Oggetto con .size e .pathname, oppure None."""
+    from types import SimpleNamespace
+    client, headers = await _client_and_headers()
+    try:
+        data = await _locate(client, headers, row)
+    except httpx.HTTPError as exc:
+        raise HTTPException(503, 'Drive non raggiungibile.') from exc
+    finally:
+        await client.aclose()
+    if not data:
+        return None
+    return SimpleNamespace(pathname=row.pathname, size=int(data.get('size') or 0), drive_file_id=data['id'])
+
+
+def mark_deleted(stored_name: str) -> None:
+    """Il file è stato tolto da un altro programma (es. il runner dei trasferimenti)."""
+    row = find_row(stored_name)
+    if row is not None:
+        _update(row.key, status='deleted', deleted_at=_now())
+
+
+async def delete_located(row: StoredFile) -> bool:
+    """Come delete(), anche per i file mai confermati (si cercano su Drive dall'etichetta)."""
+    if not row.drive_file_id:
+        found = await probe(row)
+        if found is not None:
+            row.drive_file_id = found.drive_file_id
+    return await delete(row)
 
 
 async def _locate(client, headers, row: StoredFile) -> dict | None:

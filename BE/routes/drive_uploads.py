@@ -181,6 +181,53 @@ async def upload_session(body: UploadSessionRequest, request: Request,
     }
 
 
+class TransferSessionRequest(BaseModel):
+    job_id: str
+    scope: str | None = None
+    origin: str | None = None
+
+
+@router.post('/uploads/transfer-session')
+async def transfer_session(body: TransferSessionRequest, request: Request,
+                           current_user: User = Depends(get_current_user)):
+    """Trasferimenti temporanei (file fino a 50 MB verso Drive o MEGA, copiati dal programma su GitHub
+    Actions): il file va in cartella dei caricamenti › Trasferimenti invece che su Blob.
+    Stessa autorizzazione di prima: /{admin|student}/temporary-transfers/{id}/authorize."""
+    from core.database import SessionLocal
+    from models.temporary_transfer import TemporaryTransfer
+
+    authorization = (request.headers.get('authorization') or '').strip()
+    if not authorization.lower().startswith('bearer ') or not re.fullmatch(r'[a-f0-9-]{36}', body.job_id or ''):
+        raise HTTPException(403, 'Caricamento non autorizzato.')
+    scope = 'student' if body.scope == 'student' else 'admin'
+    try:
+        async with httpx.AsyncClient(timeout=httpx.Timeout(20, connect=10)) as client:
+            check = await client.post(f'{_backend(request)}/{scope}/temporary-transfers/{body.job_id}/authorize',
+                                      headers={'Authorization': authorization})
+    except httpx.HTTPError as exc:
+        raise HTTPException(503, 'Caricamento temporaneamente non disponibile.') from exc
+    if not check.is_success:
+        raise HTTPException(check.status_code if 400 <= check.status_code < 500 else 403,
+                            'Caricamento non autorizzato o scaduto.')
+    job = check.json() if check.content else {}
+    pathname = str(job.get('pathname') or '')
+    if job.get('allowed') is not True or not re.fullmatch(r'temporary-transfers/\d+/[a-f0-9-]{36}/file', pathname):
+        raise HTTPException(403, 'Caricamento non autorizzato.')
+    db = SessionLocal()
+    try:
+        row = db.query(TemporaryTransfer).filter(TemporaryTransfer.id == body.job_id).first()
+        if row is None or row.blob_path != pathname or row.actor_id != current_user.id:
+            raise HTTPException(403, 'Caricamento non autorizzato.')
+        size, mime, sha = int(row.size), row.mime_type, row.sha256
+    finally:
+        db.close()
+    if size <= 0 or size > 50 * MB or not re.fullmatch(r'[a-f0-9]{64}', sha or ''):
+        raise HTTPException(400, 'File non valido.')
+    url = await drive_uploads.create_session(kind='temporary_transfer', pathname=pathname, mime_type=mime, size=size,
+                                             sha256=sha, owner_id=current_user.id, origin=_origin(request, body))
+    return {'upload_url': url, 'storage': 'drive'}
+
+
 @router.get('/admin/uploads/status')
 async def uploads_status(current_user: User = Depends(get_admin_user)):
     """Prova della cartella Drive dei caricamenti: esiste, di chi è, l'account può scriverci."""
